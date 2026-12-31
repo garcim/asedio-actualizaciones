@@ -1,6 +1,6 @@
 {
- "versionCode": 16,
- "versionName": "2.0",
- "notas": "Versión 2.0: salto gráfico. Terreno con más detalle, luces dinámicas, nubes, explosiones con fuego y humo, y unidades animadas.",
+ "versionCode": 17,
+ "versionName": "2.1",
+ "notas": "Torres rediseñadas: búnkeres elevados con mucho más detalle.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
