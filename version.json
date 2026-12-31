@@ -1,6 +1,6 @@
 {
- "versionCode": 39,
- "versionName": "4.9",
- "notas": "Modo torneo: copas de Bronce, Plata y Oro con premios.",
+ "versionCode": 40,
+ "versionName": "4.10",
+ "notas": "Nivel de comandante: premios y cofres que mejoran al subir de nivel.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
