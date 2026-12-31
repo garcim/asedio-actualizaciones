@@ -1,6 +1,6 @@
 {
- "versionCode": 18,
- "versionName": "2.2",
- "notas": "Unidades, cartas e interfaz con mucho más detalle.",
+ "versionCode": 19,
+ "versionName": "2.3",
+ "notas": "Soldados más vivos: andan, miran alrededor, retroceden al disparar, caen al morir y celebran al destruir torres.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
