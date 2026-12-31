@@ -1,6 +1,6 @@
 {
- "versionCode": 19,
- "versionName": "2.3",
- "notas": "Soldados más vivos: andan, miran alrededor, retroceden al disparar, caen al morir y celebran al destruir torres.",
+ "versionCode": 20,
+ "versionName": "2.4",
+ "notas": "Tanques y vehículos animados: cadenas, retroceso, fogonazos, estelas, bombas que caen y más.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
