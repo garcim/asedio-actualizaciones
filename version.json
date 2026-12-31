@@ -1,6 +1,6 @@
 {
- "versionCode": 47,
- "versionName": "5.2",
- "notas": "Arreglo de la pantalla negra: arranque en modo seguro",
+ "versionCode": 48,
+ "versionName": "5.3",
+ "notas": "Arreglo de la pantalla negra: calidad Básica en el móvil",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
