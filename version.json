@@ -1,6 +1,6 @@
 {
- "versionCode": 25,
- "versionName": "2.9",
- "notas": "Sonidos nuevos para las cápsulas y las cartas nuevas.",
+ "versionCode": 26,
+ "versionName": "3.0",
+ "notas": "Nuevo sistema de puntos: gana puntos rompiendo torres y ganando partidas.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
