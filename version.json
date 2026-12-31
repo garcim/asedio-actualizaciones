@@ -1,6 +1,6 @@
 {
- "versionCode": 48,
- "versionName": "5.3",
- "notas": "Arreglo de la pantalla negra: calidad Básica en el móvil",
+ "versionCode": 49,
+ "versionName": "5.4",
+ "notas": "Campaña de 100 niveles por biomas, con jefes cada 10 niveles y botón de Siguiente nivel",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
