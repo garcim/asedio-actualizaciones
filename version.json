@@ -1,6 +1,6 @@
 {
- "versionCode": 52,
- "versionName": "5.7",
- "notas": "Compatible con más móviles (desde Android 5) y aviso si el juego no arranca",
+ "versionCode": 53,
+ "versionName": "5.8",
+ "notas": "Versión web para jugar desde el navegador e iconos para móviles antiguos",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
