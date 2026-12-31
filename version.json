@@ -1,6 +1,6 @@
 {
- "versionCode": 53,
- "versionName": "5.8",
- "notas": "Versión web para jugar desde el navegador e iconos para móviles antiguos",
+ "versionCode": 54,
+ "versionName": "5.9",
+ "notas": "Botón para invitar a amigos y tutorial de bienvenida",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }

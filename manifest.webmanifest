@@ -1,13 +1,15 @@
 {
  "name": "Asedio del Bosque",
  "short_name": "Asedio",
- "start_url": "./",
+ "id": "./juego/",
+ "start_url": "./juego/",
  "scope": "./",
  "display": "fullscreen",
  "orientation": "portrait",
  "background_color": "#1F3D2B",
  "theme_color": "#1F3D2B",
  "lang": "es",
+ "description": "Juego de cartas militar en tiempo real",
  "icons": [
   {
    "src": "icono-192.png",
