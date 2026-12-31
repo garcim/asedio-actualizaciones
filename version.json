@@ -1,6 +1,6 @@
 {
- "versionCode": 42,
- "versionName": "4.12",
- "notas": "9 cartas nuevas: perro, granadero, lanzacohetes, tanque pesado, caza furtivo, helitransporte, búnker, hospital y bombardeo.",
+ "versionCode": 43,
+ "versionName": "4.13",
+ "notas": "Más efectos visuales para las 9 cartas nuevas.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
