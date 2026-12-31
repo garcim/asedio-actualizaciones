@@ -1,6 +1,6 @@
 {
- "versionCode": 44,
- "versionName": "4.14",
- "notas": "Sonidos nuevos para las 9 cartas nuevas.",
+ "versionCode": 45,
+ "versionName": "5.0",
+ "notas": "Motor gráfico 2.0: luces dinámicas de noche, resplandor en explosiones y fuego, marcas de batalla que se quedan, agua animada con salpicaduras, cámara lenta al destruir torres y calidad automática",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
