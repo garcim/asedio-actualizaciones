@@ -1,6 +1,6 @@
 {
- "versionCode": 14,
- "versionName": "1.11",
- "notas": "Más efectos en las batallas: explosiones con chispas y escombros, temblor de pantalla, números de daño y humo en torres dañadas.",
+ "versionCode": 15,
+ "versionName": "1.12",
+ "notas": "Más sonidos: cada arma suena distinta y las explosiones retumban con eco. Mejor con auriculares.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
