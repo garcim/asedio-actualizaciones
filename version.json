@@ -1,6 +1,6 @@
 {
- "versionCode": 26,
- "versionName": "3.0",
- "notas": "Nuevo sistema de puntos: gana puntos rompiendo torres y ganando partidas.",
+ "versionCode": 27,
+ "versionName": "3.1",
+ "notas": "Nueva tienda: mejora cartas, compra ventajas y campos de batalla con tus puntos.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
