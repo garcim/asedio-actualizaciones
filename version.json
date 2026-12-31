@@ -1,6 +1,6 @@
 {
- "versionCode": 46,
- "versionName": "5.1",
- "notas": "Nuevo mega cofre Arsenal del Alto Mando (niveles 25 y 30, pase, Copa de Oro, racha de 7 días) y botón para apoyar el juego",
+ "versionCode": 47,
+ "versionName": "5.2",
+ "notas": "Arreglo de la pantalla negra: arranque en modo seguro",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
