@@ -1,6 +1,6 @@
 {
- "versionCode": 11,
- "versionName": "1.8",
- "notas": "Unidades más grandes en el campo y actualizador automático.",
+ "versionCode": 12,
+ "versionName": "1.9",
+ "notas": "Unidades mucho más grandes y con más detalle en el campo de batalla.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
