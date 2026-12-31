@@ -1,6 +1,6 @@
 {
- "versionCode": 49,
- "versionName": "5.4",
- "notas": "Campaña de 100 niveles por biomas, con jefes cada 10 niveles y botón de Siguiente nivel",
+ "versionCode": 50,
+ "versionName": "5.5",
+ "notas": "Torneos desactivados por el momento",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
