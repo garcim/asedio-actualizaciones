@@ -1,6 +1,6 @@
 {
- "versionCode": 13,
- "versionName": "1.10",
- "notas": "Drones y cazas más grandes.",
+ "versionCode": 14,
+ "versionName": "1.11",
+ "notas": "Más efectos en las batallas: explosiones con chispas y escombros, temblor de pantalla, números de daño y humo en torres dañadas.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
