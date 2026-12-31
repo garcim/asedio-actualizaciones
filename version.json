@@ -1,6 +1,6 @@
 {
- "versionCode": 45,
- "versionName": "5.0",
- "notas": "Motor gráfico 2.0: luces dinámicas de noche, resplandor en explosiones y fuego, marcas de batalla que se quedan, agua animada con salpicaduras, cámara lenta al destruir torres y calidad automática",
+ "versionCode": 46,
+ "versionName": "5.1",
+ "notas": "Nuevo mega cofre Arsenal del Alto Mando (niveles 25 y 30, pase, Copa de Oro, racha de 7 días) y botón para apoyar el juego",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
