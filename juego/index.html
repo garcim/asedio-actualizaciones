@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='8.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='8.4';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -242,7 +242,7 @@ footer {
   border-color: var(--amb);
   box-shadow: 0 0 12px var(--amb);
 }
-.card.off {
+.card.off > canvas {
   filter: grayscale(.85) brightness(.65);
 }
 #next {
@@ -2050,8 +2050,43 @@ footer {
   transition: height .25s linear;
   pointer-events: none;
 }
-.card.off {
-  filter: grayscale(.55) brightness(.85);
+.card.off .rbw {
+  filter: grayscale(.6) brightness(.85);
+}
+.card .need {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 7px 4px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, .8);
+  border: 1.5px solid #ffd23c;
+  color: #ffe88a;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.card .need small {
+  font-size: 8px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.card.off .need {
+  display: flex;
+}
+.card.off .nm {
+  opacity: .8;
 }
 .card.rdy {
   animation: rdy .45s ease-out;
@@ -17411,6 +17446,12 @@ var _a, _b, _c, _d;
         d.style.setProperty("--need", nd);
         d._nd = nd;
       }
+      const fl = off ? Math.ceil(c0 - e - 1e-6) : 0;
+      if (d._fl !== fl) {
+        d._fl = fl;
+        const nb = d.querySelector(".need b");
+        if (nb) nb.textContent = "\u26A1" + fl;
+      }
       if (d._off && !off) {
         d.classList.remove("rdy");
         void d.offsetWidth;
@@ -17442,7 +17483,7 @@ var _a, _b, _c, _d;
       d._nd = off ? Math.round((c0 - e) / c0 * 40) / 40 : 0;
       d.style.setProperty("--need", d._nd);
       if (off) d.classList.add("off");
-      d.innerHTML = `<canvas width="120" height="160"></canvas><span class="fill"></span><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${RBADGE[rar(k)][1]}${C[k].n}</span>${RBADGE[rar(k)][0]}${(TI.lv[k] || 1) > 1 ? `<span class="lv">Nv${TI.lv[k]}</span>` : ""}`;
+      d.innerHTML = `<canvas width="120" height="160"></canvas><span class="fill"></span><span class="need"><small>Faltan</small><b></b></span><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${RBADGE[rar(k)][1]}${C[k].n}</span>${RBADGE[rar(k)][0]}${(TI.lv[k] || 1) > 1 ? `<span class="lv">Nv${TI.lv[k]}</span>` : ""}`;
       ic(d.firstChild, k);
       hd.appendChild(d);
     });

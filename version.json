@@ -1,6 +1,6 @@
 {
- "versionCode": 78,
- "versionName": "8.3",
- "notas": "Preparada la versión para Google Play. Torres nuevas y mejoras internas.",
+ "versionCode": 79,
+ "versionName": "8.4",
+ "notas": "Las cartas grises te dicen cuántos suministros te faltan para sacarlas.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
