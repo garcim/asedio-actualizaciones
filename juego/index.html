@@ -1213,6 +1213,147 @@ footer {
   opacity: .62;
   filter: grayscale(.5);
 }
+#hand .card[data-r=c] {
+  border-color: #b9c2c6;
+}
+#hand .card[data-r=r] {
+  border-color: #ff9a2e;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .667), 0 0 6px rgba(255, 154, 46, .467);
+}
+.card .rv {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.card[data-r=e] .rv {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      transparent 45%,
+      #8a3dffaa 100%);
+}
+.card[data-r=l] .rv {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      transparent 42%,
+      #ffb800bb 100%);
+  animation: lgpul 1.8s ease-in-out infinite alternate;
+}
+@keyframes lgpul {
+  to {
+    opacity: .55;
+  }
+}
+.card .nm {
+  flex-wrap: wrap;
+}
+.card[data-r=r] .nm::before,
+.card[data-r=e] .nm::before,
+.card[data-r=l] .nm::before {
+  display: none;
+}
+.card .rbw {
+  flex-basis: 100%;
+  display: block;
+  text-align: center;
+  line-height: 0;
+}
+.card .rb {
+  display: inline-block;
+  margin: 0 auto 3px;
+  padding: 0 5px;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: .4px;
+  line-height: 11px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.card .rb.e {
+  background: linear-gradient(#b46bff, #6a22c8);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+.card .rb.l {
+  background:
+    linear-gradient(
+      #fff2b0,
+      #ffc21f 55%,
+      #b87800);
+  color: #3a2400;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .667), 0 0 6px #ffd84a;
+}
+.card .rb.r {
+  background: linear-gradient(#ffb866, #d86a00);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+@media (max-width:360px) {
+  .card .rb {
+    font-size: 6px;
+    letter-spacing: -.2px;
+    padding: 0 3px;
+  }
+}
+#slist .it[data-r=r] {
+  border-color: rgba(255, 154, 46, .533);
+}
+#slist .it[data-r=e] {
+  border: 1.5px solid #c77dff;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(74, 26, 122, .6),
+      rgba(0, 0, 0, .467) 60%);
+  box-shadow: 0 0 10px rgba(199, 125, 255, .267);
+}
+#slist .it[data-r=l] {
+  border: 2px solid #ffd84a;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(106, 74, 0, .6),
+      rgba(0, 0, 0, .467) 60%);
+  box-shadow: 0 0 14px rgba(255, 216, 74, .333);
+}
+#slist .it[data-r=e] .t1 {
+  color: #e2c2ff;
+}
+#slist .it[data-r=l] .t1 {
+  color: #ffe27a;
+}
+#slist .it .rk {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 8px;
+  margin-left: 5px;
+  vertical-align: 2px;
+}
+#slist .it .rk.c {
+  background: #b9c2c6;
+  color: #222;
+}
+#slist .it .rk.r {
+  background: #ff9a2e;
+  color: #fff;
+}
+#slist .it .rk.e {
+  background: #9b4dff;
+  color: #fff;
+}
+#slist .it .rk.l {
+  background: linear-gradient(#fff2b0, #ffc21f);
+  color: #3a2400;
+}
 #hand .card[data-r=l],
 #next .card[data-r=l] {
   border-color: #ffd84a;
@@ -3770,9 +3911,10 @@ var _a, _b, _c, _d;
     c.save();
     c.globalCompositeOperation = "lighter";
     const R0 = s * 1.5, pu = 0.75 + 0.25 * Math.sin((t || 0) * 4), g = c.createRadialGradient(x, y, 0, x, y, R0);
-    g.addColorStop(0, `rgba(255,214,90,${0.42 * pu})`);
-    g.addColorStop(0.55, `rgba(255,170,40,${0.18 * pu})`);
-    g.addColorStop(1, "rgba(255,170,40,0)");
+    const EP = rar(k) === "e", c1 = EP ? "199,125,255" : "255,214,90", c2 = EP ? "150,70,255" : "255,170,40";
+    g.addColorStop(0, `rgba(${c1},${0.42 * pu})`);
+    g.addColorStop(0.55, `rgba(${c2},${0.18 * pu})`);
+    g.addColorStop(1, `rgba(${c2},0)`);
     c.fillStyle = g;
     c.beginPath();
     c.arc(x, y, R0, 0, 7);
@@ -3783,7 +3925,7 @@ var _a, _b, _c, _d;
     c.globalCompositeOperation = "lighter";
     for (let i = 0; i < 4; i++) {
       const a = (t || 0) * 1.6 + i * Math.PI / 2, rr = s * 1.05, px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr * 0.8, z = s * 0.13 * (0.6 + 0.4 * Math.sin((t || 0) * 7 + i));
-      c.fillStyle = "#fff2b0";
+      c.fillStyle = EP ? "#efd9ff" : "#fff2b0";
       c.beginPath();
       c.moveTo(px, py - z * 2);
       c.lineTo(px + z * 0.5, py);
@@ -7007,7 +7149,7 @@ var _a, _b, _c, _d;
     }
     G.el[team] -= cd.c;
     sfx2("play", team ? 0.5 : 1);
-    if (k === "misil") sfx2("launch", 0.8, x);
+    if (k === "misil" || k === "nuclear") sfx2("launch", k === "nuclear" ? 1 : 0.8, x);
     {
       const ds = cd.cap ? "capfly" : { perro: "bark", granadero: "pin", pesado: "tracks", cohetes: "engine", furtivo: "jet", transporte: "rotor", bunker: "concrete", hospital: "tent", bombardeo: "siren", napalm: "napfly", kamikaze: "kamibuzz", cuartel: "build", blindado: "engine", antiaereo: "engine" }[cd.base || k];
       if (ds) sfx2(ds, team ? 0.5 : 0.9, x);
@@ -7560,7 +7702,7 @@ var _a, _b, _c, _d;
     for (const p of G.pj) {
       if (p.spell) {
         p.t += dt;
-        if (p.spell === "misil") G.fx.push({ x: p.x, y: p.y, t: 0, dur: 0.6, k: "smk" });
+        if ((C[p.spell].base || p.spell) === "misil") G.fx.push({ x: p.x, y: p.y, t: 0, dur: p.spell === "nuclear" ? 1.2 : 0.6, k: "smk" });
         if (p.spell === "napalm") {
           burst2(p.x, p.y, 1, "fire", { v: 0.6, dur: 0.35, sz: 0.25 });
           if (Math.random() < 0.5) G.fx.push({ x: p.x, y: p.y, t: 0, dur: 0.7, k: "smk" });
@@ -7634,6 +7776,15 @@ var _a, _b, _c, _d;
         if (f >= 1) {
           p.done = 1;
           const cd = C[p.spell];
+          if (p.spell === "nuclear") {
+            shake2(9);
+            sfx2("boomL", 1, p.tx);
+            G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: 1.3, k: "shock", r: 5.5 });
+            G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: 1.1, k: "boom", r: 4.5 });
+            burst2(p.tx, p.ty, 24, "fire", { v: 5, dur: 0.6, sz: 0.5 });
+            burst2(p.tx, p.ty, 18, "smoke2", { v: 2, dur: 2.5, sz: 0.8 });
+            light2(p.tx, p.ty, 6, "#ffd080", 0.3, 1.5);
+          }
           G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: cd.slow ? 1 : 0.6, k: cd.slow ? "web" : "boom", r: cd.rad });
           sfx2(cd.slow ? "web" : "boomL", 1, p.tx);
           if (cd.carpet) {
@@ -10371,7 +10522,7 @@ var _a, _b, _c, _d;
       d._nd = off ? Math.round((c0 - e) / c0 * 40) / 40 : 0;
       d.style.setProperty("--need", d._nd);
       if (off) d.classList.add("off");
-      d.innerHTML = `<canvas width="120" height="160"></canvas><span class="fill"></span><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${C[k].n}</span>${(TI.lv[k] || 1) > 1 ? `<span class="lv">Nv${TI.lv[k]}</span>` : ""}`;
+      d.innerHTML = `<canvas width="120" height="160"></canvas><span class="fill"></span><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${RBADGE[rar(k)][1]}${C[k].n}</span>${RBADGE[rar(k)][0]}${(TI.lv[k] || 1) > 1 ? `<span class="lv">Nv${TI.lv[k]}</span>` : ""}`;
       ic(d.firstChild, k);
       hd.appendChild(d);
     });
@@ -10466,6 +10617,7 @@ var _a, _b, _c, _d;
         const lv = TI.lv[k] || 1, mx = lv >= LVMAX, cost = LVC[lv];
         const d = document.createElement("div");
         d.className = "it";
+        d.dataset.r = rar(k);
         if (!owned2(k)) {
           d.classList.add("lk");
           d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}</div><div class="t2" style="color:${rar(k) === "l" ? "#ffd84a" : "#c77dff"}">${RARN[rar(k)]} +${Math.round((RBON[rar(k)] - 1) * 100)}%</div><div class="t2">\u{1F512} Solo sale en cofres</div><button disabled>Bloqueada</button></div>`;
@@ -10474,7 +10626,7 @@ var _a, _b, _c, _d;
           L.appendChild(d);
           continue;
         }
-        d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}</div><div class="pips">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</div><div class="t2">Nivel ${lv}${lv > 1 ? " \xB7 +" + Math.round((lvM(k) - 1) * 100) + "%" : ""}${mx ? "" : ` \xB7 \u{1F0CF} ${(TI.cp || {})[k] || 0}/${CPN[lv]}`}</div><button data-buy="lv:${k}" ${mx || pts < cost ? "disabled" : ""}>${mx ? "M\xE1ximo" : "Mejorar \u2605" + cost}</button></div>`;
+        d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}<span class="rk ${rar(k)}">${RARN[rar(k)]}</span></div><div class="pips">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</div><div class="t2">Nivel ${lv}${lv > 1 ? " \xB7 +" + Math.round((lvM(k) - 1) * 100) + "%" : ""}${mx ? "" : ` \xB7 \u{1F0CF} ${(TI.cp || {})[k] || 0}/${CPN[lv]}`}</div><button data-buy="lv:${k}" ${mx || pts < cost ? "disabled" : ""}>${mx ? "M\xE1ximo" : "Mejorar \u2605" + cost}</button></div>`;
         const g = d.firstChild.getContext("2d");
         if (icons[k]) g.drawImage(icons[k], 0, 0);
         L.appendChild(d);
@@ -10633,7 +10785,15 @@ var _a, _b, _c, _d;
     heroe: { n: "H\xE9roe de guerra", c: 5, hp: 1250, d: 230, r: 0.9, s: 1.5, as: 1, cnt: 1, sz: 0.62, base: "comando" },
     titan: { n: "Tanque Tit\xE1n", c: 8, hp: 3600, d: 250, r: 2.5, s: 0.45, as: 2, cnt: 1, sz: 1, spl: 1.3, base: "pesado" },
     fantasma: { n: "Escuadr\xF3n fantasma", c: 6, hp: 420, d: 135, r: 2.6, s: 2.1, as: 1.1, cnt: 2, sz: 0.55, air: 1, ha: 1, pj: "rocket", psp: 12, base: "furtivo" },
-    tormenta: { n: "Tormenta de acero", c: 6, spell: 1, d: 220, td: 90, rad: 1.8, carpet: 6, base: "bombardeo" }
+    tormenta: { n: "Tormenta de acero", c: 6, spell: 1, d: 220, td: 90, rad: 1.8, carpet: 6, base: "bombardeo" },
+    elite: { n: "Tirador de \xE9lite", c: 4, hp: 400, d: 185, r: 7, s: 1.1, as: 1.6, cnt: 1, sz: 0.5, ha: 1, pj: "#fff2a8", base: "franco" },
+    especiales: { n: "Fuerzas especiales", c: 4, hp: 230, d: 78, r: 0.8, s: 1.7, as: 0.9, cnt: 4, sz: 0.32, base: "peloton" },
+    incendiario: { n: "Tanque incendiario", c: 6, hp: 1500, d: 62, r: 2, s: 0.7, as: 0.5, cnt: 1, sz: 0.75, spl: 1.2, pj: "fire", psp: 14, base: "tanque" },
+    asalto: { n: "Helic\xF3ptero artillado", c: 6, hp: 980, d: 34, r: 3.6, s: 1, as: 0.3, cnt: 1, sz: 0.66, air: 1, ha: 1, pj: "#ffd75a", psp: 14, base: "helicoptero" },
+    enjambre: { n: "Enjambre kamikaze", c: 4, hp: 95, d: 250, r: 0.4, s: 2.9, as: 1, cnt: 3, sz: 0.36, air: 1, kami: 1, spl: 1.2, base: "kamikaze" },
+    fortaleza: { n: "Fortaleza volante", c: 8, hp: 2300, d: 340, r: 1.8, s: 0.7, as: 2.4, cnt: 1, sz: 1, air: 1, bld: 1, spl: 1.8, pj: "#333", base: "bombardero" },
+    nuclear: { n: "Ataque nuclear", c: 9, spell: 1, d: 850, td: 330, rad: 3.8, base: "misil" },
+    leviatan: { n: "Leviat\xE1n", c: 7, hp: 1700, d: 60, r: 1.8, s: 1, as: 0.7, cnt: 1, sz: 0.85, air: 1, bld: 1, drop: 3, dropk: "comando", base: "transporte" }
   };
   const DECK = Object.keys(C);
   const cv = document.getElementById("c"), cx = cv.getContext("2d"), $ = (i) => document.getElementById(i);
@@ -10766,12 +10926,13 @@ var _a, _b, _c, _d;
   let BG = null;
   const icons = {};
   const IW = 120, IH = 160;
-  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo", l: "blindado clon pesado transporte heroe titan fantasma tormenta" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
+  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
   const rar = (k) => {
     for (const r in RAR) if (RAR[r].split(" ").includes(k)) return r;
     return "c";
   };
   const RBON = { c: 1, r: 1.08, e: 1.2, l: 1.35 };
+  const RBADGE = { c: ["", ""], r: ["", '<span class="rbw"><span class="rb r">RARA</span></span>'], e: ['<span class="rv"></span>', '<span class="rbw"><span class="rb e">\xC9PICA</span></span>'], l: ['<span class="rv"></span>', '<span class="rbw"><span class="rb l">LEGENDARIA</span></span>'] };
   for (const k of DECK) {
     const cd = C[k], m = RBON[rar(k)];
     if (m === 1) continue;
