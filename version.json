@@ -1,6 +1,6 @@
 {
- "versionCode": 72,
- "versionName": "7.7",
- "notas": "6 cartas legendarias nuevas. Todas las cartas salen en cofres y las comunes, raras y épicas también se pueden desbloquear en la tienda con puntos (las legendarias, solo en cofres).",
+ "versionCode": 73,
+ "versionName": "7.8",
+ "notas": "Efectos visuales y sonidos nuevos para las 6 legendarias: rayos de la Tormenta EMP, incendio del Mar de llamas, ráfagas de la Batería Tempestad y más.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
