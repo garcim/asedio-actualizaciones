@@ -1,6 +1,6 @@
 {
- "versionCode": 86,
- "versionName": "9.1",
- "notas": "Versión 9.1: todas las cartas tienen dibujos 3D nuevos, mucho más detallados.",
+ "versionCode": 87,
+ "versionName": "9.2",
+ "notas": "Versión 9.2: las unidades del campo de batalla son nuevas en 3D, giran en 16 direcciones, andan y los tanques apuntan con la torreta.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
