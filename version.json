@@ -1,6 +1,6 @@
 {
- "versionCode": 92,
- "versionName": "9.7",
- "notas": "Dificultad corregida: Normal ya es normal y la campaña sigue los tramos (muy fácil, fácil, normal, medio, difícil)",
+ "versionCode": 93,
+ "versionName": "9.8",
+ "notas": "Apertura de cofres más fluida: las cartas ya no salen en blanco al pasar de una a otra",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
