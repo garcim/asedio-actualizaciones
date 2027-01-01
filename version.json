@@ -1,6 +1,6 @@
 {
- "versionCode": 71,
- "versionName": "7.6",
- "notas": "Cartas con muchas más animaciones al abrir cofres (giran al salir, giros y golpe en épicas y legendarias, flotan, se inclinan y se lanzan deslizando) y baraja a pantalla completa: toca una carta de tu baraja y otra de la colección para cambiarlas.",
+ "versionCode": 72,
+ "versionName": "7.7",
+ "notas": "6 cartas legendarias nuevas. Todas las cartas salen en cofres y las comunes, raras y épicas también se pueden desbloquear en la tienda con puntos (las legendarias, solo en cofres).",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
