@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='7.0';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='7.1';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -3069,6 +3069,23 @@ footer {
   }
   96% {
     transform: translateY(1px);
+  }
+}
+.rtc.shk {
+  animation: rtshk .4s;
+}
+@keyframes rtshk {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
   }
 }
 @keyframes rtp {
@@ -8618,6 +8635,49 @@ var _a, _b, _c, _d;
         N(0.25, 0.25, 2500, "bandpass", 0.3, 1, 0.3);
         [76, 79, 84, 88].forEach((m, i) => T(hz(m), 0.3, "triangle", 0.18, 0.34 + i * 0.06));
         break;
+      case "rtwhoosh":
+        N(0.5, 0.3, 400, "bandpass", 0, 1.2, 6);
+        T(300, 0.45, "sine", 0.12, 0, 3);
+        [84, 88, 91, 96].forEach((m, i) => T(hz(m), 0.18, "sine", 0.07, 0.3 + i * 0.05));
+        break;
+      case "rtswish":
+        N(0.18, 0.14, 900, "bandpass", 0, 2, 3);
+        break;
+      case "rtland":
+        {
+          const m = 72 + (A.rtp || 0) * 2;
+          T(hz(m), 0.12, "triangle", 0.16);
+          T(hz(m + 12), 0.08, "sine", 0.06, 0.02);
+          N(0.04, 0.08, 3e3, "highpass");
+        }
+        break;
+      case "rtrattle":
+        for (let i = 0; i < 4; i++) {
+          N(0.03, 0.22, 3200, "bandpass", i * 0.05, 4);
+          T(1400 + i * 90, 0.03, "square", 0.03, i * 0.05);
+        }
+        N(0.08, 0.1, 500, "lowpass", 0.2);
+        break;
+      case "rtshimmer":
+        for (let i = 0; i < 8; i++) T(hz(84 + [0, 4, 7, 11, 12, 16, 19, 24][i]), 0.35, "sine", 0.05, i * 0.05);
+        N(0.6, 0.05, 8e3, "highpass", 0.05);
+        break;
+      case "rtcreak":
+        T(180, 0.35, "sawtooth", 0.05, 0, 1.6);
+        N(0.3, 0.08, 1200, "bandpass", 0, 6, 1.5);
+        T(hz(88), 0.25, "sine", 0.06, 0.3);
+        break;
+      case "rtcrackle":
+        N(0.02 + Math.random() * 0.03, 0.06 + Math.random() * 0.08, 1800 + Math.random() * 2500, "bandpass", 0, 3);
+        break;
+      case "rtscroll":
+        T(1900, 0.025, "square", 0.025);
+        N(0.02, 0.05, 4e3, "highpass");
+        break;
+      case "rtbump":
+        T(hz(79), 0.08, "triangle", 0.14);
+        T(hz(86), 0.12, "triangle", 0.12, 0.06);
+        break;
       case "rtopen":
         N(0.35, 0.12, 600, "bandpass", 0, 1, 4);
         [60, 64, 67].forEach((m, i) => T(hz(m), 0.25, "triangle", 0.12, 0.08 + i * 0.07));
@@ -11225,6 +11285,7 @@ var _a, _b, _c, _d;
     return n;
   }, rtFly2 = function(sv) {
     if (!sv) return;
+    sfx2("rtwhoosh");
     const b = sv.getBoundingClientRect(), cl = sv.cloneNode(true);
     cl.classList.add("rtfly");
     cl.style.cssText = `left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`;
@@ -11235,7 +11296,9 @@ var _a, _b, _c, _d;
     const a = $("estars"), b = $("rtwin") && $("rtwin").querySelector(".rtbar");
     if (!a || !b) return;
     const A2 = a.getBoundingClientRect(), B = b.getBoundingClientRect();
+    A2.rtp = 0;
     for (let k = 0; k < n * 3; k++) setTimeout(() => {
+      sfx2("rtswish", 0.6);
       const f = document.createElement("i");
       f.className = "rtff";
       f.textContent = "\u{1F6A9}";
@@ -11244,7 +11307,8 @@ var _a, _b, _c, _d;
       const dx = B.left + B.width * (0.2 + Math.random() * 0.6) - parseFloat(f.style.left), dy = B.top - parseFloat(f.style.top);
       f.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 0 }, { transform: `translate(calc(-50% + ${dx * 0.4}px),calc(-50% + ${dy * 0.3 - 50}px)) scale(1.4) rotate(-15deg)`, opacity: 1, offset: 0.45 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.6) rotate(10deg)`, opacity: 0.9 }], { duration: 750, easing: "ease-in-out" }).onfinish = () => {
         f.remove();
-        sfx2("tick", 0.35);
+        A2.rtp = (A2.rtp || 0) + 1;
+        sfx2("rtland", 0.8);
       };
     }, k * 110);
   }, rtBurst2 = function(el3, cols, n) {
@@ -11321,6 +11385,9 @@ var _a, _b, _c, _d;
       r.ss = r.f;
       saveTI2();
     }
+    if (pe && !grew) setTimeout(() => {
+      if (!$("start").hidden && $("route").hidden) sfx2("rtcreak", 0.8);
+    }, 1700);
   }, renderRoute2 = function(anim) {
     var _a2;
     const r = rt2(), L = $("rtlist"), pe = rtPend();
@@ -11354,6 +11421,7 @@ var _a, _b, _c, _d;
         e.classList.remove("bump");
         void e.offsetWidth;
         e.classList.add("bump");
+        sfx2("rtbump");
       }
       requestAnimationFrame(() => requestAnimationFrame(() => {
         L.querySelectorAll(".rtl i").forEach((e) => e.style.height = e.dataset.h * 100 + "%");
@@ -11377,12 +11445,30 @@ var _a, _b, _c, _d;
     let i = 1;
     while (rtNeed2(i) < f) i++;
     return i;
+  }, rtAmbient2 = function() {
+    clearTimeout(rtAmb);
+    if ($("route").hidden) return;
+    sfx2("rtcrackle", 0.7);
+    if (Math.random() < 0.25) setTimeout(() => sfx2("rtcrackle", 0.5), 60);
+    rtAmb = setTimeout(rtAmbient2, 180 + Math.random() * 520);
+  }, rtShimmer2 = function() {
+    const L = $("rtlist"), lb = L.getBoundingClientRect();
+    for (const e of L.querySelectorAll(".rtn.big:not(.shd)")) {
+      const b = e.getBoundingClientRect();
+      if (b.bottom > lb.top && b.top < lb.bottom) {
+        e.classList.add("shd");
+        sfx2("rtshimmer", 0.8);
+        break;
+      }
+    }
   }, openRoute2 = function(from) {
     shFrom = from;
     $(from).hidden = true;
     $("route").hidden = false;
     renderRoute2(1);
     sfx2("rtopen");
+    setTimeout(rtAmbient2, 400);
+    setTimeout(rtShimmer2, 700);
     const L = $("rtlist"), c = L.querySelector(".rtn.cur");
     L.scrollTop = c ? c.offsetTop - L.offsetTop - L.clientHeight / 2 + 46 : L.scrollHeight;
   }, pctS2 = function(v) {
@@ -11512,6 +11598,7 @@ var _a, _b, _c, _d;
         if (wn) setTimeout(() => {
           wn.textContent = f1;
           wn.classList.add("bump");
+          sfx2("rtbump");
         }, 500);
         setTimeout(() => sfx2("rtfill", 0.8), 350);
         if (pe) setTimeout(() => {
@@ -13255,7 +13342,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -13501,7 +13588,7 @@ var _a, _b, _c, _d;
   } catch (e) {
   }
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-  const THR = { bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
+  const THR = { rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
   const MEL = [
     [76, -1, 74, -1, 72, -1, 69, -1, 72, -1, 74, 76, -1, -1, -1, -1],
     [77, -1, 76, -1, 74, -1, 72, -1, 74, -1, 72, 69, -1, -1, -1, -1],
@@ -13828,6 +13915,7 @@ var _a, _b, _c, _d;
   };
   let rtBusy = 0;
   const RTCOL = { n: ["#ffcf7a", "#d49a5c", "#fff"], p: ["#fff", "#c9d3d9", "#5cb8ff"], o: ["#ffe27a", "#f2c43c", "#fff"], e: ["#c77dff", "#a05cff", "#fff"], l: ["#ff6a4a", "#ffd84a", "#fff"], m: ["#5cd8ff", "#c77dff", "#ffd84a", "#fff"], g: ["#9ff", "#ffd84a", "#ff7ad9", "#7dff9a", "#fff"] };
+  let rtAmb = 0, rtSY = 0;
   if (!TI.own) {
     TI.own = DECK.filter((k) => "el".includes(rar(k)) && ((TI.lv[k] || 1) > 1 || ((TI.cp || {})[k] || 0) > 0));
     saveTI2();
@@ -14126,10 +14214,27 @@ var _a, _b, _c, _d;
   $("rtall").onclick = () => rtClaim2(1);
   $("rtlist").onclick = (ev) => {
     const b = ev.target.closest(".rtn.can");
-    if (b) rtClaim2(0);
+    if (b) return rtClaim2(0);
+    const l = ev.target.closest(".rtn.lock");
+    if (l) {
+      const c = l.querySelector(".rtc");
+      c.classList.remove("shk");
+      void c.offsetWidth;
+      c.classList.add("shk");
+      sfx2("rtrattle");
+    }
   };
+  $("rtlist").addEventListener("scroll", () => {
+    const L = $("rtlist");
+    if (Math.abs(L.scrollTop - rtSY) > 46) {
+      rtSY = L.scrollTop;
+      sfx2("rtscroll", 0.7);
+    }
+    rtShimmer2();
+  }, { passive: true });
   $("rtclose").onclick = () => {
     $("route").hidden = true;
+    clearTimeout(rtAmb);
     if (shFrom === "end") {
       $("end").hidden = false;
       const a = $("ptsn");
