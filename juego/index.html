@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='9.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='9.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -624,6 +624,10 @@ footer {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
+}
+#difs[hidden],
+#dnote[hidden] {
+  display: none !important;
 }
 .difs button {
   font: inherit;
@@ -7698,8 +7702,8 @@ footer {
       <li>Destruye el cuartel general y ganas al instante.</li>
     </ul>
     <div id="campc"></div>
-    <div class="difs" id="difs" role="radiogroup" aria-label="Dificultad"></div>
-    <div id="dnote"></div>
+    <div class="difs" id="difs" role="radiogroup" aria-label="Dificultad" hidden></div>
+    <div id="dnote" hidden></div>
     <div class="prow"><button class="btn" id="play">Jugar</button><button class="btn dkb" id="deckb">🃏 Baraja</button><button class="btn tbtn" id="torb">🏆 Torneo</button></div>
     <div id="ptsrow"><div id="ptsm"></div><button class="btn2" id="dgb" hidden aria-label="Regalo diario">🎁</button><button class="btn2" id="shopb">🛒 Tienda</button><button class="btn2" id="passb">🎖️ Pase</button><button class="btn2" id="misb">📋 Misiones</button></div>
     <div id="rec"></div>
@@ -15995,7 +15999,7 @@ var _a, _b, _c, _d;
     BONN = 0;
     if (!CAMPN) return;
     CAMPN = 0;
-    dif = campPrevDif && NIV[campPrevDif] && campPrevDif !== "camp" ? campPrevDif : "normal";
+    dif = "libre";
     if (campPrevField && TI.campo !== campPrevField) {
       TI.campo = campPrevField;
       BG = null;
@@ -16508,7 +16512,7 @@ var _a, _b, _c, _d;
   }, desExit2 = function() {
     if (!DESM) return;
     DESM = 0;
-    dif = desPrevDif && NIV[desPrevDif] ? desPrevDif : "normal";
+    dif = "libre";
     desPrevDif = null;
   }, desPlay2 = function() {
     campExit2();
@@ -16516,7 +16520,7 @@ var _a, _b, _c, _d;
       desPrevDif = dif;
       DESM = 1;
     }
-    dif = "normal";
+    dif = "libre";
     const R = desRule();
     start2();
     G.des = 1;
@@ -16816,7 +16820,7 @@ var _a, _b, _c, _d;
   }, owned2 = function(k) {
     return ST0.includes(k) || (TI.own || []).includes(k);
   }, rivalCan2 = function(k) {
-    const r = rar(k), n = CAMPN;
+    const r = rar(k), n = CAMPN || (dif === "libre" ? Math.min(TI.camp || 1, CMAX) : 0);
     if (r === "c") return true;
     if (r === "r") return !n || n >= 21;
     if (r === "e") return n ? n >= 101 : dif === "dificil" || dif === "experto";
@@ -16957,7 +16961,7 @@ var _a, _b, _c, _d;
     if (r === "w") {
       msEv2("win");
       if (p >= 3) msEv2("star3");
-      if (dif === "dificil" || dif === "experto" || G.camp >= 40) msEv2("hard");
+      if (dif === "dificil" || dif === "experto" || G.camp >= 40 || dif === "libre" && (TI.camp || 1) > 101) msEv2("hard");
     }
     {
       const b = bp(), l0 = bpLv(), m = (r === "w" ? 40 : r === "d" ? 20 : 10) + 5 * p;
@@ -19035,7 +19039,7 @@ var _a, _b, _c, _d;
     dificil: { n: "Dif\xEDcil", txt: "Reacciona r\xE1pido, apunta mejor, usa cartas \xE9picas y apoya sus ataques con unidades a distancia.", el: 0.95, think: [0.6, 1], react: 0.9, skip: 0.55, air: 0.6, spell: 5, push: 8.5, aim: 1.8, combo: 1, punish: 0 },
     experto: { n: "Experto", txt: "Reacciona al instante, usa \xE9picas y legendarias y ataca cuando te quedas sin suministros.", el: 1, think: [0.45, 0.75], react: 1, skip: 0.4, air: 0.85, spell: 4.5, push: 7.5, aim: 1.3, combo: 1, punish: 1 }
   };
-  let S = 20, DPR = 1, G = null, last = 0, id = 0, dif = "normal", rec = {}, pts = 0;
+  let S = 20, DPR = 1, G = null, last = 0, id = 0, dif = "libre", rec = {}, pts = 0;
   const PTS = { torre: 100, general: 300, victoria: 100 };
   const LVMAX = 5, UNC = { c: 250, r: 600, e: 2e3 }, LVC = [0, 100, 200, 350, 500], lvM = (k) => 1 + 0.08 * ((TI.lv[k] || 1) - 1);
   const VENT = { sum: { n: "Suministros extra", d: "Empiezas la partida con 8 de suministros en vez de 5.", c: 120, ic: "\u{1F4E6}" }, tor: { n: "Torres reforzadas", d: "Tus torres tienen un 25% m\xE1s de vida.", c: 200, ic: "\u{1F6E1}\uFE0F" }, rec: { n: "Recarga r\xE1pida", d: "Tus suministros se recargan un 15% m\xE1s r\xE1pido toda la partida.", c: 250, ic: "\u26A1" } };
@@ -19079,12 +19083,11 @@ var _a, _b, _c, _d;
   let TI = { lv: {}, inv: { sum: 0, tor: 0, rec: 0 }, campos: ["bosque"], campo: "bosque", skins: ["clasico"], skin: "clasico", tskins: ["hormigon"], tskin: "hormigon" };
   for (const k in NIV) rec[k] = { w: 0, l: 0, d: 0 };
   rec.camp = { w: 0, l: 0, d: 0 };
+  rec.libre = { w: 0, l: 0, d: 0 };
   try {
     const r2 = JSON.parse(localStorage.getItem("asedio-rec2") || "null");
     if (r2) for (const k in rec) Object.assign(rec[k], r2[k]);
     else Object.assign(rec.normal, JSON.parse(localStorage.getItem("asedio-rec") || "{}"));
-    const d = localStorage.getItem("asedio-dif");
-    if (NIV[d]) dif = d;
     pts = Math.max(0, +localStorage.getItem("asedio-pts") || 0);
     const ti = JSON.parse(localStorage.getItem("asedio-tienda") || "null");
     if (ti) {
@@ -19526,6 +19529,11 @@ var _a, _b, _c, _d;
   const CMAX = 200, campBio = (n) => CBIO.find((b) => n <= b[0])[1], campTop = () => Math.min(TI.camp || 1, CMAX), campEm = (n) => n <= 20 ? 0.7 + 0.1 * (n - 1) / 19 : n <= 40 ? 0.9 + 0.05 * (n - 21) / 19 : n <= 100 ? 1 + 0.12 * (n - 41) / 59 : n <= 150 ? 1 + 0.1 * (n - 101) / 49 : 1 + 0.12 * (n - 151) / 49, campBand = (n) => n <= 20 ? "Muy f\xE1cil" : n <= 40 ? "F\xE1cil" : n <= 100 ? "Normal" : n <= 150 ? "Medio" : "Dif\xEDcil";
   const NMF = { el: 0.55, think: [2.3, 3.2], react: 0.3, skip: 0.92, air: 0.1, spell: 12, push: 11, aim: 3.8 }, NMF2 = { el: 0.62, think: [2, 2.8], react: 0.35, skip: 0.88, air: 0.12, spell: 11, push: 10.5, aim: 3.5 }, NMED = { el: 0.85, think: [0.8, 1.3], react: 0.85, skip: 0.6, air: 0.45, spell: 5.5, push: 8.5, aim: 2.2 };
   const CANC = [[1, NMF], [20, NMF2], [21, NIV.facil], [40, NIV.facil], [41, NIV.normal], [100, NIV.normal], [101, NMED], [150, NMED], [151, NIV.dificil], [200, NIV.dificil]];
+  Object.defineProperty(NIV, "libre", { get() {
+    const n = Math.min(TI.camp || 1, CMAX), o = campNiv2(n);
+    o.n = campBand(n);
+    return o;
+  }, enumerable: false, configurable: true });
   Object.defineProperty(NIV, "camp", { value: campNiv2(1), writable: true, enumerable: false, configurable: true });
   let CAMPN = 0, campPrevDif = null, campPrevField = null;
   const campHelp = (n) => TI.cl && TI.cl.n === n && TI.cl.l >= 2 ? Math.min(3, TI.cl.l - 1) : 0;
@@ -19771,7 +19779,8 @@ var _a, _b, _c, _d;
   }
   const recTxt = () => {
     if (dif === "camp") return "Campa\xF1a: " + Math.min((TI.camp || 1) - 1, CMAX) + " de " + CMAX + " niveles superados";
-    const r = rec[dif];
+    const r = rec[dif] || rec.libre;
+    if (dif === "libre") return `Batalla libre \xB7 ${NIV.libre.n} (seg\xFAn tu campa\xF1a) \xB7 victorias ${r.w} \xB7 derrotas ${r.l} \xB7 empates ${r.d}`;
     return `${NIV[dif].n}: victorias ${r.w} \xB7 derrotas ${r.l} \xB7 empates ${r.d}`;
   };
   $("difs").addEventListener("click", (ev) => {
