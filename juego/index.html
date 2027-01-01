@@ -1209,6 +1209,22 @@ footer {
 .card[data-r=l] {
   animation: legb 2.4s linear infinite;
 }
+#slist .it.lk {
+  opacity: .62;
+  filter: grayscale(.5);
+}
+#hand .card[data-r=l],
+#next .card[data-r=l] {
+  border-color: #ffd84a;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, .667),
+    0 0 12px rgba(255, 216, 74, .8),
+    inset 0 0 10px rgba(255, 216, 74, .4);
+}
+#hand .card[data-r=e] {
+  border-color: #c77dff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .667), 0 0 9px rgba(199, 125, 255, .6);
+}
 @keyframes legb {
   0%, 100% {
     border-color: #ffd84a;
@@ -3749,6 +3765,42 @@ var _a, _b, _c, _d;
     c.drawImage(SI(n), r[0], r[1], r[2], r[3], -w / 2, -h / 2, w, h);
     c.restore();
   }, spr2 = function(c, k, x, y, s, t, team, o) {
+    const B = C[k] && C[k].base;
+    if (!B) return spr02(c, k, x, y, s, t, team, o);
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    const R0 = s * 1.5, pu = 0.75 + 0.25 * Math.sin((t || 0) * 4), g = c.createRadialGradient(x, y, 0, x, y, R0);
+    g.addColorStop(0, `rgba(255,214,90,${0.42 * pu})`);
+    g.addColorStop(0.55, `rgba(255,170,40,${0.18 * pu})`);
+    g.addColorStop(1, "rgba(255,170,40,0)");
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(x, y, R0, 0, 7);
+    c.fill();
+    c.restore();
+    spr02(c, B, x, y, s * 1.1, t, team, o);
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 4; i++) {
+      const a = (t || 0) * 1.6 + i * Math.PI / 2, rr = s * 1.05, px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr * 0.8, z = s * 0.13 * (0.6 + 0.4 * Math.sin((t || 0) * 7 + i));
+      c.fillStyle = "#fff2b0";
+      c.beginPath();
+      c.moveTo(px, py - z * 2);
+      c.lineTo(px + z * 0.5, py);
+      c.lineTo(px, py + z * 2);
+      c.lineTo(px - z * 0.5, py);
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.moveTo(px - z * 2, py);
+      c.lineTo(px, py + z * 0.5);
+      c.lineTo(px + z * 2, py);
+      c.lineTo(px, py - z * 0.5);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+  }, spr02 = function(c, k, x, y, s, t, team, o) {
     var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i;
     o = o || {};
     team = team || 0;
@@ -6917,7 +6969,7 @@ var _a, _b, _c, _d;
   }, newGame2 = function() {
     id = 0;
     BGL = null;
-    const dk = [shuffle2([...DECK]), shuffle2([...DECK])];
+    const dk = [shuffle2(DECK.filter(owned2)), shuffle2(DECK.filter(rivalCan2))];
     G = {
       ents: [tower2(0, 3.5, 25), tower2(0, 14.5, 25), tower2(0, 9, 28.6, 1), tower2(1, 3.5, 7.5), tower2(1, 14.5, 7.5), tower2(1, 9, 4.2, 1)],
       pj: [],
@@ -6957,7 +7009,7 @@ var _a, _b, _c, _d;
     sfx2("play", team ? 0.5 : 1);
     if (k === "misil") sfx2("launch", 0.8, x);
     {
-      const ds = cd.cap ? "capfly" : { perro: "bark", granadero: "pin", pesado: "tracks", cohetes: "engine", furtivo: "jet", transporte: "rotor", bunker: "concrete", hospital: "tent", bombardeo: "siren", napalm: "napfly", kamikaze: "kamibuzz", cuartel: "build", blindado: "engine", antiaereo: "engine" }[k];
+      const ds = cd.cap ? "capfly" : { perro: "bark", granadero: "pin", pesado: "tracks", cohetes: "engine", furtivo: "jet", transporte: "rotor", bunker: "concrete", hospital: "tent", bombardeo: "siren", napalm: "napfly", kamikaze: "kamibuzz", cuartel: "build", blindado: "engine", antiaereo: "engine" }[cd.base || k];
       if (ds) sfx2(ds, team ? 0.5 : 0.9, x);
     }
     if (cd.carpet) {
@@ -6977,7 +7029,7 @@ var _a, _b, _c, _d;
     } else for (let n = 0; n < cd.cnt; n++) {
       const a = n / cd.cnt * Math.PI * 2, o = cd.cnt > 1 ? 0.55 : 0;
       const m = team ? G.em || 1 : lvM(k);
-      G.ents.push({ id: ++id, k, team, pw: m, x: x + Math.cos(a) * o, y: y + Math.sin(a) * o, hp: cd.hp * m, max: cd.hp * m, rad: cd.sz, air: !!cd.air, ang: team ? Math.PI / 2 : -Math.PI / 2, mine: !!cd.mine, fix: !!(cd.static || cd.mine), cd: 0, dep: 1, tg: null, rt: 0, mv: 0 });
+      G.ents.push({ id: ++id, k, bk: C[k].base || k, team, pw: m, x: x + Math.cos(a) * o, y: y + Math.sin(a) * o, hp: cd.hp * m, max: cd.hp * m, rad: cd.sz, air: !!cd.air, ang: team ? Math.PI / 2 : -Math.PI / 2, mine: !!cd.mine, fix: !!(cd.static || cd.mine), cd: 0, dep: 1, tg: null, rt: 0, mv: 0 });
     }
     if (!cd.spell && !cd.mine) {
       G.fx.push({ x, y, t: 0, dur: 0.5, k: "ring", r: 1.2 + cd.sz, c: "#e9dcb4" });
@@ -7048,13 +7100,13 @@ var _a, _b, _c, _d;
         burst2(e.x, e.y, 22, "debris", { v: 5, vz: 9, dur: 1.4, sz: 0.22 });
         burst2(e.x, e.y, 18, "ember", { v: 3, vz: 6, dur: 1.2, sz: 0.08 });
       } else if (e.team === 1 && msEv2("kill"), VEH.test(e.k)) {
-        if (!e.air && e.k !== "cuartel") {
+        if (!e.air && (e.bk || e.k) !== "cuartel") {
           G.wk = G.wk || [];
           G.wk.push({ x: e.x, y: e.y, k: e.k, team: e.team, ang: e.ang || 0, r: vr2(e), b: G.t });
           scar2("scorch", e.x, e.y, vr2(e) * 1.8);
           if (G.wk.length > 8) G.wk.shift();
         }
-        if (e.k === "transporte") {
+        if ((e.bk || e.k) === "transporte") {
           sfx2("crash", 1, e.x);
           G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.8, k: "boom", r: 2 });
           G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.5, k: "shock", r: 3 });
@@ -7095,7 +7147,7 @@ var _a, _b, _c, _d;
     if (G.pt.length > 450) G.pt.splice(0, G.pt.length - 450);
   }, spawnUnit2 = function(k, team, x, y) {
     const cd = C[k];
-    const e = { id: ++id, k, team, x: Math.max(0.5, Math.min(W - 0.5, x)), y: Math.max(0.5, Math.min(H - 0.5, y)), hp: cd.hp, max: cd.hp, rad: cd.sz, air: !!cd.air, ang: team ? Math.PI / 2 : -Math.PI / 2, mine: false, fix: false, cd: 0, dep: 0.4, tg: null, rt: 0, mv: 0 };
+    const e = { id: ++id, k, bk: cd.base || k, team, x: Math.max(0.5, Math.min(W - 0.5, x)), y: Math.max(0.5, Math.min(H - 0.5, y)), hp: cd.hp, max: cd.hp, rad: cd.sz, air: !!cd.air, ang: team ? Math.PI / 2 : -Math.PI / 2, mine: false, fix: false, cd: 0, dep: 0.4, tg: null, rt: 0, mv: 0 };
     G.ents.push(e);
     G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.4, k: "ring", r: 1, c: "#e9d9b0" });
     return e;
@@ -7106,16 +7158,16 @@ var _a, _b, _c, _d;
     u.la = G.t;
     {
       const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, az = u.air ? 0.55 : 0;
-      if (u.k === "bunker") {
+      if ((u.bk || u.k) === "bunker") {
         const mx = u.x + Math.cos(fa) * 1.1, my = u.y + Math.sin(fa) * 1.1;
         burst2(mx, my, 3, "spark", { a: fa, sp: 0.5, v: 4, dur: 0.12, sz: 0.08 });
         burst2(u.x, u.y, 1, "casing", { a: fa + Math.PI / 2, sp: 0.6, v: 2, vz: 3, dur: 0.7, sz: 0.07 });
         burst2(mx, my, 1, "smoke2", { a: fa, sp: 0.4, v: 0.8, dur: 0.6, sz: 0.15 });
         light2(mx, my, 1.2, "#ffc062", 0.08, 0.8);
-      } else if (u.k === "granadero") {
+      } else if ((u.bk || u.k) === "granadero") {
         sfx2("pin", u.team ? 0.3 : 0.5, u.x);
         burst2(u.x + Math.cos(fa) * 0.5, u.y + Math.sin(fa) * 0.5, 2, "dust", { a: fa, sp: 0.8, v: 1, dur: 0.4, sz: 0.12 });
-      } else if (u.k === "furtivo") {
+      } else if ((u.bk || u.k) === "furtivo") {
         sfx2("whoosh", u.team ? 0.3 : 0.5, u.x);
         for (const sd of [-1, 1]) {
           const mx = u.x + Math.cos(fa) * 0.4 - Math.sin(fa) * sd * 0.45, my = u.y - az + Math.sin(fa) * 0.4 + Math.cos(fa) * sd * 0.45;
@@ -7123,12 +7175,12 @@ var _a, _b, _c, _d;
           burst2(mx, my, 2, "smoke2", { a: fa + Math.PI, sp: 0.6, v: 1, dur: 0.8, sz: 0.16 });
         }
         light2(u.x, u.y - az, 1.4, "#ffb347", 0.12, 0.7);
-      } else if (u.k === "cohetes") {
+      } else if ((u.bk || u.k) === "cohetes") {
         const b = fa + Math.PI;
         burst2(u.x + Math.cos(b) * 0.9, u.y + Math.sin(b) * 0.9, 6, "smoke2", { a: b, sp: 1, v: 2.2, dur: 1.2, sz: 0.3 });
         burst2(u.x + Math.cos(b) * 0.7, u.y + Math.sin(b) * 0.7, 6, "fire", { a: b, sp: 0.7, v: 3.5, dur: 0.2, sz: 0.2 });
         light2(u.x, u.y, 1.8, "#ffb347", 0.15, 0.9);
-      } else if (u.k === "pesado") {
+      } else if ((u.bk || u.k) === "pesado") {
         sfx2("heavy", u.team ? 0.5 : 0.8, u.x);
         const mx = u.x + Math.cos(fa) * 1.8, my = u.y + Math.sin(fa) * 1.8;
         G.fx.push({ x: mx, y: my, t: 0, dur: 0.35, k: "shock", r: 2.2 });
@@ -7139,38 +7191,38 @@ var _a, _b, _c, _d;
         shake2(1.5);
       }
     }
-    if (u.k === "bazuca") {
+    if ((u.bk || u.k) === "bazuca") {
       const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0;
       burst2(u.x - Math.cos(fa) * 0.8, u.y - Math.sin(fa) * 0.8, 5, "smoke2", { a: fa + Math.PI, sp: 0.9, v: 2.2, dur: 1, sz: 0.28 });
       burst2(u.x - Math.cos(fa) * 0.6, u.y - Math.sin(fa) * 0.6, 6, "fire", { a: fa + Math.PI, sp: 0.7, v: 3.5, dur: 0.2, sz: 0.18 });
       burst2(u.x, u.y, 4, "dust", { v: 1.5, dur: 0.5, sz: 0.22 });
       light2(u.x - Math.cos(fa) * 0.7, u.y - Math.sin(fa) * 0.7, 1.6, "#ffb347", 0.15, 0.8);
     }
-    if (u.k === "antiaereo") {
+    if ((u.bk || u.k) === "antiaereo") {
       u.ab = (u.ab || 0) ^ 1;
       const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, sd = u.ab ? 0.15 : -0.15, mx = u.x + Math.cos(fa) * 1.4 - Math.sin(fa) * sd, my = u.y + Math.sin(fa) * 1.4 + Math.cos(fa) * sd;
       burst2(mx, my, 3, "spark", { a: fa, sp: 0.5, v: 4, dur: 0.15, sz: 0.08 });
       burst2(u.x, u.y, 1, "casing", { a: fa + Math.PI / 2, sp: 0.6, v: 2, vz: 3, dur: 0.7, sz: 0.07 });
     }
-    if (u.k === "tanque" || u.k === "artilleria" || u.k === "pesado") {
-      const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, d = u.k === "tanque" ? 1.3 : u.k === "pesado" ? 1.6 : 1.6, mx = u.x + Math.cos(fa) * d, my = u.y + Math.sin(fa) * d;
+    if ((u.bk || u.k) === "tanque" || (u.bk || u.k) === "artilleria" || (u.bk || u.k) === "pesado") {
+      const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, d = (u.bk || u.k) === "tanque" ? 1.3 : (u.bk || u.k) === "pesado" ? 1.6 : 1.6, mx = u.x + Math.cos(fa) * d, my = u.y + Math.sin(fa) * d;
       burst2(mx, my, 3, "smoke2", { a: fa, sp: 1.2, v: 1.4, dur: 1.2, sz: 0.3 });
       burst2(mx, my, 5, "fire", { a: fa, sp: 0.6, v: 3, dur: 0.18, sz: 0.22 });
       burst2(u.x, u.y, 6, "dust", { v: 1.8, dur: 0.6, sz: 0.25 });
       G.fx.push({ x: u.x, y: u.y, t: 0, dur: 0.3, k: "ring", r: 1.4, c: "#e9d9b0" });
-      shake2(u.k === "artilleria" ? 3 : 1.5);
+      shake2((u.bk || u.k) === "artilleria" ? 3 : 1.5);
     }
-    const k = GUN[u.k] || "rifle";
+    const k = GUN[u.bk || u.k] || "rifle";
     sfx2(k, u.team ? 0.6 : 0.8, u.x);
     if (k === "rifle" || k === "mg" || k === "sniper") {
       if (Math.random() < 0.4) setTimeout(() => sfx2("casing", 0.8, u.x), 250);
     }
-    if (k === "artilleria" || u.k === "artilleria" || k === "mortar") setTimeout(() => sfx2("whistle", 0.5, u.x), 300);
+    if (k === "artilleria" || (u.bk || u.k) === "artilleria" || k === "mortar") setTimeout(() => sfx2("whistle", 0.5, u.x), 300);
   }, shake2 = function(n) {
     G.shake = Math.min(14, G.shake + n);
   }, vr2 = function(e) {
     const k = C[e.k];
-    return k.static ? e.rad * 1.3 + 0.3 : (e.rad * 1.3 + 0.42) * (e.air ? 0.92 : 1) * (VBIG[e.k] || 1);
+    return k.static ? e.rad * 1.3 + 0.3 : (e.rad * 1.3 + 0.42) * (e.air ? 0.92 : 1) * (VBIG[e.bk || e.k] || 1);
   }, canHit2 = function(a, b) {
     return b.hp > 0 && !b.mine && b.team !== a.team && (!b.air || (a.tw || C[a.k].ha));
   }, pickTarget2 = function(u) {
@@ -7420,7 +7472,7 @@ var _a, _b, _c, _d;
             {
               const fa = Math.atan2(tg.y - u.y, tg.x - u.x);
               light2(u.x + Math.cos(fa) * u.rad * 1.3, u.y + Math.sin(fa) * u.rad * 1.3, VEH.test(u.k) ? 1.6 : 1, "#ffc062", 0.09, 0.7);
-              if (!u.air && !VEH.test(u.k) || u.k === "torreta" || u.k === "jeep" || u.k === "helicoptero") burst2(u.x, u.y, 1, "casing", { a: fa + Math.PI / 2, sp: 0.6, v: 2, vz: 3, dur: 0.7, sz: 0.07 });
+              if (!u.air && !VEH.test(u.k) || (u.bk || u.k) === "torreta" || (u.bk || u.k) === "jeep" || (u.bk || u.k) === "helicoptero") burst2(u.x, u.y, 1, "casing", { a: fa + Math.PI / 2, sp: 0.6, v: 2, vz: 3, dur: 0.7, sz: 0.07 });
               G.fx.push({ x: u.x + Math.cos(fa) * u.rad * 1.3, y: u.y + Math.sin(fa) * u.rad * 1.3 - (u.air ? 0.55 : 0), t: 0, dur: 0.07, k: "flash", a: fa });
             }
             G.pj.push({ x: u.x, y: u.y, tg, d: cd.d * (u.pw || 1) * (u.bA > 0 ? 1.6 : 1) * (cd.vv && !tg.tw && VEH.test(tg.k) ? cd.vv : 1) * (cd.vair && tg.air ? cd.vair : 1), sp: cd.psp || 9, col: cd.pj, spl: cd.spl, team: u.team, src: u.k });
@@ -7429,10 +7481,10 @@ var _a, _b, _c, _d;
               u.svt = 0.16;
             }
           } else {
-            if (GUN[u.k]) shotSfx2(u);
+            if (GUN[u.bk || u.k]) shotSfx2(u);
             hurt2(tg, cd.d * (u.pw || 1) * (u.bA > 0 ? 1.6 : 1));
             u.atk = 0.15;
-            if (u.k === "perro") {
+            if ((u.bk || u.k) === "perro") {
               sfx2("bite", u.team ? 0.3 : 0.5, tg.x);
               G.fx.push({ x: tg.x, y: tg.y - 0.3, t: 0, dur: 0.3, k: "bite", a: Math.atan2(tg.y - u.y, tg.x - u.x) });
               burst2(tg.x, tg.y - 0.2, 3, "dust", { v: 1.5, dur: 0.3, sz: 0.12 });
@@ -7454,15 +7506,15 @@ var _a, _b, _c, _d;
           u.tr = (u.tr || 0) * 0.85 + dd / Math.max(dt, 1e-3) * 0.15;
         }
         {
-          const tk = TRK[u.k];
+          const tk = TRK[u.bk || u.k];
           if (tk) {
             u.td = (u.td || 0) + sp;
             if (u.td > 0.3) {
               u.td = 0;
-              if (u.k === "tanque" && Math.random() < 0.5) burst2(u.x - Math.cos(u.ang) * 0.85, u.y - Math.sin(u.ang) * 0.85, 1, "smoke2", { v: 0.2, dur: 1, sz: 0.16 });
+              if ((u.bk || u.k) === "tanque" && Math.random() < 0.5) burst2(u.x - Math.cos(u.ang) * 0.85, u.y - Math.sin(u.ang) * 0.85, 1, "smoke2", { v: 0.2, dur: 1, sz: 0.16 });
               scar2(tk[0], u.x, u.y, tk[1], u.ang);
             }
-          } else if (!u.air && (SOLD.test(u.k) || u.k === "perro")) {
+          } else if (!u.air && (SOLD.test(u.k) || (u.bk || u.k) === "perro")) {
             u.fp = (u.fp || 0) + sp;
             if (u.fp > 0.38) {
               u.fp = 0;
@@ -7744,7 +7796,7 @@ var _a, _b, _c, _d;
     G.lt = G.lt.filter((l) => l.t < l.dur);
     for (const e of G.ents) {
       if (e.tw || e.hp <= 0) continue;
-      if (e.k === "kamikaze" && !e.dep && e.tg && e.tg.hp > 0) {
+      if ((e.bk || e.k) === "kamikaze" && !e.dep && e.tg && e.tg.hp > 0) {
         const dd = d2(e, e.tg);
         e.bp = (e.bp || 0) - dt;
         if (e.bp <= 0 && dd < 6) {
@@ -7752,15 +7804,15 @@ var _a, _b, _c, _d;
           sfx2("beep", 0.5, e.x);
         }
       }
-      if (e.k === "kamikaze" && !e.dep && Math.random() < dt * 25) burst2(e.x, e.y - 0.55, 1, "ember", { v: 0.3, vz: 0, dur: 0.35, sz: 0.07, col: "#ff4a3a" });
-      if (e.k === "cuartel") {
+      if ((e.bk || e.k) === "kamikaze" && !e.dep && Math.random() < dt * 25) burst2(e.x, e.y - 0.55, 1, "ember", { v: 0.3, vz: 0, dur: 0.35, sz: 0.07, col: "#ff4a3a" });
+      if ((e.bk || e.k) === "cuartel") {
         e.ch = (e.ch || 0) - dt;
         if (e.ch <= 0) {
           e.ch = 0.5;
           burst2(e.x + 0.65 * (e.team ? -1 : 1), e.y - 1.1, 1, "smoke2", { a: -1.57, sp: 0.4, v: 0.5, dur: 2, sz: 0.3, col: "#9aa3a8" });
         }
       }
-      if (e.k === "blindado" && e.mv) {
+      if ((e.bk || e.k) === "blindado" && e.mv) {
         e.ex = (e.ex || 0) - dt;
         if (e.ex <= 0) {
           e.ex = 0.18;
@@ -7768,7 +7820,7 @@ var _a, _b, _c, _d;
           burst2(e.x + Math.cos(ba) * 1.1, e.y + Math.sin(ba) * 1.1, 1, "smoke2", { a: ba, sp: 0.5, v: 0.8, dur: 1, sz: 0.22, col: "#55595c" });
         }
       }
-      if (e.k === "helicoptero" && !e.dep) {
+      if ((e.bk || e.k) === "helicoptero" && !e.dep) {
         e.dw = (e.dw || 0) - dt;
         if (e.dw <= 0) {
           e.dw = 0.12;
@@ -7776,7 +7828,7 @@ var _a, _b, _c, _d;
           burst2(e.x + Math.cos(a) * 1.2, e.y + Math.sin(a) * 1.2, 1, "dust", { a, sp: 0.3, v: 1.6, dur: 0.5, sz: 0.22 });
         }
       }
-      if (e.mv && (e.k === "tanque" || e.k === "jeep" || e.k === "artilleria")) {
+      if (e.mv && ((e.bk || e.k) === "tanque" || (e.bk || e.k) === "jeep" || (e.bk || e.k) === "artilleria")) {
         e.dt2 = (e.dt2 || 0) - dt;
         if (e.dt2 <= 0) {
           e.dt2 = 0.14;
@@ -7962,7 +8014,7 @@ var _a, _b, _c, _d;
     const d = $("chask");
     d.querySelector(".cv").innerHTML = chestSVG2(c.t, 0);
     d.querySelector("h2").textContent = CHT[c.t].n;
-    d.querySelector(".ct").innerHTML = `\u2B50 ${CHT[c.t].pts[0]}\u2013${CHT[c.t].pts[1]} puntos \xB7 \u{1F0CF} ${CHT[c.t].cards} cartas${c.t === "o" ? " \xB7 \u{1F4E6} ventaja segura" : c.t === "m" ? " \xB7 \u{1F381} 1 de cada ventaja \xB7 \u{1F7EA} 2 cartas \xE9picas o legendarias seguras \xB7 \u{1F3F0} 10 % de torres exclusivas" : c.t === "g" ? " de 12 tipos \xB7 \u{1F381} 3 de cada ventaja \xB7 \u{1F7E5} 2 legendarias y 2 \xE9picas seguras \xB7 \u2B06\uFE0F 2 mejoras gratis \xB7 \u{1F3F0} 35 % de torres exclusivas" : ""}`;
+    d.querySelector(".ct").innerHTML = `\u2B50 ${CHT[c.t].pts[0]}\u2013${CHT[c.t].pts[1]} puntos \xB7 \u{1F0CF} ${CHT[c.t].cards} cartas${c.t === "o" ? " \xB7 \u{1F4E6} ventaja segura" : c.t === "m" ? " \xB7 \u{1F381} 1 de cada ventaja \xB7 \u{1F7EA} 2 cartas \xE9picas o legendarias seguras \xB7 \u{1F3F0} 10 % de torres exclusivas" : c.t === "g" ? " de 12 tipos \xB7 \u{1F381} 3 de cada ventaja \xB7 \u{1F7E5} 2 legendarias y 2 \xE9picas seguras \xB7 \u2B06\uFE0F 2 mejoras gratis \xB7 \u{1F3F0} 35 % de torres exclusivas" : ""}${CHL[c.t] ? ` \xB7 \u{1F7EA} \xE9pica ${pctS2(CHL[c.t][0])} \xB7 \u{1F7E8} legendaria ${pctS2(CHL[c.t][1])}` : ""}`;
     const b1 = d.querySelector("#chun"), b2 = d.querySelector("#chnow");
     b1.hidden = !!c.end;
     b1.disabled = busy;
@@ -7981,7 +8033,26 @@ var _a, _b, _c, _d;
     const M = rwM(), it = [], p = Math.round((T.pts[0] + Math.random() * (T.pts[1] - T.pts[0])) * M);
     pts += p;
     it.push({ ic: "\u2B50", tx: p + " puntos" });
-    const sh = (a) => a.sort(() => Math.random() - 0.5), EL = T.mega === 2 ? [...sh(DECK.filter((k) => rar(k) === "l")).slice(0, 2), ...sh(DECK.filter((k) => rar(k) === "e")).slice(0, 2)] : T.mega ? sh(DECK.filter((k) => "el".includes(rar(k)))).slice(0, 2) : [], pool = [...EL, ...DECK.filter((k) => !EL.includes(k)).sort(() => Math.random() - 0.5).slice(0, T.ty - EL.length)];
+    const sh = (a) => a.sort(() => Math.random() - 0.5), EL = [], pk = (r) => {
+      const a = sh(DECK.filter((k2) => r.includes(rar(k2)) && !EL.includes(k2))), nu = a.filter((k2) => !owned2(k2));
+      const k = (nu.length && Math.random() < 0.7 ? nu : a)[0];
+      if (k) EL.push(k);
+    };
+    if (T.mega === 2) {
+      pk("l");
+      pk("l");
+      pk("e");
+      pk("e");
+    } else if (T.mega) {
+      pk("el");
+      pk("el");
+    } else {
+      const L = CHL[c.t] || [0, 0];
+      if (Math.random() < L[0]) pk("e");
+      if (Math.random() < L[1]) pk("l");
+    }
+    const pool = [...EL, ...sh(DECK.filter((k) => "cr".includes(rar(k)))).slice(0, Math.max(1, T.ty - EL.length))];
+    TI.own = TI.own || [];
     let left = Math.round(T.cards * Math.min(M, 2));
     TI.cp = TI.cp || {};
     pool.forEach((k, j) => {
@@ -7995,7 +8066,9 @@ var _a, _b, _c, _d;
         TI.lv[k] = (TI.lv[k] || 1) + 1;
         up = 1;
       }
-      it.push({ k, r: rar(k), tx: C[k].n + " \xD7" + n, up: up ? "\xA1Nivel " + TI.lv[k] + "!" : "" });
+      const nw = !owned2(k);
+      if (nw) TI.own.push(k);
+      it.push({ k, r: rar(k), tx: (nw ? "\xA1NUEVA carta " + RARN[rar(k)].toLowerCase() + "! " : "") + C[k].n + " \xD7" + n, up: nw ? "\u{1F513} Desbloqueada" : up ? "\xA1Nivel " + TI.lv[k] + "!" : "" });
     });
     for (let v = T.v; v > 0; v--) if (v >= 1 || Math.random() < v) {
       const ks = Object.keys(VENT), k = ks[Math.random() * ks.length | 0];
@@ -8007,7 +8080,7 @@ var _a, _b, _c, _d;
         TI.inv[k] += 3;
         it.push({ ic: VENT[k].ic, tx: "3 \xD7 " + VENT[k].n });
       }
-      for (const k of DECK.filter((k2) => (TI.lv[k2] || 1) < LVMAX).sort((a, b) => (TI.lv[a] || 1) - (TI.lv[b] || 1) || Math.random() - 0.5).slice(0, 2)) {
+      for (const k of DECK.filter((k2) => owned2(k2) && (TI.lv[k2] || 1) < LVMAX).sort((a, b) => (TI.lv[a] || 1) - (TI.lv[b] || 1) || Math.random() - 0.5).slice(0, 2)) {
         TI.lv[k] = (TI.lv[k] || 1) + 1;
         it.push({ k, r: "x", tx: "\u2B06\uFE0F Mejora gratis: " + C[k].n, up: "\xA1Nivel " + TI.lv[k] + "!" });
       }
@@ -8145,7 +8218,7 @@ var _a, _b, _c, _d;
       BPQ.push(r.ch);
       out.push([CHI[r.ch], CHT[r.ch].n + " (se abre ahora)"]);
     } else if (r.cd) {
-      const ks = [...DECK].sort(() => Math.random() - 0.5).slice(0, r.cd >= 10 ? 2 : 1);
+      const ks = DECK.filter(owned2).sort(() => Math.random() - 0.5).slice(0, r.cd >= 10 ? 2 : 1);
       let l = r.cd;
       ks.forEach((k, j) => {
         const n = j === ks.length - 1 ? l : Math.ceil(l / 2);
@@ -8533,15 +8606,15 @@ var _a, _b, _c, _d;
   }, vfx2 = function(u, dt) {
     var _a2, _b2;
     const r = Math.random, az = u.air ? 0.55 : 0;
-    if (VEH.test(u.k) && !C[u.k].static && u.k !== "transporte" && u.k !== "kamikaze") {
+    if (VEH.test(u.k) && !C[u.k].static && (u.bk || u.k) !== "transporte" && (u.bk || u.k) !== "kamikaze") {
       const hr = u.hp / u.max;
       if (hr < 0.5 && r() < dt * (hr < 0.25 ? 12 : 5)) burst2(u.x + (r() - 0.5) * 0.5, u.y - az, 1, hr < 0.25 && r() < 0.45 ? "fire" : "smoke2", { v: 0.4, vz: 1.8, dur: 1.3, sz: hr < 0.25 ? 0.3 : 0.24 });
       if (hr < 0.25 && r() < dt * 3) burst2(u.x, u.y - az, 1, "spark", { v: 2, dur: 0.3, sz: 0.06 });
     }
-    if (u.k === "perro") {
+    if ((u.bk || u.k) === "perro") {
       if (r() < dt * 0.12) sfx2(u.mv ? "bark" : "growl", u.team ? 0.2 : 0.35, u.x);
       if (u.mv && r() < dt * 9) burst2(u.x + (r() - 0.5) * 0.3, u.y + 0.1, 1, "dust", { v: 0.7, dur: 0.45, sz: 0.15 });
-    } else if (u.k === "pesado") {
+    } else if ((u.bk || u.k) === "pesado") {
       if (u.mv) {
         u.tk = (u.tk || 0) - dt;
         if (u.tk <= 0) {
@@ -8555,12 +8628,12 @@ var _a, _b, _c, _d;
         const sd = r() < 0.5 ? -1 : 1, pa = (u.ang || 0) + Math.PI / 2 * sd;
         burst2(u.x + Math.cos(pa) * 0.75, u.y + Math.sin(pa) * 0.75, 1, "dust", { v: 0.5, dur: 0.8, sz: 0.3 });
       }
-    } else if (u.k === "cohetes") {
+    } else if ((u.bk || u.k) === "cohetes") {
       if (u.mv && r() < dt * 4) {
         const b = (u.ang || 0) + Math.PI;
         burst2(u.x + Math.cos(b) * 1, u.y + Math.sin(b) * 1, 1, "smoke2", { a: b, sp: 0.5, v: 0.6, dur: 1, sz: 0.2 });
       }
-    } else if (u.k === "furtivo") {
+    } else if ((u.bk || u.k) === "furtivo") {
       const b = (u.ang || 0) + Math.PI, ex = u.x + Math.cos(b) * 0.75, ey = u.y - az + Math.sin(b) * 0.75;
       if (r() < dt * 30) burst2(ex, ey, 1, "fire", { a: b, sp: 0.25, v: 3, dur: 0.16, sz: 0.13 });
       if (r() < dt * 10) burst2(ex, ey, 1, "smoke2", { a: b, sp: 0.3, v: 1, dur: 0.8, sz: 0.14 });
@@ -8576,7 +8649,7 @@ var _a, _b, _c, _d;
         G.fx.push({ x: u.x, y: u.y - az, t: 0, dur: 0.45, k: "shock", r: 1.6 });
         burst2(u.x, u.y - az, 6, "spark", { v: 2.5, dur: 0.3, sz: 0.06, col: "#ffffff" });
       }
-    } else if (u.k === "transporte") {
+    } else if ((u.bk || u.k) === "transporte") {
       u.dw = (u.dw || 0) - dt;
       if (u.dw <= 0) {
         u.dw = 0.3;
@@ -8585,10 +8658,10 @@ var _a, _b, _c, _d;
         burst2(u.x + (r() - 0.5), u.y + (r() - 0.5), 2, "dust", { v: 2.4, dur: 0.6, sz: 0.26 });
       }
       if (u.hp < u.max * 0.6 && r() < dt * (u.hp < u.max * 0.3 ? 14 : 6)) burst2(u.x + (r() - 0.5) * 0.6, u.y - az, 1, u.hp < u.max * 0.3 && r() < 0.4 ? "fire" : "smoke2", { v: 0.5, vz: 2, dur: 1.2, sz: 0.26 });
-    } else if (u.k === "hospital") {
+    } else if ((u.bk || u.k) === "hospital") {
       if (r() < dt * 4) burst2(u.x + (r() - 0.5) * 1.6, u.y + (r() - 0.5) * 1.2, 1, "ember", { v: 0.2, vz: 2.5, dur: 1.4, sz: 0.09, col: "#5cff8a" });
       u.fl2 = (u.fl2 || 0) + dt;
-    } else if (u.k === "bunker") {
+    } else if ((u.bk || u.k) === "bunker") {
       if (u.hp < u.max * 0.4 && r() < dt * 4) burst2(u.x + (r() - 0.5), u.y, 1, "smoke2", { v: 0.4, vz: 1.5, dur: 1.3, sz: 0.25 });
     }
   }, gqCycle2 = function() {
@@ -8712,6 +8785,15 @@ var _a, _b, _c, _d;
       o.appendChild(d);
       setTimeout(() => d.remove(), 4200);
     }
+  }, pctS2 = function(v) {
+    return v >= 1 ? "segura" : (v * 100 < 1 ? (v * 100).toFixed(1) : Math.round(v * 100)) + " %";
+  }, owned2 = function(k) {
+    return "cr".includes(rar(k)) || (TI.own || []).includes(k);
+  }, rivalCan2 = function(k) {
+    const r = rar(k), n = CAMPN;
+    if ("cr".includes(r)) return true;
+    if (r === "e") return n ? n >= 15 : dif === "dificil" || dif === "experto";
+    return n ? n >= 40 : dif === "experto";
   }, confetti3 = function() {
     const o = $("end"), cols = ["#ffd84a", "#5cff8a", "#ff6b6b", "#5cb8ff", "#c77dff", "#fff"];
     for (let i = 0; i < 46; i++) {
@@ -9119,7 +9201,7 @@ var _a, _b, _c, _d;
       c.globalAlpha = e.dep && !chute ? 0.45 + 0.55 * (1 - e.dep) : 1;
       const isS = SOLD.test(e.k) && !e.dep, bob = e.mv && !e.air && !VEH.test(e.k) ? Math.sin(t * 14 + e.id) : 0;
       const idle = isS && !e.mv && G.t - (e.la || -9) > 1.4, ch = e.cheer > 0 ? Math.abs(Math.sin(t * 11 + e.id)) : 0;
-      let sc = (e.dep ? 1 + e.dep * (chute ? 0.6 : 0.4) : 1) * (1 + Math.abs(bob) * 0.05) * (idle ? 1 + Math.sin(t * 3 + e.id) * 0.025 : 1) * (1 + ch * 0.16) * (e.rk && e.k === "mortero" ? 0.92 : 1);
+      let sc = (e.dep ? 1 + e.dep * (chute ? 0.6 : 0.4) : 1) * (1 + Math.abs(bob) * 0.05) * (idle ? 1 + Math.sin(t * 3 + e.id) * 0.025 : 1) * (1 + ch * 0.16) * (e.rk && (e.bk || e.k) === "mortero" ? 0.92 : 1);
       const lunge = e.atk ? s * 0.12 : 0;
       let ea = ((_c2 = e.ang) != null ? _c2 : e.team ? Math.PI / 2 : -Math.PI / 2) + bob * 0.07 + (idle ? Math.sin(t * 1.2 + e.id * 1.7) * 0.4 : 0) + (ch ? Math.sin(t * 20) * 0.15 : 0);
       const aim = e.tg && e.tg.hp > 0 ? Math.atan2(e.tg.y - e.y, e.tg.x - e.x) : ea;
@@ -9146,7 +9228,7 @@ var _a, _b, _c, _d;
           c.restore();
         }
       }
-      if (e.k === "franco" && e.tg && e.tg.hp > 0 && !e.mv) {
+      if ((e.bk || e.k) === "franco" && e.tg && e.tg.hp > 0 && !e.mv) {
         c.save();
         c.globalCompositeOperation = "lighter";
         c.strokeStyle = `rgba(255,40,40,${0.25 + 0.15 * Math.sin(t * 9)})`;
@@ -9195,7 +9277,7 @@ var _a, _b, _c, _d;
         c.drawImage(glowC2("#fff6dc"), hx - z2, hy - z2, z2 * 2, z2 * 2);
         c.restore();
       }
-      if (e.k === "lanzallamas" && !e.dep) {
+      if ((e.bk || e.k) === "lanzallamas" && !e.dep) {
         const nx = x + ox + Math.cos(ea) * r * 1.05 + Math.cos(ea + 1.57) * r * 0.12, ny = y + oy + Math.sin(ea) * r * 1.05 + Math.sin(ea + 1.57) * r * 0.12, z2 = r * (0.18 + 0.06 * Math.sin(t * 25 + e.id));
         c.save();
         c.globalCompositeOperation = "lighter";
@@ -9300,7 +9382,7 @@ var _a, _b, _c, _d;
       e.hpd = Math.max(e.hp, ((_e = e.hpd) != null ? _e : e.max) - e.max * 0.6 * FDT);
       if (e.clone) GL2(x, y - lift, r * 1.3, "#4ff0ff", 0.3);
       if (e.bA > 0) GL2(x, y - lift, r * 1.2, "#ff4d3a", 0.25);
-      if (e.k === "hospital") GL2(x, y, r * 1.9, "#5cff8a", 0.22 + 0.08 * Math.sin(t * 3));
+      if ((e.bk || e.k) === "hospital") GL2(x, y, r * 1.9, "#5cff8a", 0.22 + 0.08 * Math.sin(t * 3));
       if (e.hp < e.max) {
         const hd = e.hpd;
         BARS.push(() => {
@@ -9328,7 +9410,7 @@ var _a, _b, _c, _d;
       }
     }
     for (const e of G.ents) {
-      if (e.k !== "ingeniero" || e.hp <= 0 || !e.rpt || G.t - e.rpt > 0.15) continue;
+      if ((e.bk || e.k) !== "ingeniero" || e.hp <= 0 || !e.rpt || G.t - e.rpt > 0.15) continue;
       const a = e.ang || 0, tx = e.rpx * s, ty = e.rpy * s, hx = e.x * s + Math.cos(a + 0.9) * s * 0.7, hy = e.y * s + Math.sin(a + 0.9) * s * 0.7;
       c.save();
       c.globalCompositeOperation = "lighter";
@@ -10300,7 +10382,7 @@ var _a, _b, _c, _d;
         const d = C[k], m = lvM(k), r = rar(k);
         ci.style.setProperty("--rc", { c: "#cfd6d9", r: "#ff9a2e", e: "#c77dff", l: "#ffd84a" }[r]);
         const tg = d.cap ? "Potencia tus tropas" : d.spell ? "Hechizo de zona" : d.mine ? "Trampa" : d.static ? "Defensa" : d.bld ? "Ataca edificios" : d.heal ? "Cura aliados" : d.ha || d.air ? "Tierra y aire" : "Tierra";
-        ci.innerHTML = `<b>${d.n}</b><span class="rt">${RARN[r]}</span><span class="st">${d.hp ? `<span>\u2764 ${Math.round(d.hp * m)}${d.cnt > 1 ? "\xD7" + d.cnt : ""}</span>` : ""}${d.d ? `<span>\u2694 ${Math.round(d.d * m)}</span>` : ""}<span>\u{1F3AF} ${tg}</span></span>`;
+        ci.innerHTML = `<b>${d.n}</b><span class="rt">${RARN[r]}${RBON[r] > 1 ? " +" + Math.round((RBON[r] - 1) * 100) + "%" : ""}</span><span class="st">${d.hp ? `<span>\u2764 ${Math.round(d.hp * m)}${d.cnt > 1 ? "\xD7" + d.cnt : ""}</span>` : ""}${d.d ? `<span>\u2694 ${Math.round(d.d * m)}</span>` : ""}<span>\u{1F3AF} ${tg}</span></span>`;
         ci.classList.add("on");
       } else ci.classList.remove("on");
     }
@@ -10379,11 +10461,19 @@ var _a, _b, _c, _d;
     const L = $("slist");
     L.innerHTML = "";
     if (shTab === "cartas") {
-      $("snote").textContent = "Cada nivel da un 8% m\xE1s de vida y da\xF1o. Sube con puntos o juntando cartas de los cofres (\u{1F0CF}).";
-      for (const k of DECK) {
+      $("snote").textContent = "Cada nivel da un 8% m\xE1s de vida y da\xF1o. Sube con puntos o juntando cartas de los cofres (\u{1F0CF}). Las \xE9picas y legendarias se desbloquean solo en cofres: cuanto mejor el cofre, m\xE1s suerte.";
+      for (const k of [...DECK.filter(owned2), ...DECK.filter((k2) => !owned2(k2))]) {
         const lv = TI.lv[k] || 1, mx = lv >= LVMAX, cost = LVC[lv];
         const d = document.createElement("div");
         d.className = "it";
+        if (!owned2(k)) {
+          d.classList.add("lk");
+          d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}</div><div class="t2" style="color:${rar(k) === "l" ? "#ffd84a" : "#c77dff"}">${RARN[rar(k)]} +${Math.round((RBON[rar(k)] - 1) * 100)}%</div><div class="t2">\u{1F512} Solo sale en cofres</div><button disabled>Bloqueada</button></div>`;
+          const g2 = d.firstChild.getContext("2d");
+          if (icons[k]) g2.drawImage(icons[k], 0, 0);
+          L.appendChild(d);
+          continue;
+        }
         d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}</div><div class="pips">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</div><div class="t2">Nivel ${lv}${lv > 1 ? " \xB7 +" + Math.round((lvM(k) - 1) * 100) + "%" : ""}${mx ? "" : ` \xB7 \u{1F0CF} ${(TI.cp || {})[k] || 0}/${CPN[lv]}`}</div><button data-buy="lv:${k}" ${mx || pts < cost ? "disabled" : ""}>${mx ? "M\xE1ximo" : "Mejorar \u2605" + cost}</button></div>`;
         const g = d.firstChild.getContext("2d");
         if (icons[k]) g.drawImage(icons[k], 0, 0);
@@ -10496,7 +10586,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -10539,7 +10629,11 @@ var _a, _b, _c, _d;
     transporte: { n: "Helitransporte", c: 6, hp: 1150, d: 48, r: 1.6, s: 1.05, as: 0.8, cnt: 1, sz: 0.72, air: 1, bld: 1, drop: 3, dropk: "paraca" },
     bunker: { n: "B\xFAnker", c: 4, hp: 1600, d: 55, r: 4.6, s: 0, as: 0.55, cnt: 1, sz: 0.7, static: 1, life: 40, pj: "#ffd75a", psp: 14 },
     hospital: { n: "Hospital de campa\xF1a", c: 4, hp: 750, d: 0, r: 0, s: 0, as: 1, cnt: 1, sz: 0.7, static: 1, life: 30, heal: 42, aura: 3.2 },
-    bombardeo: { n: "Bombardeo a\xE9reo", c: 5, spell: 1, d: 210, td: 80, rad: 1.6, carpet: 4 }
+    bombardeo: { n: "Bombardeo a\xE9reo", c: 5, spell: 1, d: 210, td: 80, rad: 1.6, carpet: 4 },
+    heroe: { n: "H\xE9roe de guerra", c: 5, hp: 1250, d: 230, r: 0.9, s: 1.5, as: 1, cnt: 1, sz: 0.62, base: "comando" },
+    titan: { n: "Tanque Tit\xE1n", c: 8, hp: 3600, d: 250, r: 2.5, s: 0.45, as: 2, cnt: 1, sz: 1, spl: 1.3, base: "pesado" },
+    fantasma: { n: "Escuadr\xF3n fantasma", c: 6, hp: 420, d: 135, r: 2.6, s: 2.1, as: 1.1, cnt: 2, sz: 0.55, air: 1, ha: 1, pj: "rocket", psp: 12, base: "furtivo" },
+    tormenta: { n: "Tormenta de acero", c: 6, spell: 1, d: 220, td: 90, rad: 1.8, carpet: 6, base: "bombardeo" }
   };
   const DECK = Object.keys(C);
   const cv = document.getElementById("c"), cx = cv.getContext("2d"), $ = (i) => document.getElementById(i);
@@ -10672,11 +10766,19 @@ var _a, _b, _c, _d;
   let BG = null;
   const icons = {};
   const IW = 120, IH = 160;
-  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo", l: "blindado clon pesado transporte" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
+  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo", l: "blindado clon pesado transporte heroe titan fantasma tormenta" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
   const rar = (k) => {
     for (const r in RAR) if (RAR[r].split(" ").includes(k)) return r;
     return "c";
   };
+  const RBON = { c: 1, r: 1.08, e: 1.2, l: 1.35 };
+  for (const k of DECK) {
+    const cd = C[k], m = RBON[rar(k)];
+    if (m === 1) continue;
+    for (const f of ["d", "td", "heal", "dps"]) if (cd[f]) cd[f] = Math.round(cd[f] * m);
+    if (cd.hp > 1) cd.hp = Math.round(cd.hp * m);
+    if (cd.cap) cd.dur = Math.round(cd.dur * (1 + (m - 1) * 0.6) * 10) / 10;
+  }
   const RANGOS = [["Recluta", 0], ["Soldado", 200], ["Cabo", 500], ["Sargento", 1e3], ["Teniente", 1800], ["Capit\xE1n", 3e3], ["Comandante", 4500], ["Coronel", 6500], ["General", 9e3]];
   let xp = +((_a = localStorage.getItem("asedio-xp")) != null ? _a : -1);
   if (xp < 0) {
@@ -10730,7 +10832,8 @@ var _a, _b, _c, _d;
   const units = () => G.ents.filter((e) => !e.tw && e.hp > 0);
   const d2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const VBIG = { drones: 1.45, cazas: 1.4, furtivo: 1.25, transporte: 1.15 };
-  const VEH = /^(tanque|jeep|artilleria|helicoptero|bombardero|drones|cazas|torreta|antiaereo|blindado|kamikaze|cuartel|cohetes|pesado|furtivo|transporte|bunker|hospital)$/;
+  const VEH0 = /^(tanque|jeep|artilleria|helicoptero|bombardero|drones|cazas|torreta|antiaereo|blindado|kamikaze|cuartel|cohetes|pesado|furtivo|transporte|bunker|hospital)$/;
+  const VEH = { test: (k) => VEH0.test(C[k] && C[k].base || k) };
   const GUN = { granadero: "mortar", cohetes: "rpg", pesado: "cannon", furtivo: "rpg", transporte: "mg", bunker: "mg", bazuca: "rpg", antiaereo: "aa", blindado: "mg", recluta: "rifle", peloton: "rifle", comando: "rifle", paraca: "rifle", franco: "sniper", torreta: "mg", helicoptero: "mg", drones: "mg", jeep: "mg", tanque: "cannon", artilleria: "cannon", mortero: "mortar", lanzallamas: "flame", bombardero: "whistle" };
   const SOLD = /^(recluta|peloton|comando|franco|mortero|lanzallamas|medico|paraca|bazuca|ingeniero|granadero)$/;
   const CHT = {
@@ -10966,6 +11069,11 @@ var _a, _b, _c, _d;
   if (!TI.tut && !st2().match && (TI.camp || 1) <= 1) setTimeout(tutShow2, 600);
   else if (!TI.tut) {
     TI.tut = 1;
+    saveTI2();
+  }
+  const CHL = { n: [0.03, 3e-3], p: [0.08, 0.01], o: [0.2, 0.03], e: [1, 0.08], l: [0.6, 1] };
+  if (!TI.own) {
+    TI.own = DECK.filter((k) => "el".includes(rar(k)) && ((TI.lv[k] || 1) > 1 || ((TI.cp || {})[k] || 0) > 0));
     saveTI2();
   }
   const recTxt = () => {
