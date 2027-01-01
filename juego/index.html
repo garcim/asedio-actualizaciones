@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='7.1';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='7.2';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -5524,7 +5524,7 @@ var _a, _b, _c, _d;
       c.restore();
     }
   }, spr02 = function(c, k, x, y, s, t, team, o) {
-    var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i, _j, _k;
+    var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i, _j, _k, _l, _m;
     o = o || {};
     team = team || 0;
     const a = (_a2 = o.ang) != null ? _a2 : team ? Math.PI / 2 : -Math.PI / 2, cm = CAM[team], A2 = TEAM[team];
@@ -5537,7 +5537,274 @@ var _a, _b, _c, _d;
       if (c.roundRect) c.roundRect(x0, y0, w, h, r);
       else c.rect(x0, y0, w, h);
     };
-    if (k === "fusileros") {
+    if (k === "goliat") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      el2(c, s * 0.12, s * 0.15, s * 1.35, s * 1.15, "#00000035");
+      for (const sy of [-1, 1]) {
+        c.fillStyle = "#1c1c1c";
+        RR(-s * 1.2, sy * s * 0.78 - s * 0.24, s * 2.4, s * 0.48, s * 0.12);
+        c.fill();
+        c.fillStyle = "#3a3a3a";
+        const ph = t * 6 % 1;
+        for (let i = 0; i < 9; i++) c.fillRect(-s * 1.15 + (i + ph) % 9 * s * 0.26, sy * s * 0.78 - s * 0.22, s * 0.06, s * 0.44);
+      }
+      const g = c.createLinearGradient(0, -s * 0.6, 0, s * 0.6);
+      g.addColorStop(0, mix2(cm.m, "#ffffff", 0.2));
+      g.addColorStop(1, mix2(cm.d, "#000000", 0.3));
+      c.fillStyle = g;
+      c.strokeStyle = "#c8961c";
+      c.lineWidth = Math.max(1.5, s * 0.07);
+      RR(-s * 1.1, -s * 0.58, s * 2.2, s * 1.16, s * 0.16);
+      c.fill();
+      c.stroke();
+      c.restore();
+      c.save();
+      c.translate(x, y);
+      c.rotate((_b2 = o.aim) != null ? _b2 : a);
+      const kk = (o.rk || 0) * 2;
+      c.fillStyle = "#2f332d";
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      for (const dy of [-0.2, 0.2]) {
+        RR(s * 0.1 - kk * s * 0.25, dy * s - s * 0.09, s * 1.55, s * 0.18, s * 0.05);
+        c.fill();
+        c.stroke();
+        RR(s * 1.5 - kk * s * 0.25, dy * s - s * 0.12, s * 0.22, s * 0.24, s * 0.05);
+        c.fill();
+        c.stroke();
+      }
+      const g2 = c.createRadialGradient(-s * 0.15, -s * 0.15, s * 0.05, 0, 0, s * 0.62);
+      g2.addColorStop(0, mix2(cm.m, "#ffffff", 0.35));
+      g2.addColorStop(1, cm.d);
+      c.fillStyle = g2;
+      c.strokeStyle = "#c8961c";
+      c.lineWidth = Math.max(1.5, s * 0.07);
+      c.beginPath();
+      c.moveTo(-s * 0.55, -s * 0.5);
+      c.lineTo(s * 0.35, -s * 0.45);
+      c.lineTo(s * 0.5, 0);
+      c.lineTo(s * 0.35, s * 0.45);
+      c.lineTo(-s * 0.55, s * 0.5);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      el2(c, -s * 0.15, 0, s * 0.2, s * 0.2, A2);
+      c.fillStyle = "#ffd84a";
+      c.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const b = i / 5 * Math.PI * 2 - Math.PI / 2;
+        c.lineTo(-s * 0.15 + Math.cos(b) * s * 0.12, Math.sin(b) * s * 0.12);
+        const b2 = b + Math.PI / 5;
+        c.lineTo(-s * 0.15 + Math.cos(b2) * s * 0.05, Math.sin(b2) * s * 0.05);
+      }
+      c.fill();
+      c.restore();
+    } else if (k === "mecha") {
+      const st3 = Math.sin(t * 7) * (o.ic ? 0 : 1);
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      c.scale(1.25, 1.25);
+      el2(c, s * 0.1, s * 0.12, s * 0.9, s * 0.8, "#00000035");
+      c.fillStyle = "#3a3f38";
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 0.2 + st3 * s * 0.25, -s * 0.62, s * 0.5, s * 0.26, s * 0.08);
+      c.fill();
+      c.stroke();
+      RR(-s * 0.2 - st3 * s * 0.25, s * 0.36, s * 0.5, s * 0.26, s * 0.08);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#2b2f2a";
+      for (const sy of [-1, 1]) {
+        RR(s * 0.05, sy * s * 0.62 - s * 0.11, s * 1.1, s * 0.22, s * 0.05);
+        c.fill();
+        c.fillStyle = "#ffd84a";
+        c.fillRect(s * 1.05, sy * s * 0.62 - s * 0.06, s * 0.12, s * 0.12);
+        c.fillStyle = "#2b2f2a";
+      }
+      c.fillStyle = cm.d;
+      c.strokeStyle = "#c8961c";
+      c.lineWidth = Math.max(1.5, s * 0.07);
+      for (const sy of [-1, 1]) {
+        el2(c, 0, sy * s * 0.6, s * 0.24, s * 0.22, cm.m);
+        c.beginPath();
+        c.ellipse(0, sy * s * 0.6, s * 0.24, s * 0.22, 0, 0, 7);
+        c.stroke();
+      }
+      const g = c.createRadialGradient(-s * 0.1, -s * 0.1, s * 0.05, 0, 0, s * 0.55);
+      g.addColorStop(0, mix2(cm.m, "#ffffff", 0.3));
+      g.addColorStop(1, cm.d);
+      c.fillStyle = g;
+      RR(-s * 0.45, -s * 0.42, s * 0.85, s * 0.84, s * 0.2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#1c2a35";
+      RR(s * 0.12, -s * 0.2, s * 0.22, s * 0.4, s * 0.08);
+      c.fill();
+      c.fillStyle = `rgba(120,240,255,${0.6 + 0.4 * Math.sin(t * 5)})`;
+      c.fillRect(s * 0.2, -s * 0.15, s * 0.08, s * 0.3);
+      el2(c, -s * 0.2, 0, s * 0.12, s * 0.12, A2);
+      c.restore();
+    } else if (k === "railgun") {
+      el2(c, x + s * 0.1, y + s * 0.15, s * 1.2, s * 1.05, "#00000030");
+      c.save();
+      c.translate(x, y);
+      c.fillStyle = "#4a5256";
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const b = i / 8 * Math.PI * 2 + Math.PI / 8;
+        c.lineTo(Math.cos(b) * s * 0.95, Math.sin(b) * s * 0.95);
+      }
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#e0a83a";
+      for (let i = 0; i < 8; i++) {
+        const b = i / 8 * Math.PI * 2;
+        c.fillRect(Math.cos(b) * s * 0.78 - s * 0.05, Math.sin(b) * s * 0.78 - s * 0.05, s * 0.1, s * 0.1);
+      }
+      c.rotate((_c2 = o.aim) != null ? _c2 : a);
+      const kk = (o.rk || 0) * 3, gl = 0.5 + 0.5 * Math.sin(t * 6);
+      c.fillStyle = "#2b2f2a";
+      RR(-s * 0.2 - kk * s * 0.2, -s * 0.2, s * 2, s * 0.14, s * 0.04);
+      c.fill();
+      RR(-s * 0.2 - kk * s * 0.2, s * 0.06, s * 2, s * 0.14, s * 0.04);
+      c.fill();
+      for (let i = 0; i < 4; i++) {
+        const xx = s * 0.3 + i * s * 0.38 - kk * s * 0.2;
+        c.fillStyle = "#8a9094";
+        RR(xx, -s * 0.3, s * 0.14, s * 0.6, s * 0.04);
+        c.fill();
+        c.fillStyle = `rgba(110,240,255,${0.35 + 0.6 * gl * (i % 2 ? 1 : 0.7)})`;
+        c.fillRect(xx + s * 0.03, -s * 0.26, s * 0.08, s * 0.52);
+      }
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      c.fillStyle = `rgba(110,240,255,${0.25 + 0.35 * gl})`;
+      c.fillRect(-s * 0.1 - kk * s * 0.2, -s * 0.05, s * 1.9, s * 0.1);
+      c.restore();
+      el2(c, -s * 0.25, 0, s * 0.4, s * 0.4, cm.d);
+      c.strokeStyle = "#c8961c";
+      c.lineWidth = Math.max(1.5, s * 0.07);
+      c.beginPath();
+      c.arc(-s * 0.25, 0, s * 0.4, 0, 7);
+      c.stroke();
+      el2(c, -s * 0.25, 0, s * 0.16, s * 0.16, A2);
+      c.restore();
+    } else if (k === "orbital") {
+      if (o.ic) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(-0.5);
+        c.save();
+        c.globalCompositeOperation = "lighter";
+        const g = c.createLinearGradient(0, 0, 0, s * 1.6);
+        g.addColorStop(0, "#aff");
+        g.addColorStop(1, "#5cf8ff00");
+        c.fillStyle = g;
+        c.beginPath();
+        c.moveTo(-s * 0.12, 0);
+        c.lineTo(s * 0.12, 0);
+        c.lineTo(s * 0.35, s * 1.6);
+        c.lineTo(-s * 0.35, s * 1.6);
+        c.closePath();
+        c.fill();
+        c.restore();
+        c.fillStyle = "#2a4a8a";
+        c.strokeStyle = OL;
+        c.lineWidth = lw;
+        for (const sx of [-1, 1]) {
+          RR(sx > 0 ? s * 0.35 : -s * 1.15, -s * 0.28, s * 0.8, s * 0.56, s * 0.04);
+          c.fill();
+          c.stroke();
+          c.strokeStyle = "#8ab4ff";
+          c.lineWidth = Math.max(1, s * 0.03);
+          for (let i = 1; i < 4; i++) {
+            const xx = (sx > 0 ? s * 0.35 : -s * 1.15) + i * s * 0.2;
+            c.beginPath();
+            c.moveTo(xx, -s * 0.28);
+            c.lineTo(xx, s * 0.28);
+            c.stroke();
+          }
+          c.strokeStyle = OL;
+          c.lineWidth = lw;
+        }
+        c.fillStyle = "#d8dde0";
+        RR(-s * 0.35, -s * 0.35, s * 0.7, s * 0.7, s * 0.12);
+        c.fill();
+        c.stroke();
+        c.fillStyle = "#ffd84a";
+        RR(-s * 0.2, -s * 0.2, s * 0.4, s * 0.4, s * 0.08);
+        c.fill();
+        el2(c, 0, s * 0.38, s * 0.16, s * 0.12, "#5cf8ff");
+        c.restore();
+      } else {
+        c.save();
+        c.globalCompositeOperation = "lighter";
+        const g = c.createLinearGradient(x, y - s * 4, x, y);
+        g.addColorStop(0, "#5cf8ff00");
+        g.addColorStop(1, "#dff");
+        c.fillStyle = g;
+        c.fillRect(x - s * 0.25, y - s * 4, s * 0.5, s * 4);
+        el2(c, x, y, s * 0.5, s * 0.5, "#aff");
+        c.restore();
+      }
+    } else if (k === "nodriza") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      const bob = Math.sin(t * 2) * s * 0.04;
+      c.translate(0, bob);
+      c.fillStyle = mix2(cm.d, "#000000", 0.35);
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      c.beginPath();
+      c.moveTo(s * 1.2, 0);
+      c.lineTo(s * 0.2, -s * 1.25);
+      c.lineTo(-s * 0.9, -s * 1.1);
+      c.lineTo(-s * 1.15, 0);
+      c.lineTo(-s * 0.9, s * 1.1);
+      c.lineTo(s * 0.2, s * 1.25);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      const g = c.createLinearGradient(0, -s * 0.6, 0, s * 0.6);
+      g.addColorStop(0, mix2(cm.m, "#ffffff", 0.25));
+      g.addColorStop(1, cm.d);
+      c.fillStyle = g;
+      RR(-s * 0.9, -s * 0.42, s * 2, s * 0.84, s * 0.3);
+      c.fill();
+      c.strokeStyle = "#c8961c";
+      c.lineWidth = Math.max(1.5, s * 0.07);
+      c.stroke();
+      c.fillStyle = "#1c1c1c";
+      RR(-s * 0.55, -s * 0.18, s * 0.8, s * 0.36, s * 0.06);
+      c.fill();
+      c.fillStyle = `rgba(255,200,80,${0.5 + 0.4 * Math.sin(t * 4)})`;
+      for (let i = 0; i < 3; i++) c.fillRect(-s * 0.48 + i * s * 0.26, -s * 0.1, s * 0.16, s * 0.2);
+      c.fillStyle = "#1c2a35";
+      RR(s * 0.7, -s * 0.16, s * 0.3, s * 0.32, s * 0.1);
+      c.fill();
+      for (const [dx, dy] of [[0.2, -0.95], [0.2, 0.95], [-0.7, -0.8], [-0.7, 0.8]]) {
+        c.save();
+        c.translate(dx * s, dy * s);
+        c.globalAlpha *= 0.5;
+        el2(c, 0, 0, s * 0.38, s * 0.38, "#cfe");
+        c.globalAlpha /= 0.5;
+        c.rotate(t * 30);
+        c.fillStyle = "#555";
+        c.fillRect(-s * 0.36, -s * 0.035, s * 0.72, s * 0.07);
+        c.fillRect(-s * 0.035, -s * 0.36, s * 0.07, s * 0.72);
+        c.restore();
+        el2(c, dx * s, dy * s, s * 0.08, s * 0.08, A2);
+      }
+      c.restore();
+    } else if (k === "fusileros") {
       sol("sol_s", 1.2);
       c.save();
       c.translate(x, y);
@@ -5639,7 +5906,7 @@ var _a, _b, _c, _d;
       }
       c.save();
       c.translate(x, y);
-      c.rotate((_b2 = o.aim) != null ? _b2 : a);
+      c.rotate((_d2 = o.aim) != null ? _d2 : a);
       const kk = (o.rk || 0) * 2.5;
       c.fillStyle = "#3d423a";
       c.fillRect(-s * 0.85, -s * 0.42, s * 0.55, s * 0.12);
@@ -5759,7 +6026,7 @@ var _a, _b, _c, _d;
     } else if (k === "artpesada") {
       c.save();
       c.translate(x, y);
-      c.rotate((_c2 = o.aim) != null ? _c2 : a);
+      c.rotate((_e = o.aim) != null ? _e : a);
       const kk = (o.rk || 0) * 2;
       el2(c, s * 0.1, s * 0.12, s * 1.3, s * 0.95, "#00000030");
       c.strokeStyle = "#3d423a";
@@ -5957,7 +6224,7 @@ var _a, _b, _c, _d;
       sol("sol_h", 1.3);
       c.save();
       c.translate(x, y);
-      c.rotate((_d2 = o.aim) != null ? _d2 : a);
+      c.rotate((_f = o.aim) != null ? _f : a);
       c.fillStyle = cm.d;
       c.strokeStyle = OL;
       c.lineWidth = Math.max(1, s * 0.06);
@@ -6079,7 +6346,7 @@ var _a, _b, _c, _d;
         im2(c, "sandbagBrown", x + Math.cos(b) * s * 1.05, y + Math.sin(b) * s * 1.05, s * 0.85, b + Math.PI / 2);
       }
       el2(c, x, y, s * 0.62, s * 0.62, "#5d666b");
-      const r = AT.tankGreen_barrel2, aim = (_e = o.aim) != null ? _e : a, kick = (o.rk || 0) / 0.25;
+      const r = AT.tankGreen_barrel2, aim = (_g = o.aim) != null ? _g : a, kick = (o.rk || 0) / 0.25;
       if (r && READY) {
         const w = s * 0.32, h = w * r[3] / r[2];
         c.save();
@@ -6139,7 +6406,7 @@ var _a, _b, _c, _d;
         c.lineTo(Math.cos(b) * s * 0.98, Math.sin(b) * s * 0.98);
         c.stroke();
       }
-      const aim = (_f = o.aim) != null ? _f : a, kk = (o.rk || 0) / 0.25;
+      const aim = (_h = o.aim) != null ? _h : a, kk = (o.rk || 0) / 0.25;
       c.rotate(aim);
       c.fillStyle = "#1c2022";
       c.fillRect(s * 0.62, -s * 0.3, s * 0.34, s * 0.6);
@@ -6198,7 +6465,7 @@ var _a, _b, _c, _d;
         el2(c, x + u * s, y + v * s, s * 0.1, s * 0.1, Math.sin(t * 5 + u * 3) > 0 ? "#ff3b30" : "#5a1a16");
       }
     } else if (k === "tanque" || k === "pesado") {
-      const bw = s * (k === "pesado" ? 2.3 : 2.25), aim = (_g = o.aim) != null ? _g : a, kick = (o.rk || 0) / 0.25;
+      const bw = s * (k === "pesado" ? 2.3 : 2.25), aim = (_i = o.aim) != null ? _i : a, kick = (o.rk || 0) / 0.25;
       x += -Math.cos(aim) * kick * s * 0.18 + (o.mv ? Math.sin(t * 38) * s * 0.012 : Math.sin(t * 55) * s * 6e-3);
       y += -Math.sin(aim) * kick * s * 0.18;
       im2(c, team ? "tankBody_sand" : "tankBody_green", x, y, bw, a, Math.PI / 2);
@@ -6375,7 +6642,7 @@ var _a, _b, _c, _d;
         RR2(0.82, -0.42, 0.26, 0.84, 0.06, "#9fdcf0", 1);
         RR2(-1.15, -0.56, 1.55, 1.12, 0.12, cm.d, 1);
         {
-          const ga = ((_h = o.aim) != null ? _h : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_j = o.aim) != null ? _j : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(-0.4 * s, 0);
           c.rotate(ga);
@@ -6433,7 +6700,7 @@ var _a, _b, _c, _d;
         RR2(0.25, -0.45, 0.18, 0.9, 0.06, "#9fdcf0", 1);
         c.restore();
         {
-          const ga = ((_i = o.aim) != null ? _i : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_k = o.aim) != null ? _k : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(-0.25 * s, 0);
           c.rotate(ga);
@@ -6469,7 +6736,7 @@ var _a, _b, _c, _d;
           E(-0.72, 0, 0.06, 0.06, "#e5484d");
         }
         {
-          const ga = ((_j = o.aim) != null ? _j : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_l = o.aim) != null ? _l : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(-0.1 * s, 0);
           c.rotate(ga);
@@ -6491,7 +6758,7 @@ var _a, _b, _c, _d;
         E(0.95, -0.42, 0.05, 0.06, "#fff8c0");
         E(0.95, 0.42, 0.05, 0.06, "#fff8c0");
         {
-          const ga = ((_k = o.aim) != null ? _k : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_m = o.aim) != null ? _m : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(0.1 * s, 0);
           c.rotate(ga);
@@ -8635,6 +8902,46 @@ var _a, _b, _c, _d;
         N(0.25, 0.25, 2500, "bandpass", 0.3, 1, 0.3);
         [76, 79, 84, 88].forEach((m, i) => T(hz(m), 0.3, "triangle", 0.18, 0.34 + i * 0.06));
         break;
+      case "goliat":
+        T(45, 0.9, "sawtooth", 0.25, 0, 1.3);
+        N(0.9, 0.25, 180, "lowpass");
+        for (let i = 0; i < 4; i++) N(0.08, 0.2, 900, "bandpass", 0.2 + i * 0.18, 2);
+        break;
+      case "mechstep":
+        for (let i = 0; i < 3; i++) {
+          T(70, 0.18, "sine", 0.45, i * 0.3, 0.5);
+          N(0.1, 0.25, 1400, "bandpass", i * 0.3 + 0.03, 3);
+          T(900, 0.06, "square", 0.03, i * 0.3 + 0.08, 0.6);
+        }
+        break;
+      case "railcharge":
+        T(200, 0.8, "sawtooth", 0.08, 0, 8);
+        T(400, 0.8, "sine", 0.08, 0, 6);
+        N(0.8, 0.06, 3e3, "bandpass", 0, 4, 3);
+        break;
+      case "railshot":
+        T(1800, 0.25, "sawtooth", 0.18, 0, 0.1);
+        N(0.1, 0.5, 6e3, "highpass");
+        N(0.4, 0.3, 900, "bandpass", 0, 1, 0.3);
+        T(60, 0.35, "sine", 0.5, 0, 0.5);
+        break;
+      case "orbcharge":
+        for (let i = 0; i < 6; i++) T(hz(72 + i * 3), 0.25, "sine", 0.06, i * 0.08);
+        T(300, 1, "sawtooth", 0.05, 0, 4);
+        break;
+      case "orbital":
+        T(900, 0.9, "sawtooth", 0.18, 0, 0.15);
+        T(1400, 0.7, "square", 0.06, 0, 0.3);
+        N(1, 0.45, 2500, "bandpass", 0, 0.7, 0.2);
+        T(55, 0.9, "sine", 0.55, 0, 0.6);
+        N(0.5, 0.35, 300, "lowpass", 0.05);
+        break;
+      case "carrier":
+        T(80, 1.4, "sawtooth", 0.1, 0, 1.2);
+        T(120, 1.4, "sawtooth", 0.08, 0, 1.1);
+        N(1.4, 0.15, 500, "bandpass", 0, 1);
+        for (let i = 0; i < 3; i++) T(hz(64 + i * 5), 0.2, "triangle", 0.08, 0.6 + i * 0.12);
+        break;
       case "rtwhoosh":
         N(0.5, 0.3, 400, "bandpass", 0, 1.2, 6);
         T(300, 0.45, "sine", 0.12, 0, 3);
@@ -9208,6 +9515,10 @@ var _a, _b, _c, _d;
         G.fx.push({ x, y: ty, t: 0, dur: 0.75 + n * 0.16, k: "tgt", r: cd.rad });
         G.pj.push({ x, y: ty - dir * 3, sx: x, sy: ty - dir * 3, tx: x + (Math.random() - 0.5) * 0.4, ty, t: -n * 0.16, dur: 0.75, spell: k, team, pw: team ? G.em || 1 : lvM(k) });
       }
+    } else if (k === "orbital") {
+      G.fx.push({ x, y, t: 0, dur: 1.3, k: "tgt", r: cd.rad });
+      G.fx.push({ x, y, t: 0, dur: 1.4, k: "beam", c: "#5cf8ff" });
+      G.pj.push({ x, y: y - 14, sx: x, sy: y - 14, tx: x, ty: y, t: -0.4, dur: 0.8, spell: k, team, pw: team ? G.em || 1 : lvM(k) });
     } else if (cd.spell) {
       const kt = G.ents.find((e) => e.tw && e.king && e.team === team);
       G.pj.push({ x: kt.x, y: kt.y, sx: kt.x, sy: kt.y, tx: x, ty: y, t: 0, dur: 0.9, spell: k, team, pw: team ? G.em || 1 : lvM(k) });
@@ -9356,6 +9667,12 @@ var _a, _b, _c, _d;
   }, shotNew2 = function(u) {
     const k = u.k;
     if (!C[k].base) return;
+    if (k === "railgun") {
+      sfx2("railshot", 0.9, u.x);
+      shake2(2);
+      light2(u.x, u.y, 3, "#77ffff", 0.4, 0.5);
+    }
+    if (k === "mecha") sfx2("mg", 0.5, u.x);
     const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, ep = rar(k) === "e", col = { c: "#fff3d0", r: "#ffb347", e: "#c77dff", l: "#ffd84a" }[rar(k)], az = u.air ? 0.55 : 0, mx = u.x + Math.cos(fa) * 0.8, my = u.y - az + Math.sin(fa) * 0.8;
     light2(mx, my, 1.1, col, 0.1, 0.6);
     burst2(mx, my, 3, "spark", { a: fa, sp: 0.6, v: 3, dur: 0.2, sz: 0.08 });
@@ -9871,6 +10188,21 @@ var _a, _b, _c, _d;
         if (f >= 1) {
           p.done = 1;
           const cd = C[p.spell];
+          if (p.spell === "orbital") {
+            shake2(8);
+            G.flash = 0.45;
+            sfx2("orbital", 1, p.tx);
+            scar2("scorch", p.tx, p.ty, cd.rad);
+            G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: 1.2, k: "beam", c: "#aaeeff" });
+            {
+              const ox = p.tx, oy = p.ty, orr = cd.rad, g0 = G;
+              for (let i = 0; i < 3; i++) setTimeout(() => {
+                if (G === g0) G.fx.push({ x: ox, y: oy, t: 0, dur: 0.8, k: "ring", r: orr * (1 + i * 0.4), c: "#5cf8ff" });
+              }, i * 120);
+            }
+            burst2(p.tx, p.ty, 22, "spark", { v: 5, dur: 0.7, sz: 0.1, col: "#99ffff" });
+            light2(p.tx, p.ty, 4.5, "#77ffff", 0.5, 1.2);
+          }
           if (p.spell === "nuclear") {
             shake2(14);
             G.flash = 0.9;
@@ -11121,7 +11453,7 @@ var _a, _b, _c, _d;
       shake2(3);
     }
     sfx2(L ? "legend" : "epic", team ? 0.45 : 0.9, x);
-    const ex = { heroe: "bugle", titan: "heavy", fantasma: "cloak", enjambre: "kamibuzz", leviatan: "rotor", fortaleza: "jet", especiales: "whoosh", incendiario: "flame", asalto: "rotor", elite: "click", tormenta: "thunder" }[k];
+    const ex = { heroe: "bugle", titan: "heavy", fantasma: "cloak", enjambre: "kamibuzz", leviatan: "rotor", fortaleza: "jet", especiales: "whoosh", incendiario: "flame", asalto: "rotor", elite: "click", tormenta: "thunder", goliat: "goliat", mecha: "mechstep", railgun: "railcharge", orbital: "orbcharge", nodriza: "carrier" }[k];
     if (ex) setTimeout(() => sfx2(ex, team ? 0.4 : 0.8, x), L ? 380 : 220);
   }, deckFix2 = function(d) {
     const out = [];
@@ -13406,6 +13738,11 @@ var _a, _b, _c, _d;
     artpesada: { n: "Artiller\xEDa pesada", c: 6, hp: 700, d: 250, r: 8, s: 0.5, as: 3.2, cnt: 1, sz: 0.7, spl: 2, pj: "#333", base: "artilleria" },
     misilmovil: { n: "Lanzamisiles m\xF3vil", c: 6, hp: 820, d: 70, r: 6.5, s: 0.75, as: 2.8, cnt: 1, sz: 0.7, spl: 1.2, pj: "rocket", psp: 9, salvo: 6, base: "cohetes" },
     furtivob: { n: "Bombardero furtivo", c: 7, hp: 1250, d: 300, r: 1.6, s: 1.5, as: 2, cnt: 1, sz: 0.85, air: 1, bld: 1, spl: 1.5, pj: "#333", base: "bombardero" },
+    goliat: { n: "Goliat", c: 8, hp: 3300, d: 150, r: 2.6, s: 0.5, as: 1.2, cnt: 1, sz: 1, spl: 1.2, bld: 1, base: "pesado" },
+    mecha: { n: "Mecha de asalto", c: 6, hp: 1850, d: 62, r: 3.2, s: 0.8, as: 0.35, cnt: 1, sz: 0.85, ha: 1, pj: "#ffd84a", base: "comando" },
+    railgun: { n: "Ca\xF1\xF3n de riel", c: 6, hp: 1300, d: 430, r: 8.5, s: 0, as: 3, cnt: 1, sz: 0.7, static: 1, life: 35, pj: "rocket", psp: 22, base: "torreta" },
+    orbital: { n: "L\xE1ser orbital", c: 7, spell: 1, d: 620, td: 240, rad: 2.2, base: "misil" },
+    nodriza: { n: "Nave nodriza", c: 7, hp: 2e3, d: 45, r: 2.2, s: 0.8, as: 0.6, cnt: 1, sz: 1, air: 1, ha: 1, drop: 4, dropk: "drones", base: "transporte" },
     leviatan: { n: "Leviat\xE1n", c: 7, hp: 1700, d: 60, r: 1.8, s: 1, as: 0.7, cnt: 1, sz: 0.85, air: 1, bld: 1, drop: 3, dropk: "comando", base: "transporte" }
   };
   const DECK = Object.keys(C);
@@ -13481,7 +13818,7 @@ var _a, _b, _c, _d;
   let SKI = null;
   const SKS = /* @__PURE__ */ new Set(["tankBody_green", "tankGreen_barrel2", "tankGreen_barrel3", "bulletGreen2"]);
   const SI = (n) => SKI && (SKS.has(n) || n.endsWith("_0")) ? SKI : IMG;
-  const ART = { fusileros: 1, motoristas: 1, granadas: 1, antitanque: 1, dronmedico: 1, barricada: 1, artpesada: 1, misilmovil: 1, furtivob: 1 };
+  const ART = { goliat: 1, mecha: 1, railgun: 1, orbital: 1, nodriza: 1, fusileros: 1, motoristas: 1, granadas: 1, antitanque: 1, dronmedico: 1, barricada: 1, artpesada: 1, misilmovil: 1, furtivob: 1 };
   const GLC = {};
   let FIREB = null, SHD = null;
   const WRK = {};
@@ -13540,7 +13877,7 @@ var _a, _b, _c, _d;
   let BG = null;
   const icons = {};
   const IW = 120, IH = 160;
-  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro fusileros motoristas granadas", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker antitanque dronmedico barricada", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre artpesada misilmovil", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan furtivob" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
+  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro fusileros motoristas granadas", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker antitanque dronmedico barricada", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre artpesada misilmovil", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan furtivob goliat mecha railgun orbital nodriza" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
   const RK = {};
   for (const r in RAR) for (const k of RAR[r].split(" ")) RK[k] = r;
   const rar = (k) => RK[k] || "c";
