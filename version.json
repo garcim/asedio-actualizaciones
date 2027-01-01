@@ -1,6 +1,6 @@
 {
- "versionCode": 87,
- "versionName": "9.2",
- "notas": "Versión 9.2: las unidades del campo de batalla son nuevas en 3D, giran en 16 direcciones, andan y los tanques apuntan con la torreta.",
+ "versionCode": 88,
+ "versionName": "9.3",
+ "notas": "Unidades 3D más grandes y vistosas: sombras reales, destello al recibir daño, soldados que caen",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }

@@ -29,7 +29,7 @@ h1{margin:0;font-size:32px;color:#ffd84a;text-shadow:0 3px 0 #3a2800,0 0 18px #f
 .small{font-size:12px;color:#a8b49a}
 [hidden]{display:none!important}
 </style>
-<script>(function(){var V='9.2';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='9.3';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script></head>
@@ -40,7 +40,7 @@ Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pa
   <p class="sub">Juego de cartas militar en tiempo real · gratis y sin anuncios</p>
   <div class="feat"><span>🃏 40+ cartas</span><span>🗺️ Campaña de 100 niveles</span><span>💎 Cofres</span><span>📶 Sin internet</span></div>
 
-  <a class="btn" href="juego/?v=9.2">▶ JUGAR AHORA</a>
+  <a class="btn" href="juego/?v=9.3">▶ JUGAR AHORA</a>
   <p class="small" style="margin-top:-8px">Se abre en el navegador. No hay que instalar nada.</p>
 
   <button class="btn2" id="inst" hidden>📲 Instalar como app (1 toque)</button>
@@ -68,7 +68,7 @@ Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pa
       <li>Si pide permiso para <b>«instalar apps desconocidas»</b>, actívalo para Chrome y vuelve atrás.</li>
       <li>Si sale <b>Play Protect</b> («App no verificada» o «bloqueada»), toca <b>«Más detalles» → «Instalar de todas formas»</b>. Es normal en apps que no vienen de Play Store.</li>
       <li>Toca <b>Instalar</b> y luego <b>Abrir</b>.</li></ol>
-    <p class="small">Funciona desde Android 5. Versión 9.2.</p>
+    <p class="small">Funciona desde Android 5. Versión 9.3.</p>
   </div>
 
   <div class="card" style="text-align:center">

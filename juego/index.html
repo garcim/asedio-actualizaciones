@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='9.2';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='9.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -7726,8 +7726,9 @@ var _a, _b, _c, _d;
     c.globalCompositeOperation = "lighter";
     const R0 = s * 1.5, pu = 0.75 + 0.25 * Math.sin((t || 0) * 4), g = c.createRadialGradient(x, y, 0, x, y, R0);
     const EP = rar(k) === "e", c1 = EP ? "199,125,255" : "255,214,90", c2 = EP ? "150,70,255" : "255,170,40";
-    g.addColorStop(0, `rgba(${c1},${0.42 * pu})`);
-    g.addColorStop(0.55, `rgba(${c2},${0.18 * pu})`);
+    const a3 = c3On(k, team || 0) ? 0.5 : 1;
+    g.addColorStop(0, `rgba(${c1},${0.42 * pu * a3})`);
+    g.addColorStop(0.55, `rgba(${c2},${0.18 * pu * a3})`);
     g.addColorStop(1, `rgba(${c2},0)`);
     c.fillStyle = g;
     c.beginPath();
@@ -10868,6 +10869,13 @@ var _a, _b, _c, _d;
       im3.src = "campo/" + id2 + ".webp";
     }
     return e.src ? e : null;
+  }, c3Sz2 = function(k) {
+    var _a2;
+    const v = C3D[k];
+    if (v) return v;
+    const m = C3M[k], cd = C[k] || {};
+    const f = (_a2 = C3K[k]) != null ? _a2 : m.tipo === "inf" ? (cd.cnt || 1) >= 3 ? 1.15 : 1.28 : 1;
+    return C3D[k] = C3DT[m.tipo] * f;
   }, c3Pre2 = function(dk) {
     dk.forEach((d, t) => {
       for (const k of d) {
@@ -10915,22 +10923,36 @@ var _a, _b, _c, _d;
       f = 1;
     }
     return [Math.max(0, Math.min(8, Math.round((a + Math.PI / 2) / (Math.PI / 8)))), f];
-  }, c3Cell2 = function(c, src, m, row, j, f, x, y, sc) {
-    const w = m.cw * sc, h = m.ch * sc;
+  }, c3Cell2 = function(c, src, m, row, j, f, x, y, sc, sil) {
+    const w = m.cw * sc, h = m.ch * sc, sx = sil ? 0 : j * m.cw, sy = sil ? 0 : row * m.ch, sw = sil ? src.width : m.cw, sh = sil ? src.height : m.ch;
     if (f) {
       c.save();
       c.translate(x, y);
       c.scale(-1, 1);
-      c.drawImage(src, j * m.cw, row * m.ch, m.cw, m.ch, -m.ax * sc, -m.ay * sc, w, h);
+      c.drawImage(src, sx, sy, sw, sh, -m.ax * sc, -m.ay * sc, w, h);
       c.restore();
-    } else c.drawImage(src, j * m.cw, row * m.ch, m.cw, m.ch, x - m.ax * sc, y - m.ay * sc, w, h);
-  }, c3Draw2 = function(c, k, x, y, s, t, team, o) {
-    var _a2, _b2, _c2, _d2;
+    } else c.drawImage(src, sx, sy, sw, sh, x - m.ax * sc, y - m.ay * sc, w, h);
+  }, c3Sil2 = function(e, m, row, j, col) {
+    const S2 = e.sl || (e.sl = {}), id2 = col + row + "_" + j;
+    let cv2 = S2[id2];
+    if (cv2) return cv2;
+    const w = Math.ceil(m.cw / 2), h = Math.ceil(m.ch / 2);
+    cv2 = document.createElement("canvas");
+    cv2.width = w;
+    cv2.height = h;
+    const g = cv2.getContext("2d");
+    g.drawImage(e.src, j * m.cw, row * m.ch, m.cw, m.ch, 0, 0, w, h);
+    g.globalCompositeOperation = "source-in";
+    g.fillStyle = col;
+    g.fillRect(0, 0, w, h);
+    return S2[id2] = cv2;
+  }, c3Pick2 = function(k, s, t, team, o) {
+    var _a2, _b2, _c2;
     const m = C3M[k];
-    if (!m) return false;
+    if (!m) return null;
     const e = c3Get2(k, team);
-    if (!e) return false;
-    const sc = s * (C3D[k] || C3DT[m.tipo]) / (2 * m.rg);
+    if (!e) return null;
+    const sc = s * c3Sz2(k) / (2 * m.rg);
     let a = (_b2 = (_a2 = o.a3) != null ? _a2 : o.ang) != null ? _b2 : team ? Math.PI / 2 : -Math.PI / 2, j, f;
     if (m.tipo === "est" && C3FIX[k] != null) {
       j = C3FIX[k];
@@ -10941,11 +10963,52 @@ var _a, _b, _c, _d;
     }
     let row = 0;
     if (m.fr === 3 && o.mv) row = [1, 0, 2, 0][Math.floor(t * 8) % 4];
+    return { m, e, sc, a, j, f, row };
+  }, c3Shadow2 = function(c, k, x, y, s, t, team, o, lift) {
+    const p = c3Pick2(k, s, t, team, o);
+    if (!p) return false;
+    const { m, e, sc, j, f, row } = p, sil = c3Sil2(e, m, row, j, "#000"), w = m.cw * sc, h = m.ch * sc;
+    c.save();
+    if (lift) {
+      c.translate(x + lift * 0.5, y + lift * 0.8);
+      c.scale(f ? -0.92 : 0.92, 0.86);
+      c.globalAlpha = 0.24;
+      c.drawImage(sil, -m.ax * sc, -m.ay * sc, w, h);
+      c.globalAlpha = 0.14;
+      c.drawImage(sil, -m.ax * sc - w * 0.04, -m.ay * sc - h * 0.03, w * 1.08, h * 1.06);
+    } else {
+      const st3 = m.tipo === "inf" ? 0.5 : 0.38;
+      c.translate(x, y);
+      c.transform(f ? -1 : 1, 0, -0.42, -st3, 0, 0);
+      c.globalAlpha = 0.26;
+      c.drawImage(sil, -m.ax * sc, -m.ay * sc, w, h);
+      c.globalAlpha = 0.12;
+      c.drawImage(sil, -m.ax * sc - w * 0.04, -m.ay * sc - h * 0.02, w * 1.08, h * 1.04);
+    }
+    c.restore();
+    return true;
+  }, c3Draw2 = function(c, k, x, y, s, t, team, o) {
+    var _a2;
+    const p = c3Pick2(k, s, t, team, o);
+    if (!p) return false;
+    const { m, e, sc, a, j, f, row } = p, hf = o.hf > 0.06 ? Math.min(1, (o.hf - 0.06) * 12) * 0.8 : 0;
     c3Cell2(c, e.src, m, row, j, f, x, y, sc);
+    if (hf) {
+      c.save();
+      c.globalAlpha = hf;
+      c3Cell2(c, c3Sil2(e, m, row, j, "#fff"), m, row, j, f, x, y, sc, 1);
+      c.restore();
+    }
     if (m.tur) {
-      const ah = f ? Math.PI - (-Math.PI / 2 + j * Math.PI / 8) : -Math.PI / 2 + j * Math.PI / 8, [px, pz] = m.tur, gx = px * Math.sin(ah) + pz * Math.cos(ah), gz = -px * Math.cos(ah) + pz * Math.sin(ah), aim = (_d2 = o.aim) != null ? _d2 : a, kick = (o.rk || 0) / 0.25 * s * 0.12;
-      const [j2, f2] = c3Dir2(aim);
-      c3Cell2(c, e.src, m, m.rows - 1, j2, f2, x + gx * sc - Math.cos(aim) * kick, y + gz * C3SE * sc - Math.sin(aim) * kick * C3SE, sc);
+      const ah = f ? Math.PI - (-Math.PI / 2 + j * Math.PI / 8) : -Math.PI / 2 + j * Math.PI / 8, [px, pz] = m.tur, gx = px * Math.sin(ah) + pz * Math.cos(ah), gz = -px * Math.cos(ah) + pz * Math.sin(ah), aim = (_a2 = o.aim) != null ? _a2 : a, kick = (o.rk || 0) / 0.25 * s * 0.12;
+      const [j2, f2] = c3Dir2(aim), tx = x + gx * sc - Math.cos(aim) * kick, ty = y + gz * C3SE * sc - Math.sin(aim) * kick * C3SE;
+      c3Cell2(c, e.src, m, m.rows - 1, j2, f2, tx, ty, sc);
+      if (hf) {
+        c.save();
+        c.globalAlpha = hf;
+        c3Cell2(c, c3Sil2(e, m, m.rows - 1, j2, "#fff"), m, 0, 0, f2, tx, ty, sc, 1);
+        c.restore();
+      }
     }
     if (m.rot) {
       const ah = f ? Math.PI - (-Math.PI / 2 + j * Math.PI / 8) : -Math.PI / 2 + j * Math.PI / 8;
@@ -12360,7 +12423,7 @@ var _a, _b, _c, _d;
     }
     return true;
   }, hurt2 = function(e, d) {
-    var _a2;
+    var _a2, _b2;
     if (e.hp <= 0) return;
     if (e.bD > 0) {
       d *= 0.5;
@@ -12465,6 +12528,11 @@ var _a, _b, _c, _d;
     G.fx.push({ x: e.x, y: e.y - 0.3, t: 0, dur: 0.25, k: "hit" });
     if (e.hp <= 0) {
       e.hp = 0;
+      if (!e.tw && !e.air && !e.mine && C3M[e.k] && C3M[e.k].tipo === "inf" && c3On(e.k, e.team)) {
+        G.dd = G.dd || [];
+        G.dd.push({ k: e.k, team: e.team, x: e.x, y: e.y, ang: (_a2 = e.ang) != null ? _a2 : e.team ? Math.PI / 2 : -Math.PI / 2, r: vr2(e), b: G.t, dir: Math.random() < 0.5 ? -1 : 1 });
+        if (G.dd.length > 14) G.dd.shift();
+      }
       if (e.tw) {
         G.slo = { t: 0, dur: e.king ? 1.7 : 1.1, x: e.x, y: e.y, z: e.king ? 1.13 : 1.07 };
         for (let i = 0; i < 3; i++) setTimeout(() => {
@@ -12532,7 +12600,7 @@ var _a, _b, _c, _d;
         shake2(3);
       } else {
         if (SOLD.test(e.k)) {
-          G.fx.push({ x: e.x, y: e.y, t: 0, dur: 1.4, k: "fall", uk: e.k, tm: e.team, a: (_a2 = e.ang) != null ? _a2 : 0, rr: vr2(e), dir: Math.random() < 0.5 ? 1 : -1 });
+          G.fx.push({ x: e.x, y: e.y, t: 0, dur: 1.4, k: "fall", uk: e.k, tm: e.team, a: (_b2 = e.ang) != null ? _b2 : 0, rr: vr2(e), dir: Math.random() < 0.5 ? 1 : -1 });
           burst2(e.x, e.y, 1, "debris", { v: 2, vz: 6, dur: 1, sz: 0.18, col: e.team ? "#c9b07a" : "#3f7a34" });
         } else G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.4, k: "poof" });
         sfx2("poof", 0.7);
@@ -16831,6 +16899,18 @@ var _a, _b, _c, _d;
       c.restore();
       GL2(d.x * s, d.y * s, R2 * 1.2, "#ff6a1c", (1 - k) * 0.55);
     }
+    G.dd = (G.dd || []).filter((d) => G.t - d.b < 1.7);
+    for (const d of G.dd) {
+      const a = G.t - d.b, q = Math.min(1, a / 0.32), ro = d.dir * (q * q * (3 - 2 * q)) * 1.35 + (a > 0.32 && a < 0.45 ? d.dir * Math.sin((a - 0.32) / 0.13 * Math.PI) * 0.08 : 0);
+      c.save();
+      c.globalAlpha = a < 0.8 ? 1 : Math.max(0, 1 - (a - 0.8) / 0.9);
+      c.translate(d.x * s, d.y * s);
+      c.rotate(ro);
+      c.scale(1, 1 - q * 0.18);
+      c3Draw2(c, d.k, 0, 0, d.r * s, 0, d.team, { a3: d.ang });
+      c.restore();
+      if (a < 0.36 && a + FDT >= 0.32) burst2(d.x + d.dir * 0.35, d.y, 3, "dust", { v: 0.7, dur: 0.5, sz: 0.2 });
+    }
     G.wk = (G.wk || []).filter((w) => G.t - w.b < 9);
     for (const w of G.wk) {
       const w3 = !!c3Get2(w.k, w.team), key = w.k + w.team + "_" + Math.round(s * 10) + (w3 ? "d" + c3Dir2(w.ang).join("") : "");
@@ -16894,7 +16974,8 @@ var _a, _b, _c, _d;
       const chute = cd.any && e.dep > 0;
       const lift = e.air ? s * 0.55 : 0;
       const hov = e.air ? Math.sin(t * 3 + e.id) * s * 0.08 : 0;
-      {
+      const u3 = c3On(e.k, e.team);
+      if (!(u3 && !chute && c3Shadow2(c, e.k, x, y, r * (e.dep ? 1 + e.dep * 0.4 : 1), t + e.id, e.team, { a3: e.ang, ang: e.ang, aim: e.sa, mv: e.mv }, e.air ? lift * 1.25 : 0))) {
         const sx = x + (e.air ? s * 0.55 : s * 0.12), sy = y + (e.air ? s * 0.7 : s * 0.16), sr = r * (e.air ? 1.1 : 1.2), SH = shdC2();
         c.globalAlpha = e.air ? 0.45 : 0.75;
         c.drawImage(SH, sx - sr, sy - sr * 0.9, sr * 2, sr * 1.8);
@@ -16902,7 +16983,7 @@ var _a, _b, _c, _d;
       }
       if (!e.air && !e.dep) {
         const SH = shdC2();
-        c.globalAlpha = 0.5;
+        c.globalAlpha = u3 ? 0.42 : 0.5;
         c.drawImage(SH, x - r * 0.85, y - r * 0.38 + r * 0.1, r * 1.7, r * 0.76);
         c.globalAlpha = 1;
       }
@@ -17021,8 +17102,8 @@ var _a, _b, _c, _d;
           c.restore();
         });
       }
-      spr2(c, e.k, x + ox + Math.cos(ea) * lunge, y + oy - lift - hov + Math.sin(ea) * lunge - (chute ? e.dep * 1.5 * s : 0), r * sc, t + e.id, e.team, { a3: e.ang, ang: ea, aim: e.sa = e.sa == null ? aim : e.sa + (((aim - e.sa) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI) * 0.2, chute, rp: e.rpt && G.t - e.rpt < 0.15 ? [e.rpx * s, e.rpy * s] : null, door: e.door || 0, prog: C[e.k].spawn ? 1 - ((_d2 = e.sp2) != null ? _d2 : 1.5) / C[e.k].every : null, mv: e.mv, rk: e.rk || 0, dist: e.dist || 0, tr: e.tr || 0 });
-      {
+      spr2(c, e.k, x + ox + Math.cos(ea) * lunge, y + oy - lift - hov + Math.sin(ea) * lunge - (chute ? e.dep * 1.5 * s : 0), r * sc, t + e.id, e.team, { a3: e.ang, ang: ea, aim: e.sa = e.sa == null ? aim : e.sa + (((aim - e.sa) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI) * 0.2, chute, rp: e.rpt && G.t - e.rpt < 0.15 ? [e.rpx * s, e.rpy * s] : null, door: e.door || 0, prog: C[e.k].spawn ? 1 - ((_d2 = e.sp2) != null ? _d2 : 1.5) / C[e.k].every : null, mv: e.mv, rk: e.rk || 0, dist: e.dist || 0, tr: e.tr || 0, hf: e.hf || 0 });
+      if (!u3) {
         const hx = x + ox - r * 0.28, hy = y + oy - lift - hov - r * 0.32, z2 = r * 0.75;
         c.save();
         c.globalCompositeOperation = "lighter";
@@ -17112,7 +17193,7 @@ var _a, _b, _c, _d;
         }
         c.restore();
       }
-      if (e.hf > 0) {
+      if (e.hf > 0 && !u3) {
         c.globalCompositeOperation = "lighter";
         c.globalAlpha = Math.min(1, e.hf * 5) * 0.55;
         el2(c, x, y - lift, r * 0.85, r * 0.85, "#fff");
@@ -18593,7 +18674,7 @@ var _a, _b, _c, _d;
       it(P.ic, P.n, "+ " + P.oro + " \u{1FA99} de regalo", `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -18820,9 +18901,10 @@ var _a, _b, _c, _d;
     const e = C3[k + "_" + t];
     return !!(e && e.src);
   };
+  const C3K = { furtivob: 0.85, perro: 1.2, bombardero: 0.88, fortaleza: 0.85, nodriza: 0.85, leviatan: 0.85, transporte: 0.9, drones: 0.82, dronmedico: 0.82 };
   const c3Top = (k, s, t) => {
     const m = C3M[k];
-    return m && c3On(k, t) ? s * (C3D[k] || C3DT[m.tipo]) / (2 * m.rg) * m.ay * 0.9 : 0;
+    return m && c3On(k, t) ? s * c3Sz2(k) / (2 * m.rg) * m.ay * 0.9 : 0;
   };
   const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro fusileros motoristas granadas", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker antitanque dronmedico barricada", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre artpesada misilmovil", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan furtivob goliat mecha railgun orbital nodriza fortin cuartelg tormentaemp infierno halcon tempestad" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
   const RK = {};
