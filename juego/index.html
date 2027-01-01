@@ -1213,6 +1213,261 @@ footer {
   opacity: .62;
   filter: grayscale(.5);
 }
+.prow .dkb {
+  background:
+    linear-gradient(
+      #b8e0ff,
+      #3d8bff 45%,
+      #1a4aa8);
+  color: #fff;
+  text-shadow: 0 2px 0 #0a2050;
+  font-size: 16px;
+  padding: 11px 14px;
+  position: relative;
+}
+#deckov {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px 10px;
+  overflow: hidden;
+}
+.dtabs {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 520px;
+}
+.dtabs button {
+  flex: 1;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 2px solid #ffffff33;
+  background: rgba(0, 0, 0, .4);
+  color: #ddd;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+}
+.dtabs button.on {
+  background: linear-gradient(#ffe27a, #d9a21f);
+  color: #2a1a00;
+  border-color: #fff3b0;
+}
+#dkgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  width: 100%;
+  max-width: 420px;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(rgba(30, 58, 90, .6), rgba(0, 0, 0, .533));
+  border: 2px solid #6fb2ff66;
+}
+#dkhint {
+  font-size: 13px;
+  color: #cfe4ff;
+  min-height: 18px;
+  text-align: center;
+}
+#dkhint.sw {
+  color: #ffd84a;
+  font-weight: 800;
+  animation: dkbl .8s ease-in-out infinite alternate;
+}
+@keyframes dkbl {
+  to {
+    opacity: .55;
+  }
+}
+#dkscroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 520px;
+  -webkit-overflow-scrolling: touch;
+}
+.dkh {
+  font-weight: 900;
+  color: #ffd84a;
+  margin: 6px 2px 6px;
+  font-size: 15px;
+}
+.dkh small {
+  color: #bbb;
+  font-weight: 600;
+}
+.dkcol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 7px;
+}
+.dkc {
+  position: relative;
+  cursor: pointer;
+}
+.dkc .card {
+  width: 100%;
+  border-width: 3px;
+}
+.dkc .card canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dkc[data-r=c] .card {
+  border-color: #b9c2c6;
+}
+.dkc[data-r=r] .card {
+  border-color: #ff9a2e;
+}
+.dkc[data-r=e] .card {
+  border-color: #c77dff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .667), 0 0 8px rgba(199, 125, 255, .533);
+}
+.dkc[data-r=l] .card {
+  border-color: #ffd84a;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .667), 0 0 10px rgba(255, 216, 74, .667);
+}
+.dkc .lvt {
+  position: absolute;
+  z-index: 4;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2a10;
+  border: 1px solid #ffffff55;
+  border-radius: 7px;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 0 5px;
+  color: #e8f5c8;
+  white-space: nowrap;
+}
+.dkc .nwb {
+  position: absolute;
+  z-index: 5;
+  top: -6px;
+  right: -4px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 8px;
+  box-shadow: 0 0 6px #ff3b3b;
+  animation: dkbl .7s ease-in-out infinite alternate;
+}
+.dkc.lkd {
+  filter: grayscale(.85) brightness(.6);
+}
+.dkc.lkd::after {
+  content: "\1f512";
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  filter: none;
+}
+#deckov.swap #dkgrid .dkc {
+  animation: dkwig .35s ease-in-out infinite alternate;
+}
+#deckov.swap #dkgrid {
+  border-color: #ffd84a;
+  box-shadow: 0 0 16px rgba(255, 216, 74, .4);
+}
+@keyframes dkwig {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+.dkc.pick .card {
+  outline: 3px solid #ffd84a;
+  outline-offset: 2px;
+}
+#dkinfo {
+  z-index: 9;
+}
+#dkinfo .rwbox {
+  max-width: 320px;
+  gap: 8px;
+}
+#dkinfo .dkic {
+  width: 110px;
+  margin: 0 auto;
+}
+#dkinfo .dkr {
+  font-weight: 900;
+  font-size: 13px;
+}
+#dkinfo .dkst {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  font-size: 13.5px;
+  text-align: left;
+}
+#dkinfo .dkst span {
+  background: rgba(0, 0, 0, .4);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+#dkinfo .dkbt {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#dkinfo .dkbt .btn {
+  min-width: 110px;
+}
+#dkinfo .rwbox {
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+}
+@media (max-height:760px) {
+  #dkgrid {
+    max-width: 300px;
+    gap: 5px;
+    padding: 6px;
+  }
+  .dtabs button {
+    padding: 5px 4px;
+  }
+  #deckov .shead h2 {
+    font-size: 24px;
+  }
+}
+@media (max-height:640px) {
+  #dkgrid {
+    max-width: 236px;
+    gap: 4px;
+    padding: 5px;
+  }
+  #deckov {
+    gap: 5px;
+    padding: 8px;
+  }
+  #dkinfo .dkic {
+    width: 74px;
+  }
+  #dkinfo .rwbox {
+    gap: 5px;
+    padding: 12px;
+  }
+  #dkinfo h2 {
+    font-size: 20px;
+  }
+  #dkhint {
+    font-size: 12px;
+  }
+}
 #hand .card[data-r=c] {
   border-color: #b9c2c6;
 }
@@ -3990,7 +4245,7 @@ footer {
     <div id="campc"></div>
     <div class="difs" id="difs" role="radiogroup" aria-label="Dificultad"></div>
     <div id="dnote"></div>
-    <div class="prow"><button class="btn" id="play">Jugar</button><button class="btn tbtn" id="torb">🏆 Torneo</button></div>
+    <div class="prow"><button class="btn" id="play">Jugar</button><button class="btn dkb" id="deckb">🃏 Baraja</button><button class="btn tbtn" id="torb">🏆 Torneo</button></div>
     <div id="ptsrow"><div id="ptsm"></div><button class="btn2" id="shopb">🛒 Tienda</button><button class="btn2" id="passb">🎖️ Pase</button><button class="btn2" id="misb">📋 Misiones</button></div>
     <div id="rec"></div>
     <button class="invb" id="invb">📤 Invitar a un amigo</button>
@@ -4003,6 +4258,15 @@ footer {
     <div id="snote"></div>
     <div id="slist"></div>
   </div>
+  <div class="ov" id="deckov" hidden>
+    <div class="shead"><h2>Baraja</h2><div class="spts" title="Coste medio">⚡ <b id="dkavg">0</b></div><button class="btn2" id="dkclose">Volver</button></div>
+    <div class="dtabs" id="dtabs"><button data-d="0">Baraja 1</button><button data-d="1">Baraja 2</button><button data-d="2">Baraja 3</button></div>
+    <div id="dkgrid"></div>
+    <div id="dkhint">Toca una carta de la colección para ponerla en tu baraja.</div>
+    <div id="dkscroll"><div class="dkh">Colección <small id="dkcnt"></small></div><div class="dkcol" id="dkcol"></div>
+    <div class="dkh" id="dklh">Por desbloquear <small>· solo en cofres</small></div><div class="dkcol" id="dklock"></div></div>
+  </div>
+  <div class="ov" id="dkinfo" hidden><div class="rwbox"><div class="dkic"></div><h2></h2><div class="dkr"></div><div class="dkst"></div><div class="dkbt"></div></div></div>
   <div class="ov" id="chask" hidden><div class="rwbox"><div class="cv"></div><h2></h2><div class="ct"></div><button class="btn" id="chun"></button><button class="btn2" id="chnow"></button><button class="btn2" id="chno">Cerrar</button></div></div>
   <div class="ov" id="chov" hidden><div class="rays"></div><h2></h2><div class="cv"></div><div class="tap">Toca para abrir</div><ul></ul><button class="btn" id="chok" hidden>¡Genial!</button></div>
   <div class="ov" id="pass" hidden>
@@ -7468,7 +7732,7 @@ var _a, _b, _c, _d;
   }, newGame2 = function() {
     id = 0;
     BGL = null;
-    const dk = [shuffle2(DECK.filter(owned2)), shuffle2(DECK.filter(rivalCan2))];
+    const dk = [shuffle2([...myDeck2()]), shuffle2(rivalDeck2())];
     G = {
       ents: [tower2(0, 3.5, 25), tower2(0, 14.5, 25), tower2(0, 9, 28.6, 1), tower2(1, 3.5, 7.5), tower2(1, 14.5, 7.5), tower2(1, 9, 4.2, 1)],
       pj: [],
@@ -8641,7 +8905,10 @@ var _a, _b, _c, _d;
         up = 1;
       }
       const nw = !owned2(k);
-      if (nw) TI.own.push(k);
+      if (nw) {
+        TI.own.push(k);
+        (TI.nw = TI.nw || []).push(k);
+      }
       it.push({ k, r: rar(k), tx: (nw ? "\xA1NUEVA carta " + RARN[rar(k)].toLowerCase() + "! " : "") + C[k].n + " \xD7" + n, up: nw ? "\u{1F513} Desbloqueada" : up ? "\xA1Nivel " + TI.lv[k] + "!" : "" });
     });
     for (let v = T.v; v > 0; v--) if (v >= 1 || Math.random() < v) {
@@ -9392,6 +9659,134 @@ var _a, _b, _c, _d;
     sfx2(L ? "legend" : "epic", team ? 0.45 : 0.9, x);
     const ex = { heroe: "bugle", titan: "heavy", fantasma: "cloak", enjambre: "kamibuzz", leviatan: "rotor", fortaleza: "jet", especiales: "whoosh", incendiario: "flame", asalto: "rotor", elite: "click", tormenta: "thunder" }[k];
     if (ex) setTimeout(() => sfx2(ex, team ? 0.4 : 0.8, x), L ? 380 : 220);
+  }, deckFix2 = function(d) {
+    const out = [];
+    for (const k of d || []) if (C[k] && owned2(k) && !out.includes(k)) out.push(k);
+    for (const k of [...DK0, ...DECK.filter(owned2)]) if (out.length < 8 && !out.includes(k) && owned2(k)) out.push(k);
+    return out.slice(0, 8);
+  }, myDeck2 = function() {
+    TI.decks = TI.decks || [DK0.slice(), DK0.slice(), DK0.slice()];
+    TI.dsel = TI.dsel || 0;
+    const d = deckFix2(TI.decks[TI.dsel]);
+    TI.decks[TI.dsel] = d;
+    return d;
+  }, rivalDeck2 = function() {
+    const a = shuffle2(DECK.filter(rivalCan2)), d = [];
+    const sp = (k) => C[k].spell || C[k].cap;
+    const w = a.find((k) => C[k].bld && !sp(k));
+    if (w) d.push(w);
+    for (const k of a) {
+      if (d.length >= 8) break;
+      if (d.includes(k)) continue;
+      if (sp(k) && d.filter(sp).length >= 2) continue;
+      d.push(k);
+    }
+    return d;
+  }, dkAvg2 = function(d) {
+    return (d.reduce((s, k) => s + C[k].c, 0) / d.length).toFixed(1);
+  }, dkTile2 = function(k, o) {
+    o = o || {};
+    const w = document.createElement("div");
+    w.className = "dkc" + (o.lk ? " lkd" : "");
+    w.dataset.r = rar(k);
+    w.dataset.k = k;
+    w.innerHTML = `<div class="card" data-t="${cat2(k)}" data-r="${rar(k)}"><canvas width="120" height="160"></canvas><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${RBADGE[rar(k)][1]}${C[k].n}</span>${RBADGE[rar(k)][0]}</div>${o.lk ? "" : `<span class="lvt">Nv ${TI.lv[k] || 1}</span>`}${o.nw ? '<span class="nwb">\xA1NUEVA!</span>' : ""}`;
+    const x = w.querySelector("canvas").getContext("2d");
+    if (icons[k]) x.drawImage(icons[k], 0, 0);
+    return w;
+  }, renderDeck2 = function() {
+    const d = myDeck2(), nw = TI.nw || [];
+    document.querySelectorAll("#dtabs button").forEach((b) => b.classList.toggle("on", +b.dataset.d === TI.dsel));
+    $("dkavg").textContent = dkAvg2(d);
+    const G0 = $("dkgrid");
+    G0.innerHTML = "";
+    d.forEach((k, i) => {
+      const t = dkTile2(k);
+      t.dataset.i = i;
+      G0.appendChild(t);
+    });
+    const rest = DECK.filter((k) => owned2(k) && !d.includes(k)).sort((a, b) => C[a].c - C[b].c || "crel".indexOf(rar(a)) - "crel".indexOf(rar(b)));
+    const L = $("dkcol");
+    L.innerHTML = "";
+    for (const k of rest) {
+      const t = dkTile2(k, { nw: nw.includes(k) });
+      if (DKSW === k) t.classList.add("pick");
+      L.appendChild(t);
+    }
+    const lk = DECK.filter((k) => !owned2(k)).sort((a, b) => "crel".indexOf(rar(a)) - "crel".indexOf(rar(b)) || C[a].c - C[b].c);
+    $("dklh").hidden = !lk.length;
+    const K = $("dklock");
+    K.innerHTML = "";
+    for (const k of lk) K.appendChild(dkTile2(k, { lk: 1 }));
+    $("dkcnt").textContent = `\xB7 ${DECK.filter(owned2).length}/${DECK.length} desbloqueadas`;
+    $("deckov").classList.toggle("swap", !!DKSW);
+    const h = $("dkhint");
+    h.classList.toggle("sw", !!DKSW);
+    h.textContent = DKSW ? `Toca la carta de tu baraja que quieres cambiar por ${C[DKSW].n}` : "Toca una carta de la colecci\xF3n para ponerla en tu baraja.";
+  }, dkInfo2 = function(k, mode) {
+    const d = C[k], r = rar(k), m = lvM(k), P = $("dkinfo");
+    P.querySelector(".dkic").innerHTML = "";
+    P.querySelector(".dkic").appendChild(dkTile2(k, { lk: mode === "lk" }));
+    P.querySelector("h2").textContent = d.n;
+    const rc = { c: "#cfd6d9", r: "#ff9a2e", e: "#c77dff", l: "#ffd84a" }[r];
+    P.querySelector(".dkr").innerHTML = `<span style="color:${rc}">${RARN[r]}${RBON[r] > 1 ? " \xB7 +" + Math.round((RBON[r] - 1) * 100) + " %" : ""}</span> \xB7 Nivel ${TI.lv[k] || 1}`;
+    const tg = d.cap ? "Potencia tus tropas" : d.spell ? "Hechizo de zona" : d.mine ? "Trampa" : d.static ? "Defensa" : d.bld ? "Ataca edificios" : d.heal ? "Cura aliados" : d.ha || d.air ? "Tierra y aire" : "Tierra";
+    P.querySelector(".dkst").innerHTML = `<span>\u26A1 Coste ${d.c}</span><span>\u{1F3AF} ${tg}</span>${d.hp > 1 ? `<span>\u2764 Vida ${Math.round(d.hp * m)}${d.cnt > 1 ? " \xD7" + d.cnt : ""}</span>` : ""}${d.d ? `<span>\u2694 Da\xF1o ${Math.round(d.d * m)}</span>` : ""}${d.heal ? `<span>\u2795 Cura ${Math.round(d.heal * m)}</span>` : ""}${d.dur ? `<span>\u23F1 ${d.dur} s</span>` : ""}${d.air ? "<span>\u2708\uFE0F Vuela</span>" : ""}${d.spl ? "<span>\u{1F4A5} Da\xF1o en \xE1rea</span>" : ""}`;
+    const B = P.querySelector(".dkbt");
+    B.innerHTML = "";
+    const bt = (t, c, f) => {
+      const b = document.createElement("button");
+      b.className = c;
+      b.textContent = t;
+      b.onclick = f;
+      B.appendChild(b);
+    };
+    if (mode === "col") bt("Usar", "btn", () => {
+      DKSW = k;
+      P.hidden = true;
+      sfx2("click", 0.6);
+      renderDeck2();
+    });
+    if (mode === "lk") {
+      const x = document.createElement("p");
+      x.style.cssText = "margin:0;font-size:13px;color:#ddd";
+      x.textContent = r === "l" ? "\u{1F512} Se consigue en cofres: segura en el legendario, mega y gigacofre; con suerte en los dem\xE1s." : "\u{1F512} Se consigue en cofres: segura en el \xE9pico, mega y gigacofre; con suerte en los dem\xE1s.";
+      B.appendChild(x);
+    }
+    bt("Cerrar", "btn2", () => {
+      P.hidden = true;
+    });
+    P.hidden = false;
+    sfx2("click", 0.5);
+  }, openDeck2 = function() {
+    audio2();
+    DKSW = null;
+    $("start").hidden = true;
+    $("deckov").hidden = false;
+    renderDeck2();
+    const nw = TI.nw || [];
+    if (nw.length) {
+      setTimeout(() => {
+        TI.nw = [];
+        saveTI2();
+        dkBadge2();
+      }, 1500);
+    }
+    sfx2("click", 0.6);
+  }, dkBadge2 = function() {
+    const b = $("deckb");
+    if (!b) return;
+    let s = b.querySelector(".bdg");
+    const n = (TI.nw || []).length;
+    if (n && !s) {
+      s = document.createElement("span");
+      s.className = "bdg";
+      b.appendChild(s);
+    }
+    if (s) {
+      if (n) s.textContent = n;
+      else s.remove();
+    }
   }, pctS2 = function(v) {
     return v >= 1 ? "segura" : (v * 100 < 1 ? (v * 100).toFixed(1) : Math.round(v * 100)) + " %";
   }, owned2 = function(k) {
@@ -11239,7 +11634,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, rarFx = rarFx2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -11734,6 +12129,59 @@ var _a, _b, _c, _d;
     saveTI2();
   }
   const CHL = { n: [0.03, 3e-3], p: [0.08, 0.01], o: [0.2, 0.03], e: [1, 0.08], l: [0.6, 1] };
+  const DK0 = ["recluta", "drones", "peloton", "mortero", "misil", "paraca", "cazas", "jeep"];
+  let DKSW = null;
+  $("deckb").onclick = openDeck2;
+  $("dkclose").onclick = () => {
+    DKSW = null;
+    $("deckov").hidden = true;
+    $("start").hidden = false;
+    sfx2("click", 0.5);
+  };
+  $("dtabs").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    TI.dsel = +b.dataset.d;
+    DKSW = null;
+    saveTI2();
+    renderDeck2();
+    sfx2("click", 0.5);
+  };
+  $("dkgrid").onclick = (e) => {
+    const t = e.target.closest(".dkc");
+    if (!t) return;
+    const i = +t.dataset.i, d = myDeck2();
+    if (DKSW) {
+      d[i] = DKSW;
+      TI.decks[TI.dsel] = d;
+      DKSW = null;
+      saveTI2();
+      sfx2("capopen", 0.7);
+      renderDeck2();
+      const n = $("dkgrid").children[i];
+      if (n) {
+        n.animate([{ transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 350, easing: "ease-out" });
+      }
+      return;
+    }
+    dkInfo2(d[i], "deck");
+  };
+  $("dkcol").onclick = (e) => {
+    const t = e.target.closest(".dkc");
+    if (!t) return;
+    const k = t.dataset.k;
+    if (DKSW === k) {
+      DKSW = null;
+      renderDeck2();
+      return;
+    }
+    dkInfo2(k, "col");
+  };
+  $("dklock").onclick = (e) => {
+    const t = e.target.closest(".dkc");
+    if (t) dkInfo2(t.dataset.k, "lk");
+  };
+  dkBadge2();
   if (!TI.own) {
     TI.own = DECK.filter((k) => "el".includes(rar(k)) && ((TI.lv[k] || 1) > 1 || ((TI.cp || {})[k] || 0) > 0));
     saveTI2();
