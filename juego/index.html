@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='9.4';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='9.5';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4234,6 +4234,9 @@ footer {
 #chov .cvi.opened > svg:first-child {
   filter: drop-shadow(0 0 22px var(--ca,#ffd84a)) drop-shadow(0 8px 8px #000a);
 }
+#chov .cvi {
+  will-change: transform;
+}
 #chov .cvi.idle {
   animation: chbob 2.2s ease-in-out infinite;
 }
@@ -5132,8 +5135,8 @@ footer {
 #chov .bbar {
   position: relative;
   flex: none;
-  width: min(250px, 72vw);
-  height: 22px;
+  width: min(270px, 80vw);
+  min-height: 22px;
   border-radius: 11px;
   background: rgba(0, 0, 0, .733);
   border: 2px solid #ffffff44;
@@ -5171,7 +5174,8 @@ footer {
   position: relative;
   display: block;
   font-size: 12px;
-  line-height: 18px;
+  line-height: 1.5;
+  padding: 0 6px;
   font-weight: 900;
   color: #fff;
   text-shadow: 0 1px 0 #000, 0 0 3px #000;
@@ -14045,7 +14049,7 @@ var _a, _b, _c, _d;
   }, pfInit2 = function(d) {
     const b = d.querySelector(".chpb"), f = d.querySelector(".chpf"), w = d.clientWidth, h = d.clientHeight;
     if (!b || !f || !w || !h) return 0;
-    const dp = Math.min(1.5, devicePixelRatio || 1), W2 = Math.round(w * dp), H2 = Math.round(h * dp);
+    const dp = GQS.lv >= 2 ? Math.min(1.25, devicePixelRatio || 1) : 1, W2 = Math.round(w * dp), H2 = Math.round(h * dp);
     if (b.width !== W2 || b.height !== H2) {
       b.width = f.width = W2;
       b.height = f.height = H2;
@@ -14053,6 +14057,7 @@ var _a, _b, _c, _d;
     PF.W = w;
     PF.H = h;
     PF.dp = dp;
+    PF.clr = 0;
     PF.cb = b;
     PF.cf = f;
     PF.gb = b.getContext("2d");
@@ -14092,7 +14097,12 @@ var _a, _b, _c, _d;
           e.fn(e, dt, Math.min(1, e.t / e.d));
         }
         PF.E = PF.E.filter((e) => e.t < e.d);
-        const gb = PF.gb, gf = PF.gf, dp = PF.dp;
+        const gb = PF.gb, gf = PF.gf, dp = PF.dp, emp = !PF.P.length && d._t !== "m";
+        if (emp && PF.clr) {
+          PF.raf = requestAnimationFrame(pfFrame2);
+          return;
+        }
+        PF.clr = emp;
         gb.setTransform(1, 0, 0, 1, 0, 0);
         gb.globalAlpha = 1;
         gb.clearRect(0, 0, PF.cb.width, PF.cb.height);
