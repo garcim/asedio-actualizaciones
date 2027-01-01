@@ -1,6 +1,6 @@
 {
- "versionCode": 79,
- "versionName": "8.4",
- "notas": "Las cartas grises te dicen cuántos suministros te faltan para sacarlas.",
+ "versionCode": 80,
+ "versionName": "8.5",
+ "notas": "Arrastrar cartas al campo es más fácil: la carta sigue tu dedo y se coloca sola en tu zona.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
