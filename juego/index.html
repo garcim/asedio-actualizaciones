@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='6.6';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='6.7';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4456,6 +4456,7 @@ var _a, _b, _c, _d;
     c.drawImage(SI(n), r[0], r[1], r[2], r[3], -w / 2, -h / 2, w, h);
     c.restore();
   }, spr2 = function(c, k, x, y, s, t, team, o) {
+    if (C[k] && C[k].base && "cr".includes(rar(k))) return spr02(c, C[k].base, x, y, s * (C[k].ssz || 1), t, team, o);
     const cd = C[k], LG2 = cd && !cd.spell && RK[k] === "l", EPK = cd && !cd.spell && !cd.static && RK[k] === "e", B = cd && (cd.base || (LG2 || EPK ? k : 0));
     if (!B) return spr02(c, k, x, y, s, t, team, o);
     t = t || 0;
@@ -8010,7 +8011,7 @@ var _a, _b, _c, _d;
   }, shotNew2 = function(u) {
     const k = u.k;
     if (!C[k].base) return;
-    const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, ep = rar(k) === "e", col = ep ? "#c77dff" : "#ffd84a", az = u.air ? 0.55 : 0, mx = u.x + Math.cos(fa) * 0.8, my = u.y - az + Math.sin(fa) * 0.8;
+    const tg = u.tg, fa = tg ? Math.atan2(tg.y - u.y, tg.x - u.x) : u.ang || 0, ep = rar(k) === "e", col = { c: "#fff3d0", r: "#ffb347", e: "#c77dff", l: "#ffd84a" }[rar(k)], az = u.air ? 0.55 : 0, mx = u.x + Math.cos(fa) * 0.8, my = u.y - az + Math.sin(fa) * 0.8;
     light2(mx, my, 1.1, col, 0.1, 0.6);
     burst2(mx, my, 3, "spark", { a: fa, sp: 0.6, v: 3, dur: 0.2, sz: 0.08 });
     if (k === "elite") {
@@ -11826,6 +11827,15 @@ var _a, _b, _c, _d;
     enjambre: { n: "Enjambre kamikaze", c: 4, hp: 95, d: 250, r: 0.4, s: 2.9, as: 1, cnt: 3, sz: 0.36, air: 1, kami: 1, spl: 1.2, base: "kamikaze" },
     fortaleza: { n: "Fortaleza volante", c: 8, hp: 2300, d: 340, r: 1.8, s: 0.7, as: 2.4, cnt: 1, sz: 1, air: 1, bld: 1, spl: 1.8, pj: "#333", base: "bombardero" },
     nuclear: { n: "Ataque nuclear", c: 9, spell: 1, d: 850, td: 330, rad: 3.8, base: "misil" },
+    fusileros: { n: "Fusileros", c: 3, hp: 170, d: 52, r: 3.2, s: 1.2, as: 1, cnt: 3, sz: 0.3, ha: 1, pj: "#fff2a8", base: "peloton" },
+    motoristas: { n: "Motoristas", c: 3, hp: 330, d: 72, r: 0.8, s: 2.6, as: 0.9, cnt: 2, sz: 0.42, base: "jeep" },
+    granadas: { n: "Granadas", c: 2, spell: 1, d: 160, td: 55, rad: 1.9, base: "misil" },
+    antitanque: { n: "Ca\xF1\xF3n antitanque", c: 4, hp: 820, d: 170, r: 5.2, s: 0, as: 1.6, cnt: 1, sz: 0.6, static: 1, life: 30, pj: "rocket", psp: 10, base: "torreta" },
+    dronmedico: { n: "Dron m\xE9dico", c: 3, hp: 230, d: 0, r: 0, s: 1.5, as: 1, cnt: 1, sz: 0.4, air: 1, heal: 40, base: "drones" },
+    barricada: { n: "Barricada", c: 3, hp: 2100, d: 0, r: 0, s: 0, as: 1, cnt: 1, sz: 0.7, static: 1, life: 35, base: "bunker" },
+    artpesada: { n: "Artiller\xEDa pesada", c: 6, hp: 700, d: 250, r: 8, s: 0.5, as: 3.2, cnt: 1, sz: 0.7, spl: 2, pj: "#333", base: "artilleria" },
+    misilmovil: { n: "Lanzamisiles m\xF3vil", c: 6, hp: 820, d: 70, r: 6.5, s: 0.75, as: 2.8, cnt: 1, sz: 0.7, spl: 1.2, pj: "rocket", psp: 9, salvo: 6, base: "cohetes" },
+    furtivob: { n: "Bombardero furtivo", c: 7, hp: 1250, d: 300, r: 1.6, s: 1.5, as: 2, cnt: 1, sz: 0.85, air: 1, bld: 1, spl: 1.5, pj: "#333", base: "bombardero" },
     leviatan: { n: "Leviat\xE1n", c: 7, hp: 1700, d: 60, r: 1.8, s: 1, as: 0.7, cnt: 1, sz: 0.85, air: 1, bld: 1, drop: 3, dropk: "comando", base: "transporte" }
   };
   const DECK = Object.keys(C);
@@ -11959,7 +11969,7 @@ var _a, _b, _c, _d;
   let BG = null;
   const icons = {};
   const IW = 120, IH = 160;
-  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
+  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro fusileros motoristas granadas", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker antitanque dronmedico barricada", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre artpesada misilmovil", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan furtivob" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
   const RK = {};
   for (const r in RAR) for (const k of RAR[r].split(" ")) RK[k] = r;
   const rar = (k) => RK[k] || "c";
