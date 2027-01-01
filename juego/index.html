@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='8.7';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='8.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -15256,6 +15256,11 @@ var _a, _b, _c, _d;
     }
     CAMPN = n;
     NIV.camp = campNiv2(n);
+    const hl = campHelp(n);
+    if (hl) {
+      NIV.camp.el *= 1 - 0.08 * hl;
+      NIV.camp.skip = Math.min(0.95, NIV.camp.skip + 0.05 * hl);
+    }
     dif = "camp";
     $("campov").hidden = true;
     const k = campBio(n);
@@ -15265,14 +15270,16 @@ var _a, _b, _c, _d;
     }
     start2();
     G.camp = n;
-    G.em = campEm(n);
-    if (G.em > 1) {
+    G.em = campEm(n) * (1 - 0.12 * hl);
+    G.help = hl;
+    if (G.em !== 1) {
       for (const t of G.ents) if (t.tw && t.team === 1) {
         t.hp *= G.em;
         t.max *= G.em;
       }
     }
     setTimeout(() => msToast2("\u{1F5FA}\uFE0F Nivel " + n + " \xB7 " + campBN(n) + (n % 10 === 0 ? " \xB7 \xA1Jefe!" : "")), 300);
+    if (hl) setTimeout(() => msToast2("\u{1F6E1}\uFE0F \xA1Refuerzos! El rival llega debilitado (\u2212" + Math.round(12 * hl) + " %)"), 2600);
   }, campExit2 = function() {
     if (!CAMPN) return;
     CAMPN = 0;
@@ -15916,6 +15923,10 @@ var _a, _b, _c, _d;
     if (G.camp) {
       const n = G.camp;
       TI.cst = TI.cst || {};
+      if (r === "l") {
+        TI.cl = TI.cl && TI.cl.n === n ? { n, l: TI.cl.l + 1 } : { n, l: 1 };
+        if (TI.cl.l >= 2) lines.push(["\u{1F6E1}\uFE0F Pr\xF3ximo intento: el rival llegar\xE1 debilitado", ""]);
+      } else if (r === "w") TI.cl = null;
       if (r === "w") {
         if (p > (TI.cst[n] || 0)) TI.cst[n] = p;
         if (n >= (TI.camp || 1)) {
@@ -18498,10 +18509,11 @@ var _a, _b, _c, _d;
     [200, "aurora"]
   ];
   const campEl = (n) => n > 100, campBN = (n) => CAMPOS[campBio(n)].n + (campEl(n) ? " \xC9lite" : "");
-  const CMAX = 200, campBio = (n) => CBIO.find((b) => n <= b[0])[1], campTop = () => Math.min(TI.camp || 1, CMAX), campEm = (n) => n <= 50 ? 1 : n <= 100 ? 1 + (n - 50) * 6e-3 : 1.3 + (n - 100) * 4e-3;
+  const CMAX = 200, campBio = (n) => CBIO.find((b) => n <= b[0])[1], campTop = () => Math.min(TI.camp || 1, CMAX), campEm = (n) => n <= 15 ? 0.7 + 0.3 * (n - 1) / 14 : n <= 50 ? 1 : n <= 100 ? 1 + (n - 50) * 6e-3 : 1.3 + (n - 100) * 4e-3;
   const CANC = [[1, { el: 0.55, think: [2.3, 3.2], react: 0.3, skip: 0.92, air: 0.1, spell: 12, push: 11, aim: 3.8 }], [12, NIV.facil], [35, NIV.normal], [65, NIV.dificil], [100, NIV.experto], [150, { el: 1.45, think: [0.25, 0.4], react: 1, skip: 0.1, air: 1, spell: 3.6, push: 6.6, aim: 0.45 }], [200, { el: 1.55, think: [0.22, 0.34], react: 1, skip: 0.06, air: 1, spell: 3.4, push: 6.4, aim: 0.35 }]];
   Object.defineProperty(NIV, "camp", { value: campNiv2(1), writable: true, enumerable: false, configurable: true });
   let CAMPN = 0, campPrevDif = null, campPrevField = null;
+  const campHelp = (n) => TI.cl && TI.cl.n === n && TI.cl.l >= 2 ? Math.min(3, TI.cl.l - 1) : 0;
   $("campc").addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;

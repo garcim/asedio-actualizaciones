@@ -1,6 +1,6 @@
 {
- "versionCode": 82,
- "versionName": "8.7",
- "notas": "La campaña es más fácil al principio y se complica poco a poco hasta el nivel 200.",
+ "versionCode": 83,
+ "versionName": "8.8",
+ "notas": "Los primeros niveles son más fáciles y, si pierdes dos veces seguidas un nivel, llegan refuerzos.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
