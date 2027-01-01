@@ -1,6 +1,6 @@
 {
- "name": "Asedio de Acero",
- "short_name": "Asedio",
+ "name": "Bastión de Acero",
+ "short_name": "Bastión",
  "id": "./juego/",
  "start_url": "./juego/",
  "scope": "./",

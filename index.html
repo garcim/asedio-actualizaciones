@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Asedio de Acero · Juega gratis</title>
+<title>Bastión de Acero · Juega gratis</title>
 <meta name="description" content="Juego de cartas militar en tiempo real. Gratis, sin anuncios y sin instalar nada.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="icono-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3a5a2a,#1F3D2B 45%,#0e1a12);color:#f3efd8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:22px 16px 40px}
@@ -29,18 +29,18 @@ h1{margin:0;font-size:32px;color:#ffd84a;text-shadow:0 3px 0 #3a2800,0 0 18px #f
 .small{font-size:12px;color:#a8b49a}
 [hidden]{display:none!important}
 </style>
-<script>(function(){var V='8.1';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='8.2';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script></head>
 <body>
 <div class="wrap">
   <img class="logo" src="icono-512.png" alt="">
-  <h1>Asedio de Acero</h1>
+  <h1>Bastión de Acero</h1>
   <p class="sub">Juego de cartas militar en tiempo real · gratis y sin anuncios</p>
   <div class="feat"><span>🃏 40+ cartas</span><span>🗺️ Campaña de 100 niveles</span><span>💎 Cofres</span><span>📶 Sin internet</span></div>
 
-  <a class="btn" href="juego/?v=8.1">▶ JUGAR AHORA</a>
+  <a class="btn" href="juego/?v=8.2">▶ JUGAR AHORA</a>
   <p class="small" style="margin-top:-8px">Se abre en el navegador. No hay que instalar nada.</p>
 
   <button class="btn2" id="inst" hidden>📲 Instalar como app (1 toque)</button>
@@ -63,12 +63,12 @@ Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pa
     <span class="tag">Android · app completa</span>
     <h2>Descargar la app (APK)</h2>
     <p>Si prefieres la app de verdad (se actualiza sola con un aviso):</p>
-    <a class="btn2" href="https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk">⬇️ Descargar AsedioDelBosque.apk</a>
+    <a class="btn2" href="https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk">⬇️ Descargar la app (APK)</a>
     <ol style="margin-top:10px"><li>Abre el archivo descargado (en la notificación o en <b>Descargas</b>).</li>
       <li>Si pide permiso para <b>«instalar apps desconocidas»</b>, actívalo para Chrome y vuelve atrás.</li>
       <li>Si sale <b>Play Protect</b> («App no verificada» o «bloqueada»), toca <b>«Más detalles» → «Instalar de todas formas»</b>. Es normal en apps que no vienen de Play Store.</li>
       <li>Toca <b>Instalar</b> y luego <b>Abrir</b>.</li></ol>
-    <p class="small">Funciona desde Android 5. Versión 8.1.</p>
+    <p class="small">Funciona desde Android 5. Versión 8.2.</p>
   </div>
 
   <div class="card" style="text-align:center">
@@ -87,8 +87,8 @@ Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pa
   var ev=null,b=document.getElementById('inst');
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false});
   b.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){b.hidden=true;ev=null})};
-  var url='https://garcim.github.io/asedio-actualizaciones/',txt='¡Juega conmigo a Asedio de Acero! Gratis y sin instalar nada:';
-  document.getElementById('share').onclick=function(){if(navigator.share)navigator.share({title:'Asedio de Acero',text:txt,url:url}).catch(function(){});else location.href='https://wa.me/?text='+encodeURIComponent(txt+' '+url)};
+  var url='https://garcim.github.io/asedio-actualizaciones/',txt='¡Juega conmigo a Bastión de Acero! Gratis y sin instalar nada:';
+  document.getElementById('share').onclick=function(){if(navigator.share)navigator.share({title:'Bastión de Acero',text:txt,url:url}).catch(function(){});else location.href='https://wa.me/?text='+encodeURIComponent(txt+' '+url)};
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 })();
 </script>
