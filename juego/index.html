@@ -1230,6 +1230,117 @@ footer {
   pointer-events: none;
   border-radius: inherit;
 }
+.card .lx {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  height: 220%;
+  margin: -110% 0 0 -110%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0 62%,
+      #fff2b066 72%,
+      #ffffffaa 75%,
+      #fff2b066 78%,
+      transparent 88%);
+  animation: lspin 3.2s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes lspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.card .lp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.card .lp i {
+  position: absolute;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff3a0;
+  box-shadow: 0 0 5px 1px #ffd84a;
+  animation: lrise 2.4s linear infinite;
+  opacity: 0;
+}
+.card .lp i:nth-child(1) {
+  left: 18%;
+}
+.card .lp i:nth-child(2) {
+  left: 42%;
+  animation-delay: .6s;
+  animation-duration: 2.9s;
+}
+.card .lp i:nth-child(3) {
+  left: 66%;
+  animation-delay: 1.2s;
+}
+.card .lp i:nth-child(4) {
+  left: 84%;
+  animation-delay: 1.8s;
+  animation-duration: 2.1s;
+}
+.card .lp i:nth-child(5) {
+  left: 30%;
+  animation-delay: .9s;
+  animation-duration: 3.3s;
+  width: 3px;
+  height: 3px;
+}
+@keyframes lrise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-170px);
+    opacity: 0;
+  }
+}
+#hand .card[data-r=l] canvas {
+  animation: lbob 2.2s ease-in-out infinite;
+}
+@keyframes lbob {
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+#hand .card.sel[data-r=l] {
+  animation: legb 2.4s linear infinite, lsel .9s ease-in-out infinite alternate;
+}
+@keyframes lsel {
+  to {
+    box-shadow:
+      0 4px 0 rgba(0, 0, 0, .667),
+      0 0 24px 4px #ffd84a,
+      inset 0 0 14px rgba(255, 216, 74, .6);
+  }
+}
+#hand .card[data-r=l] .rb.l {
+  animation: lrb 1.6s ease-in-out infinite alternate;
+}
+@keyframes lrb {
+  to {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .667), 0 0 12px 2px #ffd84a;
+    filter: brightness(1.2);
+  }
+}
 .card[data-r=e] .rv {
   background:
     radial-gradient(
@@ -3906,8 +4017,30 @@ var _a, _b, _c, _d;
     c.drawImage(SI(n), r[0], r[1], r[2], r[3], -w / 2, -h / 2, w, h);
     c.restore();
   }, spr2 = function(c, k, x, y, s, t, team, o) {
-    const B = C[k] && C[k].base;
+    const cd = C[k], LG2 = cd && !cd.spell && RK[k] === "l", B = cd && (cd.base || (LG2 ? k : 0));
     if (!B) return spr02(c, k, x, y, s, t, team, o);
+    t = t || 0;
+    if (LG2 && !(o && o.ic)) {
+      c.save();
+      c.translate(x, y + s * 0.35);
+      c.scale(1, 0.45);
+      c.rotate(t * 1.2);
+      c.globalCompositeOperation = "lighter";
+      c.strokeStyle = `rgba(255,214,90,${0.55 + 0.2 * Math.sin(t * 5)})`;
+      c.lineWidth = Math.max(1.5, s * 0.09);
+      c.setLineDash([s * 0.35, s * 0.22]);
+      c.beginPath();
+      c.arc(0, 0, s * 1.15, 0, 7);
+      c.stroke();
+      c.setLineDash([]);
+      c.rotate(-t * 2.6);
+      c.strokeStyle = "rgba(255,240,180,.35)";
+      c.lineWidth = Math.max(1, s * 0.05);
+      c.beginPath();
+      c.arc(0, 0, s * 1.35, 0, 4.2);
+      c.stroke();
+      c.restore();
+    }
     c.save();
     c.globalCompositeOperation = "lighter";
     const R0 = s * 1.5, pu = 0.75 + 0.25 * Math.sin((t || 0) * 4), g = c.createRadialGradient(x, y, 0, x, y, R0);
@@ -3920,7 +4053,7 @@ var _a, _b, _c, _d;
     c.arc(x, y, R0, 0, 7);
     c.fill();
     c.restore();
-    spr02(c, B, x, y, s * 1.1, t, team, o);
+    spr02(c, B, x, y, s * (B === k ? 1 : 1.1), t, team, o);
     c.save();
     c.globalCompositeOperation = "lighter";
     for (let i = 0; i < 4; i++) {
@@ -3942,6 +4075,36 @@ var _a, _b, _c, _d;
       c.fill();
     }
     c.restore();
+    if (LG2 && !(o && o.ic)) {
+      const cy = y - s * 1.55 + Math.sin(t * 3) * s * 0.08, cw = s * 0.42;
+      c.save();
+      c.translate(x, cy);
+      c.fillStyle = "#ffd84a";
+      c.strokeStyle = "#5a3a00";
+      c.lineWidth = Math.max(1, s * 0.05);
+      c.beginPath();
+      c.moveTo(-cw, cw * 0.45);
+      c.lineTo(-cw, -cw * 0.2);
+      c.lineTo(-cw * 0.5, cw * 0.1);
+      c.lineTo(0, -cw * 0.5);
+      c.lineTo(cw * 0.5, cw * 0.1);
+      c.lineTo(cw, -cw * 0.2);
+      c.lineTo(cw, cw * 0.45);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#ff4d6a";
+      c.beginPath();
+      c.arc(0, cw * 0.15, cw * 0.13, 0, 7);
+      c.fill();
+      c.globalCompositeOperation = "lighter";
+      c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 6);
+      c.fillStyle = "#fff8d0";
+      c.beginPath();
+      c.arc(-cw * 0.55, -cw * 0.05, cw * 0.09, 0, 7);
+      c.fill();
+      c.restore();
+    }
   }, spr02 = function(c, k, x, y, s, t, team, o) {
     var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i;
     o = o || {};
@@ -7241,6 +7404,14 @@ var _a, _b, _c, _d;
     }
     e.hp -= d;
     sfx2("hit", e.tw ? 0.8 : 0.6);
+    if (e.hp <= 0 && !e.tw && RK[e.k] === "l") {
+      G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.9, k: "beam", c: "#ffd84a" });
+      G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.7, k: "ring", r: 2.6, c: "#ffd84a" });
+      burst2(e.x, e.y, 18, "spark", { v: 4, dur: 0.7, sz: 0.09 });
+      burst2(e.x, e.y, 10, "ember", { v: 2, vz: 4, dur: 1.2, sz: 0.08 });
+      light2(e.x, e.y, 3, "#ffd84a", 0.5, 1.2);
+      sfx2("epic", 0.6, e.x);
+    }
     e.hf = 0.14;
     if (!e.tw && SOLD.test(e.k)) e.fln = 0.2;
     if (d >= 90) G.fx.push({ x: e.x + (Math.random() - 0.5) * 0.4, y: e.y - 0.6, t: 0, dur: 0.9, k: "num", n: Math.round(d) });
@@ -8409,7 +8580,7 @@ var _a, _b, _c, _d;
       d.querySelector(".tap").hidden = true;
       sfx2("capopen");
       setTimeout(() => sfx2("coin"), 250);
-      const RK = { c: 1, r: 2, e: 3, l: 4 }, gi = (x) => x.r === "x" ? 6 : x.k ? RK[x.r] || 1 : x.ic === "\u2B50" ? 0 : 5;
+      const RK2 = { c: 1, r: 2, e: 3, l: 4 }, gi = (x) => x.r === "x" ? 6 : x.k ? RK2[x.r] || 1 : x.ic === "\u2B50" ? 0 : 5;
       if (mg) d._it = d._it.map((x, j) => [x, j]).sort((a, b) => gi(a[0]) - gi(b[0]) || a[1] - b[1]).map((a) => a[0]);
       let dl = 0, pg = -1;
       const del = d._it.map((x, j) => {
@@ -8847,6 +9018,15 @@ var _a, _b, _c, _d;
   }, vfx2 = function(u, dt) {
     var _a2, _b2;
     const r = Math.random, az = u.air ? 0.55 : 0;
+    if (RK[u.k] === "l" && !C[u.k].static) {
+      if (r() < dt * 7) burst2(u.x + (r() - 0.5) * vr2(u) * 1.6, u.y - az + (r() - 0.3) * vr2(u), 1, "ember", { v: 0.3, vz: 2.2, dur: 1.1, sz: 0.07 });
+      if (u.mv && r() < dt * 10) burst2(u.x + (r() - 0.5) * 0.5, u.y + 0.15, 1, "spark", { v: 0.4, dur: 0.45, sz: 0.06 });
+      u.lgl = (u.lgl || 0) - dt;
+      if (u.lgl <= 0) {
+        u.lgl = 0.5;
+        light2(u.x, u.y - az, 1.6, "#ffd84a", 0.45, 0.5);
+      }
+    }
     if (VEH.test(u.k) && !C[u.k].static && (u.bk || u.k) !== "transporte" && (u.bk || u.k) !== "kamikaze") {
       const hr = u.hp / u.max;
       if (hr < 0.5 && r() < dt * (hr < 0.25 ? 12 : 5)) burst2(u.x + (r() - 0.5) * 0.5, u.y - az, 1, hr < 0.25 && r() < 0.45 ? "fire" : "smoke2", { v: 0.4, vz: 1.8, dur: 1.3, sz: hr < 0.25 ? 0.3 : 0.24 });
@@ -11077,12 +11257,11 @@ var _a, _b, _c, _d;
   const icons = {};
   const IW = 120, IH = 160;
   const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
-  const rar = (k) => {
-    for (const r in RAR) if (RAR[r].split(" ").includes(k)) return r;
-    return "c";
-  };
+  const RK = {};
+  for (const r in RAR) for (const k of RAR[r].split(" ")) RK[k] = r;
+  const rar = (k) => RK[k] || "c";
   const RBON = { c: 1, r: 1.08, e: 1.2, l: 1.35 };
-  const RBADGE = { c: ["", ""], r: ["", '<span class="rbw"><span class="rb r">RARA</span></span>'], e: ['<span class="rv"></span>', '<span class="rbw"><span class="rb e">\xC9PICA</span></span>'], l: ['<span class="rv"></span>', '<span class="rbw"><span class="rb l">LEGENDARIA</span></span>'] };
+  const RBADGE = { c: ["", ""], r: ["", '<span class="rbw"><span class="rb r">RARA</span></span>'], e: ['<span class="rv"></span>', '<span class="rbw"><span class="rb e">\xC9PICA</span></span>'], l: ['<span class="rv"></span><span class="lx"></span><span class="lp"><i></i><i></i><i></i><i></i><i></i></span>', '<span class="rbw"><span class="rb l">LEGENDARIA</span></span>'] };
   for (const k of DECK) {
     const cd = C[k], m = RBON[rar(k)];
     if (m === 1) continue;
