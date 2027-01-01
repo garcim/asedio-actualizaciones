@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='6.7';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='6.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -2454,6 +2454,261 @@ footer {
 #start > p {
   display: none;
 }
+#rtb {
+  font: inherit;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(92vw, 330px);
+  margin: 5px auto 0;
+  padding: 3px 10px 3px 8px;
+  border-radius: 12px;
+  border: 2px solid #e0a83a;
+  background: linear-gradient(#3a2a10, #1c1408);
+  color: #ffe9b0;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .667), inset 0 1px 0 rgba(255, 255, 255, .133);
+  cursor: pointer;
+}
+#rtb .rti {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+#rtb .rtt {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+#rtb .rtt small {
+  color: #ffd84a;
+  font-weight: 800;
+}
+.rtbar {
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .533);
+  border: 1px solid #000;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.rtbar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#ffe27a, #f0a020);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .2);
+  transition: width 1s;
+}
+#rtb svg {
+  width: 32px;
+  height: 28px;
+  flex: none;
+  filter: drop-shadow(0 2px 2px #000a);
+}
+#rtb.can {
+  border-color: #5cff8a;
+  animation: rtp 1.2s infinite;
+}
+#rtb.can .rtt small {
+  color: #5cff8a;
+}
+@keyframes rtp {
+  50% {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .667), 0 0 14px #5cff8a;
+  }
+}
+#route {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 14px 12px;
+  overflow: hidden;
+}
+#route .shead h2 {
+  font-size: 21px;
+  white-space: nowrap;
+}
+#rthead {
+  width: min(94vw, 420px);
+  text-align: center;
+  font-size: 13px;
+  color: #e9dfb8;
+}
+#rthead b {
+  color: #ffd84a;
+  font-size: 16px;
+}
+#rtlist {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  width: min(96vw, 430px);
+  padding: 6px 4px 14px;
+}
+.rtn {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: stretch;
+  min-height: 92px;
+}
+.rtl {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.rtl:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .6);
+  border: 1px solid #000;
+}
+.rtl i {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      #ffe27a,
+      #f0a020);
+}
+.rtl b {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  background: #2a3014;
+  border: 3px solid #6a6a3a;
+  color: #cfc7a0;
+}
+.rtn.done .rtl b {
+  background: #5cff8a;
+  border-color: #2a9a4a;
+  color: #0c2a14;
+}
+.rtn.can .rtl b {
+  background: #ffd84a;
+  border-color: #fff;
+  color: #3a2a00;
+  animation: pop 1s infinite alternate;
+}
+.rtc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 2px solid #3a4019;
+  background: linear-gradient(#2a3014, #14170a);
+  box-shadow: inset 0 2px 6px #000;
+}
+.rtc svg {
+  width: 74px;
+  height: 66px;
+  flex: none;
+  filter: drop-shadow(0 3px 3px #000a);
+}
+.rtc .rtx {
+  flex: 1;
+  min-width: 0;
+}
+.rtc h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #fff;
+}
+.rtc .rtq {
+  font-size: 12px;
+  color: #cfc7a0;
+  margin-top: 2px;
+}
+.rtc.e {
+  border-color: #a05cff;
+}
+.rtc.l {
+  border-color: #ff5c5c;
+}
+.rtc.m {
+  border-color: #5cd8ff;
+}
+.rtc.g {
+  border-color: #9ff;
+  box-shadow: 0 0 12px rgba(85, 204, 255, .533), inset 0 2px 6px #000;
+}
+.rtn.done .rtc {
+  opacity: .55;
+}
+.rtn.lock .rtc svg {
+  filter: grayscale(.35) brightness(.85) drop-shadow(0 3px 3px #000a);
+}
+.rtc button {
+  font: inherit;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  background: linear-gradient(#7dff9a, #2ab34a);
+  color: #0c2a14;
+  box-shadow: 0 3px 0 #0a5a1c;
+}
+.rtc em {
+  font-style: normal;
+  font-size: 20px;
+}
+.rtw {
+  font-size: 14px;
+  color: #ffe9b0;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .4);
+  border: 1px solid #e0a83a66;
+  animation: pop .5s 1.1s both;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  font: inherit;
+  cursor: pointer;
+}
+.rtw svg {
+  width: 30px;
+  height: 27px;
+}
+.rtw span {
+  color: #5cff8a;
+}
+@media (max-height:700px) {
+  #rtb {
+    padding: 3px 8px;
+    margin-top: 4px;
+  }
+  #rtb svg {
+    width: 30px;
+    height: 26px;
+  }
+  #rtb .rtt {
+    font-size: 11px;
+  }
+  .rtbar {
+    height: 8px;
+  }
+}
 #chests {
   display: grid;
   grid-template-columns: repeat(4, 64px);
@@ -3562,6 +3817,101 @@ footer {
     padding: 4px 9px !important;
   }
 }
+#start .sprow {
+  margin: 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.apst {
+  font: inherit;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 5px 14px;
+  border-radius: 22px;
+  border: 2px solid #fff3b0;
+  background: linear-gradient(#ffe27a, #e0a020);
+  color: #3a2400;
+  box-shadow: 0 3px 0 #8a5a00, 0 0 12px rgba(255, 216, 74, .533);
+  cursor: pointer;
+  animation: apg 2.4s ease-in-out infinite;
+}
+.apst span {
+  display: inline-block;
+  animation: aph 1.2s ease-in-out infinite;
+}
+@keyframes aph {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.3);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.2);
+  }
+}
+@keyframes apg {
+  50% {
+    box-shadow: 0 3px 0 #8a5a00, 0 0 22px rgba(255, 216, 74, .8);
+  }
+}
+@media (max-height:700px) {
+  .apst {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+}
+@media (max-height:620px) {
+  .difs {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .difs button {
+    font-size: 13px;
+    padding: 3px 7px;
+    min-height: 34px;
+    min-width: 0;
+  }
+  #rtb {
+    padding: 2px 8px;
+  }
+  #rtb svg {
+    width: 26px;
+    height: 22px;
+  }
+  #start h1,
+  #start .sub {
+    display: none;
+  }
+  #start .sprow {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  #start .sprow .invb {
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+  .apst {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  #cred {
+    display: none;
+  }
+}
+#shop .apb {
+  background: linear-gradient(#ffe27a, #e0a020);
+  color: #3a2400;
+  border-color: #fff3b0;
+  font-size: 14px;
+  box-shadow: 0 3px 0 #8a5a00;
+}
 #start .invb {
   background: none;
   border: 0;
@@ -4305,6 +4655,7 @@ footer {
     <svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7f38"/><stop offset="1" stop-color="#262b10"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#f0c23a"/><stop offset="1" stop-color="#a8700a"/></linearGradient></defs><path d="M50 4 L88 16 V46 C88 70 70 86 50 96 C30 86 12 70 12 46 V16 Z" fill="url(#gs)" stroke="url(#gg)" stroke-width="5"/><path d="M50 4 L88 16 V30 L12 30 V16 Z" fill="#ffffff14"/><path d="M50 24 l7.8 15.8 17.4 2.5-12.6 12.3 3 17.3L50 63.7 34.4 71.9l3-17.3-12.6-12.3 17.4-2.5z" fill="url(#gg)" stroke="#5a3a00" stroke-width="1.5"/><path d="M26 78 Q50 90 74 78" stroke="url(#gg)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
     <div id="rank"></div>
     <div id="chests"></div>
+    <button id="rtb"></button>
     <h1>Asedio del Bosque</h1>
     <div class="sub">OPERACIÓN BOSQUE</div>
     <p>Despliega tus tropas y derriba los búnkeres del ejército rival antes de que acabe el tiempo.</p>
@@ -4319,7 +4670,7 @@ footer {
     <div class="prow"><button class="btn" id="play">Jugar</button><button class="btn dkb" id="deckb">🃏 Baraja</button><button class="btn tbtn" id="torb">🏆 Torneo</button></div>
     <div id="ptsrow"><div id="ptsm"></div><button class="btn2" id="shopb">🛒 Tienda</button><button class="btn2" id="passb">🎖️ Pase</button><button class="btn2" id="misb">📋 Misiones</button></div>
     <div id="rec"></div>
-    <button class="invb" id="invb">📤 Invitar a un amigo</button>
+    <div class="sprow"><button class="apst" id="apoyos"><span>💛</span> Apoya el juego</button><button class="invb" id="invb">📤 Invitar a un amigo</button></div>
     <div id="cred">Gráficos: Kenney.nl (CC0)</div>
   </div>
   <div class="ov" id="shop" hidden>
@@ -4340,6 +4691,9 @@ footer {
   <div class="ov" id="dkinfo" hidden><div class="rwbox"><div class="dkic"></div><h2></h2><div class="dkr"></div><div class="dkst"></div><div class="dkbt"></div></div></div>
   <div class="ov" id="chask" hidden><div class="rwbox"><div class="cv"></div><h2></h2><div class="ct"></div><button class="btn" id="chun"></button><button class="btn2" id="chnow"></button><button class="btn2" id="chno">Cerrar</button></div></div>
   <div class="ov" id="chov" hidden><div class="rays"></div><h2></h2><div class="cv"></div><div class="tap">Toca para abrir</div><ul></ul><button class="btn" id="chok" hidden>¡Genial!</button></div>
+  <div class="ov" id="route" hidden>
+    <div class="shead"><h2>Ruta de cofres</h2><div class="spts">🚩 <b id="rtf">0</b></div><button class="btn2" id="rtclose">Volver</button></div>
+    <div id="rthead"></div><button class="rwall" id="rtall" hidden></button><div id="rtlist"></div></div>
   <div class="ov" id="pass" hidden>
     <div class="shead"><h2>Pase de batalla</h2><div class="spts">★ <b id="bppts">0</b></div><button class="btn2" id="bpclose">Volver</button></div>
     <div id="bphead"></div><div id="bpel"></div><button class="rwall" id="bpall" hidden></button><div id="bplist"></div></div>
@@ -4370,7 +4724,7 @@ footer {
   <div class="ov" id="end" hidden>
     <h1 id="res">¡Victoria!</h1>
     <p id="resd"></p>
-    <div id="estars"></div><div id="chwin"></div><div id="bpwin"></div><div id="ptsb"></div><div id="rank2" class="rankx"></div>
+    <div id="estars"></div><div id="chwin"></div><div id="bpwin"></div><div id="rtwin"></div><div id="ptsb"></div><div id="rank2" class="rankx"></div>
     <div id="torend"></div><div class="ebtns"><button class="btn" id="nextlv" hidden>Siguiente nivel ▶</button><button class="btn" id="again">Revancha</button><button class="btn tbtn" id="tgo" hidden>🏆 Ver torneo</button>
     <button class="btn2" id="menu">🏠 Inicio</button></div>
     <div id="rec2"></div>
@@ -4456,7 +4810,7 @@ var _a, _b, _c, _d;
     c.drawImage(SI(n), r[0], r[1], r[2], r[3], -w / 2, -h / 2, w, h);
     c.restore();
   }, spr2 = function(c, k, x, y, s, t, team, o) {
-    if (C[k] && C[k].base && "cr".includes(rar(k))) return spr02(c, C[k].base, x, y, s * (C[k].ssz || 1), t, team, o);
+    if (C[k] && C[k].base && "cr".includes(rar(k))) return spr02(c, ART[k] ? k : C[k].base, x, y, s * (C[k].ssz || 1), t, team, o);
     const cd = C[k], LG2 = cd && !cd.spell && RK[k] === "l", EPK = cd && !cd.spell && !cd.static && RK[k] === "e", B = cd && (cd.base || (LG2 || EPK ? k : 0));
     if (!B) return spr02(c, k, x, y, s, t, team, o);
     t = t || 0;
@@ -4516,7 +4870,7 @@ var _a, _b, _c, _d;
     c.arc(x, y, R0, 0, 7);
     c.fill();
     c.restore();
-    spr02(c, B, x, y, s * (B === k ? 1 : 1.1), t, team, o);
+    spr02(c, ART[k] ? k : B, x, y, s * (B === k || ART[k] ? 1 : 1.1), t, team, o);
     c.save();
     c.globalCompositeOperation = "lighter";
     for (let i = 0; i < 4; i++) {
@@ -4597,7 +4951,7 @@ var _a, _b, _c, _d;
       c.restore();
     }
   }, spr02 = function(c, k, x, y, s, t, team, o) {
-    var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i;
+    var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i, _j, _k;
     o = o || {};
     team = team || 0;
     const a = (_a2 = o.ang) != null ? _a2 : team ? Math.PI / 2 : -Math.PI / 2, cm = CAM[team], A2 = TEAM[team];
@@ -4605,7 +4959,357 @@ var _a, _b, _c, _d;
     c.save();
     c.lineCap = "round";
     c.lineJoin = "round";
-    if (k === "recluta") sol("sol_m", 1.3);
+    const lw = Math.max(1, s * 0.06), RR = (x0, y0, w, h, r) => {
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x0, y0, w, h, r);
+      else c.rect(x0, y0, w, h);
+    };
+    if (k === "fusileros") {
+      sol("sol_s", 1.2);
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      el2(c, -s * 0.08, -s * 0.02, s * 0.2, s * 0.19, "#7a1a28");
+      el2(c, -s * 0.12, -s * 0.07, s * 0.08, s * 0.06, "#b8344a");
+      el2(c, s * 0.02, s * 0.1, s * 0.05, s * 0.05, "#ffd84a");
+      c.restore();
+    } else if (k === "motoristas") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      c.scale(1.4, 1.4);
+      el2(c, s * 0.05, s * 0.12, s * 0.95, s * 0.34, "#00000030");
+      c.fillStyle = "#1c1c1c";
+      RR(-s * 0.92, -s * 0.11, s * 0.42, s * 0.22, s * 0.1);
+      c.fill();
+      RR(s * 0.5, -s * 0.1, s * 0.4, s * 0.2, s * 0.1);
+      c.fill();
+      c.strokeStyle = "#555";
+      c.lineWidth = lw;
+      for (const wx of [-s * 0.71, s * 0.7]) {
+        const ph = t * 14 % 1;
+        c.beginPath();
+        c.moveTo(wx - s * 0.15 + ph * s * 0.3, -s * 0.1);
+        c.lineTo(wx - s * 0.15 + ph * s * 0.3, s * 0.1);
+        c.stroke();
+      }
+      c.fillStyle = cm.d;
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 0.55, -s * 0.17, s * 1.1, s * 0.34, s * 0.14);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#9aa3a8";
+      RR(-s * 0.72, -s * 0.22, s * 0.28, s * 0.1, s * 0.04);
+      c.fill();
+      c.strokeStyle = "#2b2f2a";
+      c.lineWidth = Math.max(1.5, s * 0.08);
+      c.beginPath();
+      c.moveTo(s * 0.42, -s * 0.34);
+      c.lineTo(s * 0.42, s * 0.34);
+      c.stroke();
+      el2(c, -s * 0.08, 0, s * 0.27, s * 0.32, mix2(cm.d, "#000000", 0.2));
+      el2(c, s * 0.06, 0, s * 0.2, s * 0.2, A2);
+      el2(c, s * 0.16, 0, s * 0.09, s * 0.15, "#1c2a35");
+      el2(c, s * 0, -s * 0.06, s * 0.06, s * 0.05, "#ffffff90");
+      el2(c, s * 0.9, 0, s * 0.07, s * 0.07, "#fff6b0");
+      c.restore();
+    } else if (k === "granadas") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(o.ic ? -0.35 : t * 6);
+      c.scale(o.ic ? 1.7 : 1.25, o.ic ? 1.7 : 1.25);
+      el2(c, s * 0.06, s * 0.1, s * 0.5, s * 0.56, "#00000035");
+      const g = c.createRadialGradient(-s * 0.15, -s * 0.15, s * 0.05, 0, 0, s * 0.6);
+      g.addColorStop(0, "#8fb34a");
+      g.addColorStop(1, "#34501c");
+      c.fillStyle = g;
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      c.beginPath();
+      c.ellipse(0, 0, s * 0.45, s * 0.55, 0, 0, 7);
+      c.fill();
+      c.stroke();
+      c.strokeStyle = "#22330f";
+      c.lineWidth = Math.max(1, s * 0.04);
+      for (let i = -2; i <= 2; i++) {
+        c.beginPath();
+        c.moveTo(i * s * 0.15, -s * 0.5);
+        c.lineTo(i * s * 0.15, s * 0.5);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(-s * 0.43, i * s * 0.18);
+        c.lineTo(s * 0.43, i * s * 0.18);
+        c.stroke();
+      }
+      c.fillStyle = "#8a9094";
+      c.strokeStyle = OL;
+      RR(-s * 0.17, -s * 0.75, s * 0.34, s * 0.24, s * 0.05);
+      c.fill();
+      c.stroke();
+      c.strokeStyle = "#c7ccd0";
+      c.lineWidth = Math.max(1.5, s * 0.07);
+      c.beginPath();
+      c.moveTo(s * 0.12, -s * 0.66);
+      c.quadraticCurveTo(s * 0.55, -s * 0.55, s * 0.4, s * 0.05);
+      c.stroke();
+      c.lineWidth = Math.max(1, s * 0.05);
+      c.beginPath();
+      c.arc(-s * 0.3, -s * 0.75, s * 0.14, 0, 7);
+      c.stroke();
+      c.restore();
+    } else if (k === "antitanque") {
+      el2(c, x + s * 0.1, y + s * 0.15, s * 1.15, s * 1, "#00000030");
+      for (let i = 0; i < 9; i++) {
+        const b = i / 9 * Math.PI * 2;
+        el2(c, x + Math.cos(b) * s * 0.92, y + Math.sin(b) * s * 0.82, s * 0.3, s * 0.2, i % 2 ? "#c9b48a" : "#b39c70");
+      }
+      c.save();
+      c.translate(x, y);
+      c.rotate((_b2 = o.aim) != null ? _b2 : a);
+      const kk = (o.rk || 0) * 2.5;
+      c.fillStyle = "#3d423a";
+      c.fillRect(-s * 0.85, -s * 0.42, s * 0.55, s * 0.12);
+      c.fillRect(-s * 0.85, s * 0.3, s * 0.55, s * 0.12);
+      el2(c, -s * 0.05, -s * 0.52, s * 0.2, s * 0.12, "#1c1c1c");
+      el2(c, -s * 0.05, s * 0.52, s * 0.2, s * 0.12, "#1c1c1c");
+      c.fillStyle = "#3a3f38";
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 0.1 - kk * s * 0.2, -s * 0.09, s * 1.75, s * 0.18, s * 0.05);
+      c.fill();
+      c.stroke();
+      RR(s * 1.5 - kk * s * 0.2, -s * 0.14, s * 0.24, s * 0.28, s * 0.05);
+      c.fill();
+      c.stroke();
+      c.fillStyle = cm.d;
+      c.beginPath();
+      c.moveTo(s * 0.18, -s * 0.6);
+      c.lineTo(s * 0.36, -s * 0.5);
+      c.lineTo(s * 0.36, s * 0.5);
+      c.lineTo(s * 0.18, s * 0.6);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      el2(c, -s * 0.12, 0, s * 0.32, s * 0.3, cm.m);
+      c.strokeStyle = OL;
+      c.beginPath();
+      c.arc(-s * 0.12, 0, s * 0.32, 0, 7);
+      c.stroke();
+      el2(c, -s * 0.12, 0, s * 0.12, s * 0.12, A2);
+      c.restore();
+    } else if (k === "dronmedico") {
+      const bob = Math.sin(t * 4) * s * 0.06;
+      c.save();
+      c.translate(x, y + bob);
+      c.rotate(a + Math.sin(t * 3) * 0.05);
+      c.strokeStyle = "#d8dde0";
+      c.lineWidth = Math.max(1.5, s * 0.1);
+      for (const [dx, dy] of [[0.55, 0.55], [0.55, -0.55], [-0.55, 0.55], [-0.55, -0.55]]) {
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(dx * s, dy * s);
+        c.stroke();
+      }
+      for (const [dx, dy] of [[0.55, 0.55], [0.55, -0.55], [-0.55, 0.55], [-0.55, -0.55]]) {
+        c.save();
+        c.translate(dx * s, dy * s);
+        c.globalAlpha *= 0.55;
+        el2(c, 0, 0, s * 0.36, s * 0.36, "#e8f4ff");
+        c.globalAlpha /= 0.55;
+        c.rotate(t * 40);
+        c.fillStyle = "#7f8a90";
+        c.fillRect(-s * 0.34, -s * 0.03, s * 0.68, s * 0.06);
+        c.restore();
+        el2(c, dx * s, dy * s, s * 0.08, s * 0.08, "#5d666b");
+      }
+      c.fillStyle = "#f7f9fa";
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 0.38, -s * 0.32, s * 0.76, s * 0.64, s * 0.18);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#e02b3a";
+      c.fillRect(-s * 0.07, -s * 0.22, s * 0.14, s * 0.44);
+      c.fillRect(-s * 0.22, -s * 0.07, s * 0.44, s * 0.14);
+      el2(c, s * 0.3, 0, s * 0.06, s * 0.06, (t * 3 | 0) % 2 ? "#5cff8a" : "#2a7a3a");
+      c.restore();
+    } else if (k === "barricada") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      el2(c, s * 0.1, s * 0.12, s * 0.75, s * 1.3, "#00000030");
+      c.fillStyle = "#8a6a3a";
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 0.75, -s * 1.05, s * 0.4, s * 0.4, s * 0.04);
+      c.fill();
+      c.stroke();
+      RR(-s * 0.75, s * 0.62, s * 0.4, s * 0.4, s * 0.04);
+      c.fill();
+      c.stroke();
+      c.strokeStyle = "#5a4320";
+      c.beginPath();
+      c.moveTo(-s * 0.75, -s * 1.05);
+      c.lineTo(-s * 0.35, -s * 0.65);
+      c.moveTo(-s * 0.75, s * 0.62);
+      c.lineTo(-s * 0.35, s * 1.02);
+      c.stroke();
+      for (let i = 0; i < 6; i++) {
+        const yy = -s * 1 + i * s * 0.4;
+        el2(c, -s * 0.12, yy, s * 0.24, s * 0.22, i % 2 ? "#c9b48a" : "#b8a070");
+        c.strokeStyle = OL;
+        c.lineWidth = Math.max(1, s * 0.04);
+        c.beginPath();
+        c.ellipse(-s * 0.12, yy, s * 0.24, s * 0.22, 0, 0, 7);
+        c.stroke();
+      }
+      for (let i = 0; i < 5; i++) {
+        const yy = -s * 0.8 + i * s * 0.4;
+        el2(c, s * 0.18, yy, s * 0.22, s * 0.2, i % 2 ? "#b39c70" : "#c9b48a");
+      }
+      c.strokeStyle = "#5d666b";
+      c.lineWidth = Math.max(2, s * 0.1);
+      for (const yy of [-s * 0.7, 0, s * 0.7]) {
+        c.beginPath();
+        c.moveTo(s * 0.45, yy - s * 0.22);
+        c.lineTo(s * 0.85, yy + s * 0.22);
+        c.moveTo(s * 0.45, yy + s * 0.22);
+        c.lineTo(s * 0.85, yy - s * 0.22);
+        c.moveTo(s * 0.65, yy - s * 0.28);
+        c.lineTo(s * 0.65, yy + s * 0.28);
+        c.stroke();
+      }
+      c.fillStyle = A2;
+      c.fillRect(-s * 0.2, -s * 0.05, s * 0.2, s * 0.1);
+      c.restore();
+    } else if (k === "artpesada") {
+      c.save();
+      c.translate(x, y);
+      c.rotate((_c2 = o.aim) != null ? _c2 : a);
+      const kk = (o.rk || 0) * 2;
+      el2(c, s * 0.1, s * 0.12, s * 1.3, s * 0.95, "#00000030");
+      c.strokeStyle = "#3d423a";
+      c.lineWidth = Math.max(2, s * 0.16);
+      c.beginPath();
+      c.moveTo(-s * 0.2, -s * 0.2);
+      c.lineTo(-s * 1.25, -s * 0.55);
+      c.moveTo(-s * 0.2, s * 0.2);
+      c.lineTo(-s * 1.25, s * 0.55);
+      c.stroke();
+      el2(c, -s * 1.25, -s * 0.55, s * 0.1, s * 0.1, "#2b2f2a");
+      el2(c, -s * 1.25, s * 0.55, s * 0.1, s * 0.1, "#2b2f2a");
+      for (const sy of [-1, 1]) {
+        c.fillStyle = "#1c1c1c";
+        RR(-s * 0.35, sy * s * 0.62 - s * 0.14, s * 0.7, s * 0.28, s * 0.1);
+        c.fill();
+        c.fillStyle = "#4a5256";
+        c.fillRect(-s * 0.05, sy * s * 0.62 - s * 0.03, s * 0.1, s * 0.06);
+      }
+      c.fillStyle = cm.d;
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 0.45, -s * 0.42, s * 0.9, s * 0.84, s * 0.12);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#3a3f38";
+      RR(-s * 0.1 - kk * s * 0.3, -s * 0.14, s * 2.1, s * 0.28, s * 0.06);
+      c.fill();
+      c.stroke();
+      RR(s * 1.85 - kk * s * 0.3, -s * 0.2, s * 0.3, s * 0.4, s * 0.06);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#2b2f2a";
+      for (const dy of [-0.12, 0.08]) c.fillRect(s * 1.9 - kk * s * 0.3, dy * s, s * 0.22, s * 0.05);
+      el2(c, -s * 0.05, 0, s * 0.2, s * 0.2, A2);
+      c.restore();
+    } else if (k === "misilmovil") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      el2(c, s * 0.1, s * 0.12, s * 1.15, s * 0.62, "#00000030");
+      c.fillStyle = "#1c1c1c";
+      for (const wx of [-s * 0.75, -s * 0.3, s * 0.55]) for (const sy of [-1, 1]) RR(wx - s * 0.15, sy * s * 0.5 - s * 0.09, s * 0.3, s * 0.18, s * 0.06), c.fill();
+      c.fillStyle = cm.d;
+      c.strokeStyle = OL;
+      c.lineWidth = lw;
+      RR(-s * 1, -s * 0.45, s * 2, s * 0.9, s * 0.1);
+      c.fill();
+      c.stroke();
+      c.fillStyle = cm.m;
+      RR(s * 0.5, -s * 0.42, s * 0.48, s * 0.84, s * 0.14);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#1c2a35";
+      RR(s * 0.78, -s * 0.34, s * 0.14, s * 0.68, s * 0.05);
+      c.fill();
+      c.fillStyle = "#ffffff55";
+      c.fillRect(s * 0.8, -s * 0.3, s * 0.05, s * 0.25);
+      const lift = Math.min(1, (o.rk || 0) * 6);
+      c.fillStyle = "#4a5256";
+      RR(-s * 0.95, -s * 0.4, s * 1.32 + lift * s * 0.08, s * 0.8, s * 0.08);
+      c.fill();
+      c.stroke();
+      for (let r2 = 0; r2 < 2; r2++) for (let cc = 0; cc < 3; cc++) {
+        const yy = -s * 0.26 + cc * s * 0.26, xx = r2 ? s * 0.2 : -s * 0.25;
+        el2(c, xx, yy, s * 0.1, s * 0.1, "#2b2f2a");
+        el2(c, xx + s * 0.03, yy, s * 0.06, s * 0.06, "#e0453a");
+      }
+      c.fillStyle = A2;
+      c.fillRect(-s * 0.95, -s * 0.04, s * 0.2, s * 0.08);
+      c.restore();
+    } else if (k === "furtivob") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      if (o.tr) c.scale(1, 1 - Math.min(0.35, Math.abs(o.tr) * 0.12));
+      const g = c.createLinearGradient(0, -s * 1.5, 0, s * 1.5);
+      g.addColorStop(0, "#5a6068");
+      g.addColorStop(0.5, "#3a3f45");
+      g.addColorStop(1, "#24282c");
+      c.fillStyle = g;
+      c.strokeStyle = "#15181b";
+      c.lineWidth = lw;
+      c.beginPath();
+      c.moveTo(s * 1.05, 0);
+      c.lineTo(-s * 0.45, -s * 1.6);
+      c.lineTo(-s * 0.75, -s * 1.3);
+      c.lineTo(-s * 0.5, -s * 0.9);
+      c.lineTo(-s * 0.8, -s * 0.55);
+      c.lineTo(-s * 0.55, -s * 0.2);
+      c.lineTo(-s * 0.7, 0);
+      c.lineTo(-s * 0.55, s * 0.2);
+      c.lineTo(-s * 0.8, s * 0.55);
+      c.lineTo(-s * 0.5, s * 0.9);
+      c.lineTo(-s * 0.75, s * 1.3);
+      c.lineTo(-s * 0.45, s * 1.6);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.strokeStyle = "#ffffff22";
+      c.beginPath();
+      c.moveTo(s * 0.9, 0);
+      c.lineTo(-s * 0.35, -s * 1.35);
+      c.moveTo(s * 0.9, 0);
+      c.lineTo(-s * 0.35, s * 1.35);
+      c.stroke();
+      c.fillStyle = "#10161c";
+      c.beginPath();
+      c.moveTo(s * 0.62, 0);
+      c.lineTo(s * 0.3, -s * 0.16);
+      c.lineTo(s * 0.22, 0);
+      c.lineTo(s * 0.3, s * 0.16);
+      c.closePath();
+      c.fill();
+      c.fillStyle = A2;
+      c.fillRect(-s * 0.2, -s * 0.55, s * 0.2, s * 0.08);
+      c.fillRect(-s * 0.2, s * 0.47, s * 0.2, s * 0.08);
+      c.globalCompositeOperation = "lighter";
+      for (const sy of [-0.35, 0.35]) {
+        el2(c, -s * 0.6, sy * s, s * 0.12, s * 0.07, `rgba(255,150,60,${0.5 + 0.3 * Math.sin(t * 20)})`);
+      }
+      c.restore();
+    } else if (k === "recluta") sol("sol_m", 1.3);
     else if (k === "peloton") sol("sol_g", 1.45);
     else if (k === "comando") sol("com_m", 1.35);
     else if (k === "franco") sol("sol_s", 1.35);
@@ -4680,7 +5384,7 @@ var _a, _b, _c, _d;
       sol("sol_h", 1.3);
       c.save();
       c.translate(x, y);
-      c.rotate((_b2 = o.aim) != null ? _b2 : a);
+      c.rotate((_d2 = o.aim) != null ? _d2 : a);
       c.fillStyle = cm.d;
       c.strokeStyle = OL;
       c.lineWidth = Math.max(1, s * 0.06);
@@ -4802,7 +5506,7 @@ var _a, _b, _c, _d;
         im2(c, "sandbagBrown", x + Math.cos(b) * s * 1.05, y + Math.sin(b) * s * 1.05, s * 0.85, b + Math.PI / 2);
       }
       el2(c, x, y, s * 0.62, s * 0.62, "#5d666b");
-      const r = AT.tankGreen_barrel2, aim = (_c2 = o.aim) != null ? _c2 : a, kick = (o.rk || 0) / 0.25;
+      const r = AT.tankGreen_barrel2, aim = (_e = o.aim) != null ? _e : a, kick = (o.rk || 0) / 0.25;
       if (r && READY) {
         const w = s * 0.32, h = w * r[3] / r[2];
         c.save();
@@ -4862,7 +5566,7 @@ var _a, _b, _c, _d;
         c.lineTo(Math.cos(b) * s * 0.98, Math.sin(b) * s * 0.98);
         c.stroke();
       }
-      const aim = (_d2 = o.aim) != null ? _d2 : a, kk = (o.rk || 0) / 0.25;
+      const aim = (_f = o.aim) != null ? _f : a, kk = (o.rk || 0) / 0.25;
       c.rotate(aim);
       c.fillStyle = "#1c2022";
       c.fillRect(s * 0.62, -s * 0.3, s * 0.34, s * 0.6);
@@ -4921,7 +5625,7 @@ var _a, _b, _c, _d;
         el2(c, x + u * s, y + v * s, s * 0.1, s * 0.1, Math.sin(t * 5 + u * 3) > 0 ? "#ff3b30" : "#5a1a16");
       }
     } else if (k === "tanque" || k === "pesado") {
-      const bw = s * (k === "pesado" ? 2.3 : 2.25), aim = (_e = o.aim) != null ? _e : a, kick = (o.rk || 0) / 0.25;
+      const bw = s * (k === "pesado" ? 2.3 : 2.25), aim = (_g = o.aim) != null ? _g : a, kick = (o.rk || 0) / 0.25;
       x += -Math.cos(aim) * kick * s * 0.18 + (o.mv ? Math.sin(t * 38) * s * 0.012 : Math.sin(t * 55) * s * 6e-3);
       y += -Math.sin(aim) * kick * s * 0.18;
       im2(c, team ? "tankBody_sand" : "tankBody_green", x, y, bw, a, Math.PI / 2);
@@ -5001,7 +5705,7 @@ var _a, _b, _c, _d;
         g.addColorStop(1, mix2(col, "#000000", 0.32));
         return g;
       };
-      const RR = (px, py, w, h, r, col, st3) => {
+      const RR2 = (px, py, w, h, r, col, st3) => {
         c.fillStyle = SH(col, py, py + h);
         c.beginPath();
         if (c.roundRect) c.roundRect(px * s, py * s, w * s, h * s, r * s);
@@ -5046,8 +5750,8 @@ var _a, _b, _c, _d;
         L(-0.55, 0, -1, wg * 0.35, "#7a5030", 0.13);
         E(0, 0, 0.62, 0.3, "#8a5a32", 1);
         E(0.1, 0, 0.35, 0.18, "#a8744a");
-        RR(-0.32, -0.27, 0.48, 0.54, 0.1, cm.m, 1);
-        RR(-0.12, -0.27, 0.08, 0.54, 0.02, A2);
+        RR2(-0.32, -0.27, 0.48, 0.54, 0.1, cm.m, 1);
+        RR2(-0.12, -0.27, 0.08, 0.54, 0.02, A2);
         E(0.66, 0, 0.25, 0.22, "#8a5a32", 1);
         E(0.9, 0, 0.13, 0.1, "#5a3a20");
         E(1, 0, 0.05, 0.05, "#111");
@@ -5069,12 +5773,12 @@ var _a, _b, _c, _d;
           c.restore();
         }
       } else if (k === "transporte") {
-        RR(-1.35, -0.34, 2.7, 0.68, 0.32, cm.m, 1);
-        RR(-1.3, -0.34, 2.6, 0.24, 0.16, mix2(cm.m, "#ffffff", 0.25));
-        RR(0.85, -0.25, 0.4, 0.5, 0.16, "#9fdcf0", 1);
+        RR2(-1.35, -0.34, 2.7, 0.68, 0.32, cm.m, 1);
+        RR2(-1.3, -0.34, 2.6, 0.24, 0.16, mix2(cm.m, "#ffffff", 0.25));
+        RR2(0.85, -0.25, 0.4, 0.5, 0.16, "#9fdcf0", 1);
         for (const u of [-0.6, -0.1, 0.4]) E(u, 0.36, 0.12, 0.06, "#2b2f2a");
-        RR(-0.55, -0.08, 0.9, 0.16, 0.05, A2);
-        RR(-1.6, -0.1, 0.4, 0.2, 0.06, cm.d, 1);
+        RR2(-0.55, -0.08, 0.9, 0.16, 0.05, A2);
+        RR2(-1.6, -0.1, 0.4, 0.2, 0.06, cm.d, 1);
         for (const u of [1, -1.1]) {
           c.save();
           c.translate(u * s, 0);
@@ -5093,22 +5797,22 @@ var _a, _b, _c, _d;
           E(u, 0, 0.13, 0.13, "#4a5256", 1);
         }
       } else if (k === "cohetes") {
-        for (const u of [-0.75, -0.15, 0.65]) for (const v of [-0.62, 0.62]) RR(u - 0.18, v - 0.11, 0.36, 0.22, 0.06, "#2b2f2a");
-        RR(0.4, -0.52, 0.75, 1.04, 0.18, cm.m, 1);
-        RR(0.82, -0.42, 0.26, 0.84, 0.06, "#9fdcf0", 1);
-        RR(-1.15, -0.56, 1.55, 1.12, 0.12, cm.d, 1);
+        for (const u of [-0.75, -0.15, 0.65]) for (const v of [-0.62, 0.62]) RR2(u - 0.18, v - 0.11, 0.36, 0.22, 0.06, "#2b2f2a");
+        RR2(0.4, -0.52, 0.75, 1.04, 0.18, cm.m, 1);
+        RR2(0.82, -0.42, 0.26, 0.84, 0.06, "#9fdcf0", 1);
+        RR2(-1.15, -0.56, 1.55, 1.12, 0.12, cm.d, 1);
         {
-          const ga = ((_f = o.aim) != null ? _f : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_h = o.aim) != null ? _h : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(-0.4 * s, 0);
           c.rotate(ga);
-          RR(-0.62 - kk * 0.1, -0.46, 1.3, 0.92, 0.08, "#4a5256", 1);
+          RR2(-0.62 - kk * 0.1, -0.46, 1.3, 0.92, 0.08, "#4a5256", 1);
           for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
             const yy = -0.33 + i * 0.22, xx = 0.6 - kk * 0.1 - j * 0.06;
             E(xx, yy, 0.085, 0.085, "#1c2022");
             if (!o.ic && (o.sv || 0) > i) E(xx, yy, 0.05, 0.05, "#ff9a3c");
           }
-          RR(-0.5, -0.08, 0.5, 0.16, 0.04, A2);
+          RR2(-0.5, -0.08, 0.5, 0.16, 0.04, A2);
           c.restore();
         }
       } else if (k === "bombardeo") {
@@ -5116,7 +5820,7 @@ var _a, _b, _c, _d;
         P([[-0.75, 0], [-1.08, -0.05], [-1.08, 0.05]], "#2b2f2a", 1);
         E(0, 0, 0.8, 0.33, "#5a6a3a", 1);
         E(0.1, -0.12, 0.5, 0.1, "#ffffff50");
-        RR(-0.35, -0.33, 0.12, 0.66, 0.03, A2);
+        RR2(-0.35, -0.33, 0.12, 0.66, 0.03, A2);
         E(0.78, 0, 0.1, 0.12, "#2b2f2a");
       } else if (k === "jeep") {
         const st3 = Math.max(-0.45, Math.min(0.45, (o.tr || 0) * 0.25)), wo = (o.dist || 0) * 3 % 0.16;
@@ -5124,7 +5828,7 @@ var _a, _b, _c, _d;
           c.save();
           c.translate(u * s, v * s);
           if (u > 0) c.rotate(st3);
-          RR(-0.22, -0.12, 0.44, 0.24, 0.08, "#2b2f2a");
+          RR2(-0.22, -0.12, 0.44, 0.24, 0.08, "#2b2f2a");
           c.strokeStyle = "#5d666b";
           c.lineWidth = 1;
           for (let q = -0.2 + wo; q < 0.22; q += 0.16) {
@@ -5151,12 +5855,12 @@ var _a, _b, _c, _d;
         c.restore();
         c.save();
         c.translate(0, Math.sin(t * 20) * (o.mv ? s * 0.02 : 0));
-        RR(-0.95, -0.55, 1.9, 1.1, 0.25, cm.m, 1);
-        RR(-0.95, -0.55, 0.6, 1.1, 0.2, cm.d);
-        RR(0.25, -0.45, 0.18, 0.9, 0.06, "#9fdcf0", 1);
+        RR2(-0.95, -0.55, 1.9, 1.1, 0.25, cm.m, 1);
+        RR2(-0.95, -0.55, 0.6, 1.1, 0.2, cm.d);
+        RR2(0.25, -0.45, 0.18, 0.9, 0.06, "#9fdcf0", 1);
         c.restore();
         {
-          const ga = ((_g = o.aim) != null ? _g : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_i = o.aim) != null ? _i : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(-0.25 * s, 0);
           c.rotate(ga);
@@ -5165,7 +5869,7 @@ var _a, _b, _c, _d;
           L(0.2 - kk * 0.15, -0.1, 0.2 - kk * 0.15, 0.1, "#2b2f2a", 0.08);
           c.restore();
         }
-        RR(-0.92, -0.12, 0.1, 0.24, 0.03, A2);
+        RR2(-0.92, -0.12, 0.1, 0.24, 0.03, A2);
         E(-1.02, 0, 0.13, 0.24, "#2b2f2a", 1);
         E(-1.02, 0, 0.06, 0.12, "#5d666b");
         E(0.93, -0.36, 0.07, 0.09, "#fff8c0");
@@ -5173,10 +5877,10 @@ var _a, _b, _c, _d;
         L(-0.72, 0.42, -1.25, 0.85, "#222", 0.03);
         E(-1.25, 0.85, 0.04, 0.04, A2);
       } else if (k === "antiaereo") {
-        for (const u of [-0.6, 0, 0.6]) for (const v of [-0.6, 0.6]) RR(u - 0.18, v - 0.1, 0.36, 0.2, 0.06, "#2b2f2a");
-        RR(-0.95, -0.55, 1.9, 1.1, 0.2, cm.m, 1);
-        RR(-0.95, -0.55, 0.5, 1.1, 0.15, cm.d);
-        RR(0.6, -0.4, 0.3, 0.8, 0.08, "#9fdcf0", 1);
+        for (const u of [-0.6, 0, 0.6]) for (const v of [-0.6, 0.6]) RR2(u - 0.18, v - 0.1, 0.36, 0.2, 0.06, "#2b2f2a");
+        RR2(-0.95, -0.55, 1.9, 1.1, 0.2, cm.m, 1);
+        RR2(-0.95, -0.55, 0.5, 1.1, 0.15, cm.d);
+        RR2(0.6, -0.4, 0.3, 0.8, 0.08, "#9fdcf0", 1);
         {
           c.save();
           c.translate(-0.72 * s, 0);
@@ -5192,29 +5896,29 @@ var _a, _b, _c, _d;
           E(-0.72, 0, 0.06, 0.06, "#e5484d");
         }
         {
-          const ga = ((_h = o.aim) != null ? _h : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_j = o.aim) != null ? _j : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(-0.1 * s, 0);
           c.rotate(ga);
           E(0, 0, 0.42, 0.42, cm.d, 1);
           for (const v of [-0.15, 0.15]) {
             L(0.1 - kk * 0.15, v, 1.25 - kk * 0.15, v, "#2b2f2a", 0.1);
-            RR(1.15 - kk * 0.15, v - 0.07, 0.18, 0.14, 0.03, "#1c2022");
+            RR2(1.15 - kk * 0.15, v - 0.07, 0.18, 0.14, 0.03, "#1c2022");
           }
           E(0, 0, 0.2, 0.2, "#5d666b");
-          RR(-0.4, -0.12, 0.2, 0.24, 0.04, A2);
+          RR2(-0.4, -0.12, 0.2, 0.24, 0.04, A2);
           c.restore();
         }
       } else if (k === "blindado") {
-        for (let u = -0.75; u <= 0.76; u += 0.5) for (const v of [-0.68, 0.68]) RR(u - 0.17, v - 0.11, 0.34, 0.22, 0.07, "#2b2f2a");
+        for (let u = -0.75; u <= 0.76; u += 0.5) for (const v of [-0.68, 0.68]) RR2(u - 0.17, v - 0.11, 0.34, 0.22, 0.07, "#2b2f2a");
         P([[1.15, -0.35], [1.15, 0.35], [0.85, 0.6], [-1.05, 0.6], [-1.15, 0.45], [-1.15, -0.45], [-1.05, -0.6], [0.85, -0.6]], cm.m, 1);
         P([[1.15, -0.35], [1.15, 0.35], [0.85, 0.45], [0.85, -0.45]], cm.d);
-        RR(-0.95, -0.38, 0.5, 0.76, 0.08, cm.d, 1);
+        RR2(-0.95, -0.38, 0.5, 0.76, 0.08, cm.d, 1);
         for (const v of [-0.3, 0.3]) E(-0.6, v, 0.06, 0.06, OL);
         E(0.95, -0.42, 0.05, 0.06, "#fff8c0");
         E(0.95, 0.42, 0.05, 0.06, "#fff8c0");
         {
-          const ga = ((_i = o.aim) != null ? _i : a) - a, kk = (o.rk || 0) / 0.25;
+          const ga = ((_k = o.aim) != null ? _k : a) - a, kk = (o.rk || 0) / 0.25;
           c.save();
           c.translate(0.1 * s, 0);
           c.rotate(ga);
@@ -5239,7 +5943,7 @@ var _a, _b, _c, _d;
           const b = t * 50 + u * 3 + v;
           L(u - Math.cos(b) * 0.3, v - Math.sin(b) * 0.3, u + Math.cos(b) * 0.3, v + Math.sin(b) * 0.3, "#222", 0.05);
         }
-        RR(-0.3, -0.25, 0.6, 0.5, 0.12, cm.m, 1);
+        RR2(-0.3, -0.25, 0.6, 0.5, 0.12, cm.m, 1);
         P([[0.3, -0.2], [0.75, 0], [0.3, 0.2]], "#c0392b", 1);
         E(-0.1, 0, 0.1, 0.1, Math.sin(t * 14) > 0 ? "#ff3b30" : "#5a1a16");
         c.fillStyle = "#f2c230";
@@ -5254,9 +5958,9 @@ var _a, _b, _c, _d;
           c.restore();
         }
         c.rotate(o.ic ? -0.5 : t * 3);
-        RR(-0.35, -0.8, 0.7, 1.6, 0.25, "#4a5256", 1);
-        RR(-0.35, -0.35, 0.7, 0.12, 0.02, "#f2c230");
-        RR(-0.35, 0.2, 0.7, 0.12, 0.02, "#f2c230");
+        RR2(-0.35, -0.8, 0.7, 1.6, 0.25, "#4a5256", 1);
+        RR2(-0.35, -0.35, 0.7, 0.12, 0.02, "#f2c230");
+        RR2(-0.35, 0.2, 0.7, 0.12, 0.02, "#f2c230");
         P([[-0.35, -0.8], [0, -1.15], [0.35, -0.8]], "#c0392b", 1);
         E(-0.12, 0, 0.08, 0.55, "#ffffff35");
       } else if (k === "artilleria") {
@@ -5264,7 +5968,7 @@ var _a, _b, _c, _d;
         L(-0.15, 0, -1.25, -0.55, "#2b2f2a", 0.14);
         L(-0.15, 0, -1.25, 0.55, "#2b2f2a", 0.14);
         for (const v of [-0.66, 0.66]) {
-          RR(-0.35, v - 0.12, 0.5, 0.24, 0.08, "#2b2f2a");
+          RR2(-0.35, v - 0.12, 0.5, 0.24, 0.08, "#2b2f2a");
           c.strokeStyle = "#6d767b";
           c.lineWidth = 1;
           for (let q = 0; q < 3; q++) {
@@ -5278,10 +5982,10 @@ var _a, _b, _c, _d;
         c.strokeStyle = OL;
         c.lineWidth = Math.max(1, s * 0.08);
         L(0.05 - kk * 0.45, 0, 1.55 - kk * 0.45, 0, "#3a3f36", 0.22);
-        RR(1.45 - kk * 0.45, -0.15, 0.22, 0.3, 0.05, "#2b2f2a");
-        RR(-0.1, -0.55, 0.3, 1.1, 0.08, cm.m, 1);
-        RR(-0.45, -0.25, 0.45, 0.5, 0.1, cm.d, 1);
-        RR(-0.05, -0.08, 0.1, 0.16, 0.03, A2);
+        RR2(1.45 - kk * 0.45, -0.15, 0.22, 0.3, 0.05, "#2b2f2a");
+        RR2(-0.1, -0.55, 0.3, 1.1, 0.08, cm.m, 1);
+        RR2(-0.45, -0.25, 0.45, 0.5, 0.1, cm.d, 1);
+        RR2(-0.05, -0.08, 0.1, 0.16, 0.03, A2);
       } else if (k === "bombardero") {
         P([[0.3, -0.15], [-0.2, -1.45], [-0.6, -1.45], [-0.4, -0.15]], cm.d, 1);
         P([[0.3, 0.15], [-0.2, 1.45], [-0.6, 1.45], [-0.4, 0.15]], cm.d, 1);
@@ -5311,8 +6015,8 @@ var _a, _b, _c, _d;
         E(0, 0, 0.85, 0.55, cm.m, 1);
         E(-0.2, 0, 0.45, 0.35, cm.d);
         E(0.5, 0, 0.3, 0.33, "#9fdcf0", 1);
-        RR(-0.35, -0.6, 0.7, 0.1, 0.04, A2);
-        RR(-0.35, 0.5, 0.7, 0.1, 0.04, A2);
+        RR2(-0.35, -0.6, 0.7, 0.1, 0.04, A2);
+        RR2(-0.35, 0.5, 0.7, 0.1, 0.04, A2);
         c.globalAlpha *= 0.25;
         E(0, 0, 1.55, 1.55, "#222");
         c.globalAlpha /= 0.25;
@@ -5326,7 +6030,7 @@ var _a, _b, _c, _d;
           const b = t * 40 + u * 3 + v;
           L(u - Math.cos(b) * 0.4, v - Math.sin(b) * 0.4, u + Math.cos(b) * 0.4, v + Math.sin(b) * 0.4, "#222", 0.06);
         }
-        RR(-0.35, -0.35, 0.7, 0.7, 0.15, cm.m, 1);
+        RR2(-0.35, -0.35, 0.7, 0.7, 0.15, cm.m, 1);
         E(0, 0, 0.15, 0.15, A2);
         E(0.3, 0, 0.09, 0.09, "#111");
         E(-0.22, 0, 0.05, 0.05, Math.sin(t * 8) > 0 ? "#ff3b30" : "#5a1a16");
@@ -5364,7 +6068,7 @@ var _a, _b, _c, _d;
         E(-1.02, 0, 0.16, 0.07, "#fff3b0");
         P([[-0.9, -0.17], [-1.15, -0.46], [-0.62, -0.17]], "#2b2f2a");
         P([[-0.9, 0.17], [-1.15, 0.46], [-0.62, 0.17]], "#2b2f2a");
-        RR(-0.92, -0.17, 1.62, 0.34, 0.1, "#d8dcd8", 1);
+        RR2(-0.92, -0.17, 1.62, 0.34, 0.1, "#d8dcd8", 1);
         c.fillStyle = "#e8b830";
         c.fillRect(0.25 * s, -0.17 * s, 0.12 * s, 0.34 * s);
         P([[0.7, -0.17], [1.16, 0], [0.7, 0.17]], A2, 1);
@@ -5379,8 +6083,8 @@ var _a, _b, _c, _d;
           c.drawImage(glowC2(cc), -gz, -gz, gz * 2, gz * 2);
           c.restore();
         }
-        RR(-0.42, -0.85, 0.84, 1.7, 0.42, "#d8dde0", 1);
-        RR(-0.42, -0.85, 0.84, 0.85, 0.42, cc, 1);
+        RR2(-0.42, -0.85, 0.84, 1.7, 0.42, "#d8dde0", 1);
+        RR2(-0.42, -0.85, 0.84, 0.85, 0.42, cc, 1);
         c.fillStyle = "#4a5256";
         c.fillRect(-0.42 * s, -0.06 * s, 0.84 * s, 0.12 * s);
         E(-0.15, -0.45, 0.1, 0.25, "#ffffff90");
@@ -9925,6 +10629,58 @@ var _a, _b, _c, _d;
       if (n) s.textContent = n;
       else s.remove();
     }
+  }, rtNeed2 = function(i) {
+    let t = 0;
+    for (let j = 1; j <= i; j++) t += rtCost(j);
+    return t;
+  }, rt2 = function() {
+    if (!TI.rt) TI.rt = { f: 0, c: 0 };
+    return TI.rt;
+  }, rtAdd2 = function(win, p) {
+    if (!win) return 0;
+    const n = 1 + (p >= 3 ? 1 : 0);
+    rt2().f += n;
+    saveTI2();
+    return n;
+  }, rtClaim2 = function(all) {
+    const r = rt2(), n = all ? rtPend() : Math.min(1, rtPend());
+    if (!n) return;
+    for (let k = 0; k < n; k++) {
+      r.c++;
+      BPQ.push(rtT(r.c));
+    }
+    saveTI2();
+    sfx2("bugle");
+    renderRoute2();
+    rtStrip2();
+    bpNext2();
+  }, rtStrip2 = function() {
+    const b = $("rtb");
+    if (!b) return;
+    const r = rt2(), pe = rtPend(), nx = r.c + 1, a = rtNeed2(nx - 1), need = rtNeed2(nx), have = Math.min(r.f, need) - a, t = rtT(nx);
+    b.className = pe ? "can" : "";
+    b.innerHTML = `<div class="rti"><div class="rtt"><span>\u{1F6A9} Ruta de cofres</span><small>${pe ? "\xA1Cofre listo!" : have + "/" + (need - a)}</small></div><div class="rtbar"><i style="width:${pe ? 100 : Math.round(have / (need - a) * 100)}%"></i></div></div>${chestSVG2(t, 0)}`;
+  }, renderRoute2 = function() {
+    const r = rt2(), L = $("rtlist"), pe = rtPend();
+    $("rtf").textContent = r.f;
+    const nx = r.c + 1, need = rtNeed2(nx);
+    $("rthead").innerHTML = pe ? `<b>\xA1${pe === 1 ? "Tienes un cofre" : "Tienes " + pe + " cofres"} por reclamar!</b>` : `Pr\xF3ximo: <b>${CHT[rtT(nx)].n}</b> \xB7 te faltan <b>${need - r.f}</b> \u{1F6A9}<br><small>Cada victoria da \u{1F6A9}1 \xB7 victoria con 3 estrellas \u{1F6A9}2</small>`;
+    $("rtall").hidden = pe < 2;
+    $("rtall").textContent = `\u{1F381} Reclamar todo (${pe})`;
+    const top = Math.max(r.c + pe + 24, Math.ceil((r.c + 30) / 15) * 15);
+    let h = "";
+    for (let i = top; i >= Math.max(1, r.c - 3); i--) {
+      const a = rtNeed2(i - 1), nd = rtNeed2(i), t = rtT(i), st3 = i <= r.c ? "done" : nd <= r.f ? "can" : "lock", fl = Math.max(0, Math.min(1, (r.f - a) / (nd - a)));
+      h += `<div class="rtn ${st3}${i === nx ? " cur" : ""}"><div class="rtl"><i style="height:${fl * 100}%"></i><b>${i}</b></div><div class="rtc ${t}" data-rt="${i}">${chestSVG2(t, st3 === "done")}<div class="rtx"><h3>${CHT[t].n}</h3><div class="rtq">\u{1F6A9} ${nd} banderas${st3 === "lock" ? " \xB7 faltan " + (nd - r.f) : ""}</div></div>${st3 === "done" ? "<em>\u2713</em>" : st3 === "can" ? i === nx ? "<button>Reclamar</button>" : "<em>\u{1F381}</em>" : "<em>\u{1F512}</em>"}</div></div>`;
+    }
+    L.innerHTML = h;
+  }, openRoute2 = function(from) {
+    shFrom = from;
+    $(from).hidden = true;
+    $("route").hidden = false;
+    renderRoute2();
+    const L = $("rtlist"), c = L.querySelector(".rtn.cur");
+    L.scrollTop = c ? c.offsetTop - L.offsetTop - L.clientHeight / 2 + 46 : L.scrollHeight;
   }, pctS2 = function(v) {
     return v >= 1 ? "segura" : (v * 100 < 1 ? (v * 100).toFixed(1) : Math.round(v * 100)) + " %";
   }, owned2 = function(k) {
@@ -10039,6 +10795,11 @@ var _a, _b, _c, _d;
       setTimeout(rwBadge2, 800);
     }
     {
+      const r02 = rt2(), nx = r02.c + rtPend() + 1, n = rtAdd2(r === "w", p), pe = rtPend(), t = rtT(r02.c + 1), a = rtNeed2(r02.c), nd = rtNeed2(r02.c + 1);
+      $("rtwin").innerHTML = `<button class="rtw" id="rtgo">${chestSVG2(t, 0)}${n ? "\u{1F6A9} +" + n + " \xB7 " : ""}${pe ? "<span>\xA1Cofre de la ruta listo!</span>" : "Ruta: " + (Math.min(r02.f, nd) - a) + "/" + (nd - a) + " \u2192 " + CHT[t].n}</button>`;
+      $("rtgo").onclick = () => openRoute2("end");
+    }
+    {
       const ct = r === "w" ? chGive2() : null;
       $("chwin").innerHTML = r !== "w" ? "" : ct ? `<div class="chg ${ct}">${chestSVG2(ct, 0)}<span>\xA1Has ganado: <b>${CHT[ct].n}</b>!<br><small>\xC1brela desde la portada</small></span></div>` : '<div class="chg full"><span>Tus 4 huecos de cofres est\xE1n llenos.<br><small>Abre alguno para conseguir m\xE1s.</small></span></div>';
     }
@@ -10112,6 +10873,7 @@ var _a, _b, _c, _d;
     }
     setTimeout(() => $("end").hidden = false, 700);
   }, renderDifs2 = function() {
+    rtStrip2();
     const as = $("ascenso");
     if (as) as.remove();
     {
@@ -11772,7 +12534,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -11911,6 +12673,7 @@ var _a, _b, _c, _d;
   let SKI = null;
   const SKS = /* @__PURE__ */ new Set(["tankBody_green", "tankGreen_barrel2", "tankGreen_barrel3", "bulletGreen2"]);
   const SI = (n) => SKI && (SKS.has(n) || n.endsWith("_0")) ? SKI : IMG;
+  const ART = { fusileros: 1, motoristas: 1, granadas: 1, antitanque: 1, dronmedico: 1, barricada: 1, artpesada: 1, misilmovil: 1, furtivob: 1 };
   const GLC = {};
   let FIREB = null, SHD = null;
   const WRK = {};
@@ -12181,6 +12944,7 @@ var _a, _b, _c, _d;
   const gqTxt = () => GQS.lock ? GQN[GQS.lv] : "Auto \xB7 " + GQN[GQS.lv];
   const PPM = "mangarde@hotmail.es", PPU = "https://www.paypal.com/donate/?business=" + encodeURIComponent(PPM) + "&no_recurring=0&item_name=" + encodeURIComponent("Apoyo a Asedio del Bosque") + "&currency_code=EUR";
   $("apoyob").onclick = apOpen2;
+  $("apoyos").onclick = apOpen2;
   $("apclose").onclick = () => {
     $("apoyo").hidden = true;
     if (!$("shop").hidden) renderShop2();
@@ -12333,6 +13097,14 @@ var _a, _b, _c, _d;
     if (t) dkInfo2(t.dataset.k, "lk");
   };
   dkBadge2();
+  const RTPAT = ["n", "p", "n", "o", "p", "n", "o", "e", "p", "o", "l", "o", "p", "o", "m"];
+  const rtT = (i) => i % 45 === 0 ? "g" : i % 15 === 0 ? "m" : RTPAT[(i - 1) % 15], rtCost = (i) => i <= 3 ? 1 : i <= 12 ? 2 : i <= 30 ? 3 : 4;
+  const rtPend = () => {
+    const r = rt2();
+    let n = 0;
+    while (rtNeed2(r.c + n + 1) <= r.f) n++;
+    return n;
+  };
   if (!TI.own) {
     TI.own = DECK.filter((k) => "el".includes(rar(k)) && ((TI.lv[k] || 1) > 1 || ((TI.cp || {})[k] || 0) > 0));
     saveTI2();
@@ -12540,6 +13312,7 @@ var _a, _b, _c, _d;
       $("chov").hidden = true;
       if (bpNext2()) return;
       if (!$("pass").hidden) renderPass2();
+      if (!$("route").hidden) renderRoute2();
       renderDifs2();
       if (!$("end").hidden) {
         const a = $("ptsn");
@@ -12626,6 +13399,28 @@ var _a, _b, _c, _d;
       renderMis2();
     }
   });
+  $("rtb").onclick = () => openRoute2("start");
+  $("rtall").onclick = () => rtClaim2(1);
+  $("rtlist").onclick = (ev) => {
+    const b = ev.target.closest(".rtn.can");
+    if (b) rtClaim2(0);
+  };
+  $("rtclose").onclick = () => {
+    $("route").hidden = true;
+    if (shFrom === "end") {
+      $("end").hidden = false;
+      const a = $("ptsn");
+      if (a) a.textContent = pts;
+      const g = $("rtgo");
+      if (g) {
+        const r = rt2();
+        if (!rtPend()) g.innerHTML = chestSVG2(rtT(r.c + 1), 0) + "Ruta: " + (r.f - rtNeed2(r.c)) + "/" + (rtNeed2(r.c + 1) - rtNeed2(r.c)) + " \u2192 " + CHT[rtT(r.c + 1)].n;
+      }
+    } else {
+      renderDifs2();
+      $("start").hidden = false;
+    }
+  };
   $("passb").onclick = () => openPass2("start");
   $("passb2").onclick = () => openPass2("end");
   $("bpclose").onclick = () => {
