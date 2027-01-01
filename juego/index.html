@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='9.6';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='9.7';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -2397,6 +2397,24 @@ footer {
   font-size: 12px;
   color: #ffe27a;
   font-weight: 800;
+}
+.cband {
+  font-weight: 900;
+}
+.cband.q0 {
+  color: #8affb0;
+}
+.cband.q1 {
+  color: #c8ff7a;
+}
+.cband.q2 {
+  color: #ffe27a;
+}
+.cband.q3 {
+  color: #ffb347;
+}
+.cband.q4 {
+  color: #ff7a6a;
 }
 .campgo.des {
   border-color: #ff9a3c;
@@ -15922,7 +15940,7 @@ var _a, _b, _c, _d;
     let i = 0;
     while (i < CANC.length - 2 && n > CANC[i + 1][0]) i++;
     const [a, A2] = CANC[i], [b, B] = CANC[i + 1], f = Math.max(0, Math.min(1, (n - a) / (b - a))), L = (x, y) => x + (y - x) * f;
-    const o = { n: "Campa\xF1a " + n, txt: "Campa\xF1a: nivel " + n, combo: n >= 101 ? 1 : 0, punish: 0 };
+    const o = { n: "Campa\xF1a " + n, txt: "Campa\xF1a: nivel " + n, combo: n >= 151 ? 1 : 0, punish: 0 };
     for (const k of ["el", "react", "skip", "air", "spell", "push", "aim"]) o[k] = L(A2[k], B[k]);
     o.think = [L(A2.think[0], B.think[0]), L(A2.think[1], B.think[1])];
     return o;
@@ -15956,7 +15974,7 @@ var _a, _b, _c, _d;
         t.max *= G.em;
       }
     }
-    setTimeout(() => msToast2("\u{1F5FA}\uFE0F Nivel " + n + " \xB7 " + campBN(n) + (n % 10 === 0 ? " \xB7 \xA1Jefe!" : "")), 300);
+    setTimeout(() => msToast2("\u{1F5FA}\uFE0F Nivel " + n + " \xB7 " + campBN(n) + " \xB7 " + campBand(n) + (n % 10 === 0 ? " \xB7 \xA1Jefe!" : "")), 300);
     if (hl) setTimeout(() => msToast2("\u{1F6E1}\uFE0F \xA1Refuerzos! El rival llega debilitado (\u2212" + Math.round(12 * hl) + " %)"), 2600);
   }, campExit2 = function() {
     BONN = 0;
@@ -15974,14 +15992,14 @@ var _a, _b, _c, _d;
     if (!el3) return;
     $("start").classList.toggle("vet", (TI.camp || 1) > 1 || st2().match > 0);
     const n = campTop(), done = Math.min((TI.camp || 1) - 1, CMAX), k = campBio(n);
-    el3.innerHTML = `<button class="campgo" id="campgo"><span class="cbio" style="background:${TC2[k]}">${n % 10 === 0 ? "\u{1F480}" : "\u{1F5FA}\uFE0F"}</span><span class="tx"><b>Campa\xF1a \xB7 Nivel ${n}${done >= CMAX ? " \u2714" : ""}</b><small>${campBN(n)}${n % 10 === 0 ? " \xB7 \xA1Jefe!" : ""} \xB7 ${done}/${CMAX} superados</small><span class="cbar"><i style="width:${done / CMAX * 100}%"></i></span></span><span class="cplay">\u25B6</span></button>`;
+    el3.innerHTML = `<button class="campgo" id="campgo"><span class="cbio" style="background:${TC2[k]}">${n % 10 === 0 ? "\u{1F480}" : "\u{1F5FA}\uFE0F"}</span><span class="tx"><b>Campa\xF1a \xB7 Nivel ${n}${done >= CMAX ? " \u2714" : ""}</b><small>${campBN(n)} \xB7 <span class="cband q${n <= 20 ? 0 : n <= 40 ? 1 : n <= 100 ? 2 : n <= 150 ? 3 : 4}">${campBand(n)}</span>${n % 10 === 0 ? " \xB7 \xA1Jefe!" : ""} \xB7 ${done}/${CMAX}</small><span class="cbar"><i style="width:${done / CMAX * 100}%"></i></span></span><span class="cplay">\u25B6</span></button>`;
   }, openCamp2 = function() {
     audio2();
     let h = "", lo = 1;
     const top = campTop(), cs = TI.cst || {};
     for (const [hi, k] of CBIO) {
       if (lo === 101) h += `<div class="celh">\u2694\uFE0F CAMPA\xD1A \xC9LITE<small>Niveles 101\u2013200 \xB7 rivales m\xE1s duros y mejores premios</small></div>`;
-      h += `<div class="cblk${campEl(lo) ? " el" : ""}"><div class="cbh" style="background:${TC2[k]}"><b>${campBN(lo)}</b><span>${hi > lo ? "Niveles " + lo + "\u2013" + hi : "Nivel " + lo + " \xB7 " + (hi === CMAX ? "Gran final" : "Fin de la primera campa\xF1a")}</span></div><div class="cgrid">`;
+      h += `<div class="cblk${campEl(lo) ? " el" : ""}"><div class="cbh" style="background:${TC2[k]}"><b>${campBN(lo)}</b><span>${hi > lo ? "Niveles " + lo + "\u2013" + hi : "Nivel " + lo + " \xB7 " + (hi === CMAX ? "Gran final" : "Fin de la primera campa\xF1a")} \xB7 ${campBand(lo)}</span></div><div class="cgrid">`;
       for (let n = lo; n <= hi; n++) {
         const st3 = cs[n] || 0, lk = n > top, cur = n === top && (TI.camp || 1) <= CMAX;
         h += `<button class="clv${lk ? " lk" : ""}${cur ? " cur" : ""}${n % 10 === 0 ? " boss" : ""}${campEl(n) ? " el" : ""}" data-n="${n}" ${lk ? "disabled" : ""}><b>${lk ? "\u{1F512}" : n}</b><i>${lk ? "" : "\u2605".repeat(st3) + "\u2606".repeat(3 - st3)}</i></button>`;
@@ -16992,7 +17010,7 @@ var _a, _b, _c, _d;
       }, 1300);
       if (r === "w") confetti3();
     }, 750);
-    $("resd").textContent = G.bon ? `\u2B50 Misi\xF3n bonus \xB7 tras el nivel ${G.bon} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : G.camp ? `Campa\xF1a \xB7 Nivel ${G.camp} \xB7 ${campBN(G.camp)} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : `Nivel ${NIV[dif].n} \xB7 Estrellas: t\xFA ${p}, rival ${e}`;
+    $("resd").textContent = G.bon ? `\u2B50 Misi\xF3n bonus \xB7 tras el nivel ${G.bon} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : G.camp ? `Campa\xF1a \xB7 Nivel ${G.camp} \xB7 ${campBN(G.camp)} \xB7 ${campBand(G.camp)} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : `Nivel ${NIV[dif].n} \xB7 Estrellas: t\xFA ${p}, rival ${e}`;
     $("ptsb").innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("") + `<div class="tot"><span>Puntos de esta partida</span><b class="${dp >= 0 ? "up" : "dn"}">${dp >= 0 ? "+" : "\u2212"}${Math.abs(dp)}</b></div><div class="tot"><span>Tus puntos</span><b id="ptsn">${p0}</b></div>`;
     setTimeout(() => {
       const t0 = performance.now();
@@ -18997,10 +19015,10 @@ var _a, _b, _c, _d;
   const DECK = Object.keys(C);
   const cv = document.getElementById("c"), cx = cv.getContext("2d"), $ = (i) => document.getElementById(i);
   const NIV = {
-    facil: { n: "F\xE1cil", txt: "El rival junta muchos suministros antes de atacar y tarda en defenderse.", el: 0.75, think: [1.6, 2.4], react: 0.5, skip: 0.8, air: 0.2, spell: 9, push: 10, aim: 3, combo: 0, punish: 0 },
-    normal: { n: "Normal", txt: "Un rival equilibrado: defiende y ataca con calma.", el: 1, think: [0.6, 1.1], react: 0.9, skip: 0.6, air: 0.4, spell: 5, push: 8.5, aim: 2, combo: 0, punish: 0 },
-    dificil: { n: "Dif\xEDcil", txt: "Sus suministros se recargan m\xE1s r\xE1pido, apunta mejor y apoya sus ataques con unidades a distancia.", el: 1.15, think: [0.45, 0.75], react: 1, skip: 0.35, air: 0.9, spell: 4.5, push: 7.5, aim: 1.2, combo: 1, punish: 0 },
-    experto: { n: "Experto", txt: "Muchos m\xE1s suministros, reacciona al instante y ataca cuando te quedas sin suministros.", el: 1.3, think: [0.3, 0.5], react: 1, skip: 0.15, air: 1, spell: 4, push: 7, aim: 0.6, combo: 1, punish: 1 }
+    facil: { n: "F\xE1cil", txt: "El rival junta muchos suministros antes de atacar, tarda en defenderse y se recarga m\xE1s despacio que t\xFA.", el: 0.62, think: [1.6, 2.4], react: 0.5, skip: 0.82, air: 0.2, spell: 9, push: 10, aim: 3, combo: 0, punish: 0 },
+    normal: { n: "Normal", txt: "Un rival equilibrado: defiende y ataca con calma. Un jugador normal gana la mayor\xEDa de las partidas.", el: 0.72, think: [1, 1.6], react: 0.75, skip: 0.68, air: 0.3, spell: 6.5, push: 9, aim: 2.6, combo: 0, punish: 0 },
+    dificil: { n: "Dif\xEDcil", txt: "Reacciona r\xE1pido, apunta mejor, usa cartas \xE9picas y apoya sus ataques con unidades a distancia.", el: 0.95, think: [0.6, 1], react: 0.9, skip: 0.55, air: 0.6, spell: 5, push: 8.5, aim: 1.8, combo: 1, punish: 0 },
+    experto: { n: "Experto", txt: "Reacciona al instante, usa \xE9picas y legendarias y ataca cuando te quedas sin suministros.", el: 1, think: [0.45, 0.75], react: 1, skip: 0.4, air: 0.85, spell: 4.5, push: 7.5, aim: 1.3, combo: 1, punish: 1 }
   };
   let S = 20, DPR = 1, G = null, last = 0, id = 0, dif = "normal", rec = {}, pts = 0;
   const PTS = { torre: 100, general: 300, victoria: 100 };
@@ -19490,8 +19508,8 @@ var _a, _b, _c, _d;
     [200, "aurora"]
   ];
   const campEl = (n) => n > 100, campBN = (n) => CAMPOS[campBio(n)].n + (campEl(n) ? " \xC9lite" : "");
-  const CMAX = 200, campBio = (n) => CBIO.find((b) => n <= b[0])[1], campTop = () => Math.min(TI.camp || 1, CMAX), campEm = (n) => n <= 20 ? 0.7 + 0.1 * (n - 1) / 19 : n <= 40 ? 0.88 + 0.07 * (n - 21) / 19 : n <= 100 ? 1 : n <= 150 ? 1.08 : 1.15 + 0.1 * (n - 151) / 49;
-  const NMF = { el: 0.55, think: [2.3, 3.2], react: 0.3, skip: 0.92, air: 0.1, spell: 12, push: 11, aim: 3.8 }, NMF2 = { el: 0.62, think: [2, 2.8], react: 0.35, skip: 0.88, air: 0.12, spell: 11, push: 10.5, aim: 3.5 }, NMED = { el: 1.08, think: [0.52, 0.92], react: 0.95, skip: 0.47, air: 0.65, spell: 4.75, push: 8, aim: 1.6 };
+  const CMAX = 200, campBio = (n) => CBIO.find((b) => n <= b[0])[1], campTop = () => Math.min(TI.camp || 1, CMAX), campEm = (n) => n <= 20 ? 0.7 + 0.1 * (n - 1) / 19 : n <= 40 ? 0.9 + 0.05 * (n - 21) / 19 : n <= 100 ? 1 + 0.12 * (n - 41) / 59 : n <= 150 ? 1 + 0.1 * (n - 101) / 49 : 1 + 0.12 * (n - 151) / 49, campBand = (n) => n <= 20 ? "Muy f\xE1cil" : n <= 40 ? "F\xE1cil" : n <= 100 ? "Normal" : n <= 150 ? "Medio" : "Dif\xEDcil";
+  const NMF = { el: 0.55, think: [2.3, 3.2], react: 0.3, skip: 0.92, air: 0.1, spell: 12, push: 11, aim: 3.8 }, NMF2 = { el: 0.62, think: [2, 2.8], react: 0.35, skip: 0.88, air: 0.12, spell: 11, push: 10.5, aim: 3.5 }, NMED = { el: 0.85, think: [0.8, 1.3], react: 0.85, skip: 0.6, air: 0.45, spell: 5.5, push: 8.5, aim: 2.2 };
   const CANC = [[1, NMF], [20, NMF2], [21, NIV.facil], [40, NIV.facil], [41, NIV.normal], [100, NIV.normal], [101, NMED], [150, NMED], [151, NIV.dificil], [200, NIV.dificil]];
   Object.defineProperty(NIV, "camp", { value: campNiv2(1), writable: true, enumerable: false, configurable: true });
   let CAMPN = 0, campPrevDif = null, campPrevField = null;

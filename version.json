@@ -1,6 +1,6 @@
 {
- "versionCode": 91,
- "versionName": "9.6",
- "notas": "Nueva dificultad de la campaña: 1-20 muy fácil, 21-40 fácil, 41-100 normal, 101-150 medio, 151-200 difícil",
+ "versionCode": 92,
+ "versionName": "9.7",
+ "notas": "Dificultad corregida: Normal ya es normal y la campaña sigue los tramos (muy fácil, fácil, normal, medio, difícil)",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
