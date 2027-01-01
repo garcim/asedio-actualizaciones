@@ -1,6 +1,6 @@
 {
- "versionCode": 80,
- "versionName": "8.5",
- "notas": "Arrastrar cartas al campo es más fácil: la carta sigue tu dedo y se coloca sola en tu zona.",
+ "versionCode": 81,
+ "versionName": "8.6",
+ "notas": "Invitar a un amigo abre el menú de compartir del móvil.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
