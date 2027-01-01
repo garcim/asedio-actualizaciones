@@ -1,5 +1,5 @@
-// Guarda el juego para jugar sin conexión. Versión 6.3.
-const CACHE='asedio-6.3',LISTA=["./","index.html","juego/","juego/atlas.js","juego/atlas.png","manifest.webmanifest","icono-192.png","icono-512.png","juego/skins/artico.png","juego/skins/carmesi.png","juego/skins/imperial.png","juego/skins/naval.png","juego/skins/oro.png","juego/skins/sombra.png","juego/skins/tormenta.png","juego/skins/urbano.png"];
+// Guarda el juego para jugar sin conexión. Versión 6.4.
+const CACHE='asedio-6.4',LISTA=["./","index.html","juego/","juego/atlas.js","juego/atlas.png","manifest.webmanifest","icono-192.png","icono-512.png","juego/skins/artico.png","juego/skins/carmesi.png","juego/skins/imperial.png","juego/skins/naval.png","juego/skins/oro.png","juego/skins/sombra.png","juego/skins/tormenta.png","juego/skins/urbano.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LISTA)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.apk'))return;

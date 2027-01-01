@@ -1316,6 +1316,110 @@ footer {
 #hand .card[data-r=l] canvas {
   animation: lbob 2.2s ease-in-out infinite;
 }
+.card .ex {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  height: 220%;
+  margin: -110% 0 0 -110%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0 70%,
+      #d9a8ff55 78%,
+      #f3e0ffaa 80%,
+      #d9a8ff55 82%,
+      transparent 90%);
+  animation: lspin 4.2s linear infinite reverse;
+  mix-blend-mode: screen;
+}
+.card .ep {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.card .ep i {
+  position: absolute;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #e9cfff;
+  box-shadow: 0 0 5px 1px #b46bff;
+  animation: erise 2.8s linear infinite;
+  opacity: 0;
+}
+.card .ep i:nth-child(1) {
+  left: 24%;
+}
+.card .ep i:nth-child(2) {
+  left: 58%;
+  animation-delay: .9s;
+  animation-duration: 3.3s;
+}
+.card .ep i:nth-child(3) {
+  left: 80%;
+  animation-delay: 1.8s;
+  width: 4px;
+  height: 4px;
+}
+@keyframes erise {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-160px) rotate(225deg);
+    opacity: 0;
+  }
+}
+#hand .card[data-r=e] canvas {
+  animation: ebob 2.8s ease-in-out infinite;
+}
+@keyframes ebob {
+  50% {
+    transform: translateY(-2px) scale(1.025);
+  }
+}
+#hand .card.sel[data-r=e] {
+  animation: esel 1s ease-in-out infinite alternate;
+}
+@keyframes esel {
+  to {
+    box-shadow:
+      0 4px 0 rgba(0, 0, 0, .667),
+      0 0 20px 3px #c77dff,
+      inset 0 0 12px rgba(199, 125, 255, .533);
+  }
+}
+#hand .card[data-r=e] .rb.e {
+  animation: erb 1.9s ease-in-out infinite alternate;
+}
+@keyframes erb {
+  to {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 10px 2px #b46bff;
+    filter: brightness(1.25);
+  }
+}
+#hand .card[data-r=e] .rv {
+  animation: epul 2.2s ease-in-out infinite alternate;
+}
+@keyframes epul {
+  to {
+    opacity: .5;
+  }
+}
 @keyframes lbob {
   50% {
     transform: translateY(-3px) scale(1.04);
@@ -4017,8 +4121,31 @@ var _a, _b, _c, _d;
     c.drawImage(SI(n), r[0], r[1], r[2], r[3], -w / 2, -h / 2, w, h);
     c.restore();
   }, spr2 = function(c, k, x, y, s, t, team, o) {
-    const cd = C[k], LG2 = cd && !cd.spell && RK[k] === "l", B = cd && (cd.base || (LG2 ? k : 0));
+    const cd = C[k], LG2 = cd && !cd.spell && RK[k] === "l", EPK = cd && !cd.spell && !cd.static && RK[k] === "e", B = cd && (cd.base || (LG2 || EPK ? k : 0));
     if (!B) return spr02(c, k, x, y, s, t, team, o);
+    t = t || 0;
+    if (EPK && !(o && o.ic)) {
+      c.save();
+      c.translate(x, y + s * 0.35);
+      c.scale(1, 0.45);
+      c.rotate(-t * 1.5);
+      c.globalCompositeOperation = "lighter";
+      c.strokeStyle = `rgba(199,125,255,${0.5 + 0.2 * Math.sin(t * 4)})`;
+      c.lineWidth = Math.max(1.2, s * 0.07);
+      c.setLineDash([s * 0.18, s * 0.18]);
+      c.beginPath();
+      c.arc(0, 0, s * 1.05, 0, 7);
+      c.stroke();
+      c.setLineDash([]);
+      for (let i = 0; i < 3; i++) {
+        const a = i * 2.094;
+        c.fillStyle = "rgba(230,200,255,.8)";
+        c.beginPath();
+        c.arc(Math.cos(a) * s * 1.05, Math.sin(a) * s * 1.05, Math.max(1.2, s * 0.08), 0, 7);
+        c.fill();
+      }
+      c.restore();
+    }
     t = t || 0;
     if (LG2 && !(o && o.ic)) {
       c.save();
@@ -4075,6 +4202,34 @@ var _a, _b, _c, _d;
       c.fill();
     }
     c.restore();
+    if (EPK && !(o && o.ic)) {
+      const gy = y - s * 1.45 + Math.sin(t * 3.4) * s * 0.08, gw = s * 0.24;
+      c.save();
+      c.translate(x, gy);
+      c.rotate(Math.sin(t * 2) * 0.15);
+      const gg = c.createLinearGradient(0, -gw * 1.4, 0, gw * 1.4);
+      gg.addColorStop(0, "#f0d8ff");
+      gg.addColorStop(0.5, "#b46bff");
+      gg.addColorStop(1, "#5a1aa8");
+      c.fillStyle = gg;
+      c.strokeStyle = "#2a0a50";
+      c.lineWidth = Math.max(1, s * 0.04);
+      c.beginPath();
+      c.moveTo(0, -gw * 1.4);
+      c.lineTo(gw, 0);
+      c.lineTo(0, gw * 1.4);
+      c.lineTo(-gw, 0);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.globalCompositeOperation = "lighter";
+      c.globalAlpha = 0.4 + 0.4 * Math.sin(t * 5);
+      c.fillStyle = "#fff";
+      c.beginPath();
+      c.arc(-gw * 0.3, -gw * 0.5, gw * 0.22, 0, 7);
+      c.fill();
+      c.restore();
+    }
     if (LG2 && !(o && o.ic)) {
       const cy = y - s * 1.55 + Math.sin(t * 3) * s * 0.08, cw = s * 0.42;
       c.save();
@@ -7404,6 +7559,13 @@ var _a, _b, _c, _d;
     }
     e.hp -= d;
     sfx2("hit", e.tw ? 0.8 : 0.6);
+    if (e.hp <= 0 && !e.tw && RK[e.k] === "e" && !C[e.k].static) {
+      G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.7, k: "beam", c: "#c77dff" });
+      G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.6, k: "ring", r: 2, c: "#c77dff" });
+      burst2(e.x, e.y, 12, "spark", { v: 3, dur: 0.6, sz: 0.08, col: "#c77dff" });
+      burst2(e.x, e.y, 6, "ember", { v: 1.6, vz: 3, dur: 1, sz: 0.07, col: "#e2c2ff" });
+      light2(e.x, e.y, 2.2, "#b46bff", 0.4, 0.9);
+    }
     if (e.hp <= 0 && !e.tw && RK[e.k] === "l") {
       G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.9, k: "beam", c: "#ffd84a" });
       G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.7, k: "ring", r: 2.6, c: "#ffd84a" });
@@ -9018,6 +9180,15 @@ var _a, _b, _c, _d;
   }, vfx2 = function(u, dt) {
     var _a2, _b2;
     const r = Math.random, az = u.air ? 0.55 : 0;
+    if (RK[u.k] === "e" && !C[u.k].static) {
+      if (r() < dt * 4) burst2(u.x + (r() - 0.5) * vr2(u) * 1.4, u.y - az + (r() - 0.3) * vr2(u), 1, "ember", { v: 0.25, vz: 1.8, dur: 1, sz: 0.06, col: "#c77dff" });
+      if (u.mv && r() < dt * 6) burst2(u.x + (r() - 0.5) * 0.4, u.y + 0.15, 1, "spark", { v: 0.3, dur: 0.4, sz: 0.05, col: "#c77dff" });
+      u.lgl = (u.lgl || 0) - dt;
+      if (u.lgl <= 0) {
+        u.lgl = 0.6;
+        light2(u.x, u.y - az, 1.3, "#b46bff", 0.5, 0.4);
+      }
+    }
     if (RK[u.k] === "l" && !C[u.k].static) {
       if (r() < dt * 7) burst2(u.x + (r() - 0.5) * vr2(u) * 1.6, u.y - az + (r() - 0.3) * vr2(u), 1, "ember", { v: 0.3, vz: 2.2, dur: 1.1, sz: 0.07 });
       if (u.mv && r() < dt * 10) burst2(u.x + (r() - 0.5) * 0.5, u.y + 0.15, 1, "spark", { v: 0.4, dur: 0.45, sz: 0.06 });
@@ -11261,7 +11432,7 @@ var _a, _b, _c, _d;
   for (const r in RAR) for (const k of RAR[r].split(" ")) RK[k] = r;
   const rar = (k) => RK[k] || "c";
   const RBON = { c: 1, r: 1.08, e: 1.2, l: 1.35 };
-  const RBADGE = { c: ["", ""], r: ["", '<span class="rbw"><span class="rb r">RARA</span></span>'], e: ['<span class="rv"></span>', '<span class="rbw"><span class="rb e">\xC9PICA</span></span>'], l: ['<span class="rv"></span><span class="lx"></span><span class="lp"><i></i><i></i><i></i><i></i><i></i></span>', '<span class="rbw"><span class="rb l">LEGENDARIA</span></span>'] };
+  const RBADGE = { c: ["", ""], r: ["", '<span class="rbw"><span class="rb r">RARA</span></span>'], e: ['<span class="rv"></span><span class="ex"></span><span class="ep"><i></i><i></i><i></i></span>', '<span class="rbw"><span class="rb e">\xC9PICA</span></span>'], l: ['<span class="rv"></span><span class="lx"></span><span class="lp"><i></i><i></i><i></i><i></i><i></i></span>', '<span class="rbw"><span class="rb l">LEGENDARIA</span></span>'] };
   for (const k of DECK) {
     const cd = C[k], m = RBON[rar(k)];
     if (m === 1) continue;
