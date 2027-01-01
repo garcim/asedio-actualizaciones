@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='8.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='9.0';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -2298,6 +2298,132 @@ footer {
   background: #ffd84a;
   border-color: #ffd84a;
   box-shadow: 0 0 6px #ffd84a;
+}
+#hsov {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 28;
+  background: rgba(0, 0, 0, .867);
+}
+#hsov[hidden] {
+  display: none;
+}
+.hsbox {
+  position: relative;
+  background: linear-gradient(#2c3418, #15190a);
+  border: 3px solid #c9a23a;
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  width: min(92vw, 370px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .733);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  animation: dgin .35s ease-out;
+  overflow: hidden;
+}
+.hsbox:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #ffffff06 0 2px,
+      transparent 2px 4px);
+  pointer-events: none;
+}
+.hstop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.hsic {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  border: 2px solid #0008;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, .267);
+}
+.hstop div {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+}
+.hstop small {
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #c9a23a;
+  font-weight: 900;
+}
+.hstop b {
+  font-size: 19px;
+  color: #ffe27a;
+  text-shadow: 0 2px 0 #000;
+}
+.hstx {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #eef0dc;
+  text-align: left;
+  background: rgba(0, 0, 0, .333);
+  border-left: 3px solid #c9a23a;
+  border-radius: 6px;
+  padding: 9px 11px;
+  margin: 0;
+  min-height: 5.8em;
+}
+.hsfrom {
+  align-self: flex-end;
+  font-size: 11px;
+  color: #b9c08f;
+  font-style: italic;
+  margin-top: -4px;
+}
+.hsrw {
+  font-size: 12px;
+  color: #ffe27a;
+  font-weight: 800;
+}
+.campgo.des {
+  border-color: #ff9a3c;
+  background: linear-gradient(#5a3a16, #2a1a08);
+  box-shadow: 0 0 12px rgba(255, 154, 60, .267), 0 3px 0 rgba(0, 0, 0, .533);
+  padding: 5px 10px;
+}
+.campgo.des .cbio {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  background: linear-gradient(#ffb347, #c2410c);
+}
+.campgo.des b {
+  font-size: 14px;
+  color: #ffc46b;
+}
+.campgo.des small {
+  font-size: 11px;
+}
+.campgo.des.ok b {
+  color: #cfd6a8;
+}
+#desc {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
 }
 .card.rdy {
   animation: rdy .45s ease-out;
@@ -7392,7 +7518,7 @@ footer {
     <div id="chests"></div>
     <button id="rtb"></button>
     <h1>Bastión de Acero</h1>
-    <div class="sub">OPERACIÓN BOSQUE</div>
+    <div class="sub">ESTRATEGIA MILITAR · SIN CONEXIÓN</div>
     <p>Despliega tus tropas y derriba los búnkeres del ejército rival antes de que acabe el tiempo.</p>
     <ul id="how">
       <li>Toca una carta y luego tu mitad del campo para desplegarla. También puedes arrastrarla.</li>
@@ -12530,7 +12656,7 @@ var _a, _b, _c, _d;
       end2();
       return;
     }
-    const rate = (G.time <= 60 ? 2 : 1) / 2.8;
+    const rate = (G.time <= 60 ? 2 : 1) / 2.8 * (G.rm || 1);
     G.eco = G.eco || [0, 0];
     for (const t of [0, 1]) {
       if (G.eco[t] > 0 && G.eco[t] % 0.7 < dt) {
@@ -15417,8 +15543,7 @@ var _a, _b, _c, _d;
     for (const k of ["el", "react", "skip", "air", "spell", "push", "aim"]) o[k] = L(A2[k], B[k]);
     o.think = [L(A2.think[0], B.think[0]), L(A2.think[1], B.think[1])];
     return o;
-  }, campPlay2 = function(n) {
-    n = Math.max(1, Math.min(n, campTop()));
+  }, campPlay02 = function(n) {
     if (!CAMPN) {
       campPrevDif = dif;
       campPrevField = TI.campo;
@@ -15928,6 +16053,75 @@ var _a, _b, _c, _d;
       rtBusy = 0;
       bpNext2();
     }, Math.min(1300, 560 + cards.length * Math.min(260, 1200 / n)));
+  }, infoShow2 = function(o) {
+    audio2();
+    let d = $("hsov");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "hsov";
+      d.className = "ov";
+      document.body.appendChild(d);
+    }
+    d.innerHTML = `<div class="hsbox"><div class="hstop"><span class="hsic" style="background:${o.bg}">${o.ic}</span><div><small>${o.sup}</small><b>${o.t}</b></div></div><p class="hstx">${o.tx}</p>${o.from ? `<div class="hsfrom">${o.from}</div>` : ""}${o.rw ? `<div class="hsrw">${o.rw}</div>` : ""}<button class="btn" id="hsgo">${o.btn}</button>${o.no ? `<button class="btn2" id="hsno">${o.no}</button>` : ""}</div>`;
+    d.hidden = false;
+    sfx2("bugle", 0.6);
+    $("hsgo").onclick = () => {
+      d.hidden = true;
+      sfx2("click", 0.6);
+      o.go();
+    };
+    if (o.no) $("hsno").onclick = () => {
+      d.hidden = true;
+      sfx2("click", 0.5);
+    };
+  }, campPlay2 = function(n) {
+    n = Math.max(1, Math.min(n, campTop()));
+    desExit2();
+    const h = HIST[n];
+    TI.hs = TI.hs || [];
+    if (h && !TI.hs.includes(n)) {
+      TI.hs.push(n);
+      saveTI2();
+      const k = campBio(n);
+      infoShow2({ ic: n % 10 === 0 ? "\u{1F480}" : "\u{1F4DC}", bg: TC2[k], sup: "INFORME DE MISI\xD3N \xB7 NIVEL " + n, t: campBN(n), tx: h, from: "\u2014 Coronel Reyes, Alto Mando del Basti\xF3n", btn: "\u2694\uFE0F \xA1A la batalla!", go: () => campPlay02(n) });
+      return;
+    }
+    campPlay02(n);
+  }, desExit2 = function() {
+    if (!DESM) return;
+    DESM = 0;
+    dif = desPrevDif && NIV[desPrevDif] ? desPrevDif : "normal";
+    desPrevDif = null;
+  }, desPlay2 = function() {
+    campExit2();
+    if (!DESM) {
+      desPrevDif = dif;
+      DESM = 1;
+    }
+    dif = "normal";
+    const R = desRule();
+    start2();
+    G.des = 1;
+    R.f();
+    setTimeout(() => msToast2(R.ic + " Desaf\xEDo semanal: " + R.n), 300);
+  }, desOpen2 = function() {
+    const R = desRule(), w = desWon(), dd = desDays();
+    infoShow2({ ic: R.ic, bg: "linear-gradient(#ffb347,#c2410c)", sup: "DESAF\xCDO SEMANAL \xB7 QUEDAN " + dd + (dd === 1 ? " D\xCDA" : " D\xCDAS"), t: R.n, tx: R.d, rw: w ? "\u2714 Premio de esta semana conseguido. \xA1Puedes seguir jugando!" : "\u{1F3C6} Primera victoria: Cofre de oro + 300 \u2605", btn: "\u2694\uFE0F \xA1Jugar!", no: "Volver", go: desPlay2 });
+  }, desStrip2 = function() {
+    let b = $("desc");
+    if (!b) {
+      const c = $("campc");
+      if (!c) return;
+      b = document.createElement("div");
+      b.id = "desc";
+      c.insertAdjacentElement("afterend", b);
+    }
+    const R = desRule(), w = desWon(), dd = desDays();
+    b.innerHTML = `<button class="campgo des${w ? " ok" : ""}" id="desgo"><span class="cbio">${R.ic}</span><span class="tx"><b>Desaf\xEDo: ${R.n}</b><small>${w ? "\u2714 Premio conseguido" : "Premio: Cofre de oro + 300 \u2605"} \xB7 ${dd} ${dd === 1 ? "d\xEDa" : "d\xEDas"}</small></span><span class="cplay">\u25B6</span></button>`;
+    $("desgo").onclick = () => {
+      sfx2("click", 0.6);
+      desOpen2();
+    };
   }, dgState2 = function() {
     const g = TI.dg || { d: "", n: 0 }, can = g.d !== today(), i = can ? g.d === dKey(-1) ? g.n % 7 : 0 : (g.n + 6) % 7;
     return { g, can, i };
@@ -16199,13 +16393,25 @@ var _a, _b, _c, _d;
       }
       saveTI2();
     }
+    if (G.des && r === "w" && !desWon()) {
+      TI.wk = { w: desWk(), won: 1 };
+      dp += 300;
+      lines.push(["\u26A1 Desaf\xEDo semanal", "+300"]);
+      G._pop = 1;
+      saveTI2();
+      setTimeout(() => {
+        BPQ.push("o");
+        popShow2("\xA1Desaf\xEDo semanal superado!", '<div class="bpbig">' + desRule().ic + "</div>", [[CHI.o, CHT.o.n + " (se abre ahora)"], ["\u2B50", "300 puntos"]]);
+        sfx2("bugle");
+      }, 2600);
+    }
     if (r === "w" && !(TI.wb && TI.wb.done)) {
       TI.wb = TI.wb || { w: 0 };
       TI.wb.w++;
       if (TI.wb.w >= 3) {
         TI.wb.done = 1;
         lines.push(["\u{1F381} \xA1Cofre de bienvenida conseguido!", ""]);
-        if (G.campBoss) BPQ.push("l");
+        if (G.campBoss || G._pop) BPQ.push("l");
         else setTimeout(() => {
           BPQ.push("l");
           popShow2("\xA1Cofre de bienvenida!", '<div class="bpbig">\u{1F381}</div>', [[CHI.l, CHT.l.n + " (se abre ahora)"], ["\u2728", "Trae una carta legendaria segura"]]);
@@ -16356,6 +16562,7 @@ var _a, _b, _c, _d;
     rtStrip2();
     wbStrip2();
     dgHome2();
+    desStrip2();
     const as = $("ascenso");
     if (as) as.remove();
     {
@@ -18224,7 +18431,7 @@ var _a, _b, _c, _d;
       it(P.ic, P.n, "+ " + P.oro + " \u{1FA99} de regalo", `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -18938,6 +19145,56 @@ var _a, _b, _c, _d;
   };
   let rtBusy = 0;
   const RTCOL = { n: ["#ffcf7a", "#d49a5c", "#fff"], p: ["#fff", "#c9d3d9", "#5cb8ff"], o: ["#ffe27a", "#f2c43c", "#fff"], e: ["#c77dff", "#a05cff", "#fff"], l: ["#ff6a4a", "#ffd84a", "#fff"], m: ["#5cd8ff", "#c77dff", "#ffd84a", "#fff"], g: ["#9ff", "#ffd84a", "#ff7ad9", "#7dff9a", "#fff"] };
+  const HIST = {
+    1: "Comandante, bienvenido al Basti\xF3n de Acero. La Legi\xF3n Gris ha cruzado la frontera y avanza por el bosque. Son pocos y van desorganizados: es el momento de ense\xF1arles qui\xE9n manda aqu\xED. Despliega tus tropas y derriba sus b\xFAnkeres.",
+    21: "Buen trabajo en el bosque. La Legi\xF3n se retira a los valles de oto\xF1o, donde guarda sus dep\xF3sitos de combustible. Si los capturamos, sus tanques se quedar\xE1n parados.",
+    31: "Los informes lo confirman: el Mariscal Voss, jefe de la Legi\xF3n Gris, dirige la ofensiva desde el desierto. El calor castiga a las tropas: administra bien los suministros.",
+    41: "Voss ha huido a las monta\xF1as nevadas. All\xED esconde una f\xE1brica de drones. Vigila el cielo, comandante: vas a necesitar defensa antia\xE9rea.",
+    51: "La f\xE1brica ha ca\xEDdo, pero ahora la Legi\xF3n ataca de noche para pillarnos desprevenidos. Los exploradores dicen que traen armas nuevas. No bajes la guardia.",
+    61: "Hemos seguido el rastro de Voss hasta la jungla. La lluvia y la maleza esconden sus emboscadas. Cada torre que caiga nos acerca a su cuartel.",
+    71: "El ca\xF1\xF3n rojo es el \xFAltimo paso hacia su base secreta. Sus defensas son duras y sus generales, veteranos. Aqu\xED se ver\xE1 de qu\xE9 est\xE1 hecho el Basti\xF3n.",
+    81: "\xA1La base secreta est\xE1 dentro del volc\xE1n! Voss construye un arma que podr\xEDa cambiar la guerra. Hay que llegar antes de que la termine.",
+    91: "El arma de Voss controla el clima: ha desatado una tormenta sobre todo el frente. Aguanta, comandante. Estamos a un paso del final.",
+    100: "Voss se ha refugiado en su \xFAltimo basti\xF3n, bajo la aurora polar. Es la batalla decisiva. Todo el ej\xE9rcito conf\xEDa en ti.",
+    101: "Voss ha ca\xEDdo, pero sus generales se han repartido los restos de la Legi\xF3n Gris y son m\xE1s fuertes que nunca. Empieza la Campa\xF1a \xC9lite: este enemigo ya no comete errores.",
+    111: "La Legi\xF3n vuelve al bosque donde empez\xF3 todo, esta vez con tropas de \xE9lite. Demu\xE9strales que el Basti\xF3n no ha olvidado c\xF3mo se gana aqu\xED.",
+    121: "Los generales han reconstruido sus dep\xF3sitos en los valles de oto\xF1o. C\xF3rtales otra vez el suministro.",
+    131: "La General Sable, la estratega m\xE1s temida de la Legi\xF3n, manda en el desierto. Nunca ha perdido una batalla. Hasta hoy.",
+    141: "Sable ha ca\xEDdo y la Legi\xF3n reactiva la vieja f\xE1brica de drones de las monta\xF1as. El cielo volver\xE1 a llenarse de enemigos.",
+    151: "Ataques nocturnos con unidades experimentales. Los informes hablan de tanques que casi no se ven en la oscuridad.",
+    161: "La jungla esconde ahora una red de t\xFAneles de la Legi\xF3n. Cada victoria nos dice d\xF3nde est\xE1 su nuevo cuartel.",
+    171: "El ca\xF1\xF3n rojo est\xE1 fortificado como nunca. Es la \xFAltima l\xEDnea antes del coraz\xF3n de la Legi\xF3n.",
+    181: "Los generales han reconstruido el arma de Voss dentro del volc\xE1n. Esta vez no podemos llegar tarde.",
+    191: "La tormenta ha vuelto, m\xE1s fuerte que nunca. El arma est\xE1 casi lista. Resiste, comandante.",
+    200: "El Alto Mando de la Legi\xF3n Gris al completo te espera bajo la aurora. Es la \xFAltima batalla de la guerra. Haz historia, comandante."
+  };
+  const desTw = (m) => {
+    for (const t of G.ents) if (t.tw) {
+      t.hp *= m;
+      t.max *= m;
+    }
+  };
+  const DES = [
+    { ic: "\u26A1", n: "Suministro doble", d: "Los suministros se recargan el doble de r\xE1pido para los dos ej\xE9rcitos. \xA1Despliega sin parar!", f: () => {
+      G.rm = 2;
+    } },
+    { ic: "\u23F1\uFE0F", n: "Guerra rel\xE1mpago", d: "Solo 90 segundos y los dos empez\xE1is con 10 suministros. Ataca desde el primer segundo.", f: () => {
+      G.time = 90;
+      G.el = [10, 10];
+    } },
+    { ic: "\u{1F4C4}", n: "Torres de papel", d: "Todas las torres tienen la mitad de vida. Un buen ataque puede acabar la partida en segundos.", f: () => desTw(0.5) },
+    { ic: "\u{1F3F0}", n: "Fortalezas", d: "Torres con el doble de vida, 4 minutos de batalla y recarga un 50 % m\xE1s r\xE1pida. Gana el que mejor resista.", f: () => {
+      desTw(2);
+      G.time = 240;
+      G.rm = 1.5;
+    } },
+    { ic: "\u{1FA96}", n: "Escasez", d: "Los suministros se recargan mucho m\xE1s despacio, aunque empez\xE1is con 8. Cada carta cuenta.", f: () => {
+      G.rm = 0.6;
+      G.el = [8, 8];
+    } }
+  ];
+  const desWk = () => Math.floor((Date.now() / 864e5 + 3) / 7), desDays = () => 7 - (Math.floor(Date.now() / 864e5) + 3) % 7, desRule = () => DES[desWk() % DES.length], desWon = () => !!(TI.wk && TI.wk.w === desWk() && TI.wk.won);
+  let DESM = 0, desPrevDif = null;
   const DG = [{ p: 100 }, { ch: "n" }, { p: 250, v: "sum" }, { ch: "o" }, { v: "all" }, { p: 500 }, { ch: "e", p: 300 }];
   const dKey = (o) => {
     const d = /* @__PURE__ */ new Date();
@@ -19501,12 +19758,14 @@ var _a, _b, _c, _d;
   };
   $("play").onclick = () => {
     campExit2();
+    desExit2();
     start2();
   };
-  $("again").onclick = () => CAMPN ? campPlay2(CAMPN) : start2();
+  $("again").onclick = () => CAMPN ? campPlay2(CAMPN) : DESM ? desPlay2() : start2();
   $("nextlv").onclick = () => campPlay2(CAMPN + 1);
   $("menu").onclick = () => {
     campExit2();
+    desExit2();
     $("end").hidden = true;
     renderDifs2();
     $("start").hidden = false;
