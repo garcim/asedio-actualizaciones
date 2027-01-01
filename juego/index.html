@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='6.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='7.0';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -2806,6 +2806,271 @@ footer {
   display: inline-block;
   animation: pop .4s;
 }
+.rtbg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+#route > *:not(.rtbg) {
+  position: relative;
+  z-index: 1;
+}
+.rtbg i {
+  position: absolute;
+  bottom: -10px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffd84a;
+  box-shadow: 0 0 8px #ffb347;
+  opacity: 0;
+  animation: rtemb var(--t) var(--dl) linear infinite;
+}
+@keyframes rtemb {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: .7;
+  }
+  50% {
+    transform: translate(18px, -50vh);
+  }
+  90% {
+    opacity: .5;
+  }
+  100% {
+    transform: translate(-12px, -100vh);
+    opacity: 0;
+  }
+}
+.rtl:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #ffd84a55 0 8px,
+      transparent 8px 18px);
+  animation: rtmarch 1s linear infinite;
+  opacity: .8;
+}
+@keyframes rtmarch {
+  to {
+    background-position: 0 -18px;
+  }
+}
+.rtl i {
+  z-index: 1;
+}
+.rtl b {
+  z-index: 2;
+}
+.rtn.lock .rtch svg {
+  animation: rtfloat 3s var(--i) ease-in-out infinite;
+}
+@keyframes rtfloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.rtch {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+}
+.rtn.lock .rtc em {
+  display: inline-block;
+  animation: rtlock 3.5s var(--i) infinite;
+}
+@keyframes rtlock {
+  0%, 86%, 100% {
+    transform: none;
+  }
+  89% {
+    transform: rotate(-18deg);
+  }
+  92% {
+    transform: rotate(14deg);
+  }
+  95% {
+    transform: rotate(-8deg);
+  }
+}
+.rtnext {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  z-index: 3;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #ffd84a;
+  color: #3a2a00;
+  animation: rtnx 1s ease-in-out infinite alternate;
+}
+@keyframes rtnx {
+  to {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 0 8px #ffd84a;
+  }
+}
+.rtn.cur.lock .rtc {
+  border-color: rgba(255, 216, 74, .6);
+  animation: rtcurg 1.6s ease-in-out infinite;
+}
+@keyframes rtcurg {
+  50% {
+    box-shadow: 0 0 14px rgba(255, 216, 74, .4), inset 0 2px 6px #000;
+  }
+}
+.rtn.big .rtc:before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
+  border-radius: 14px;
+  padding: 2px;
+  background:
+    conic-gradient(
+      from var(--ra,0deg),
+      #5cd8ff,
+      #c77dff,
+      #ffd84a,
+      #ff7ad9,
+      #5cd8ff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rtra 3s linear infinite;
+  pointer-events: none;
+}
+@property --ra { syntax:"<angle>";inherits:false;initial-value:0deg }
+@keyframes rtra {
+  to {
+    --ra:360deg;
+  }
+}
+.rttw {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.rttw b {
+  position: absolute;
+  color: #fff;
+  font-size: 12px;
+  text-shadow: 0 0 6px #9ff;
+  animation: rttw 1.8s infinite;
+}
+.rttw b:nth-child(1) {
+  left: 10px;
+  top: 8px;
+}
+.rttw b:nth-child(2) {
+  left: 70px;
+  top: 58px;
+  animation-delay: .45s;
+}
+.rttw b:nth-child(3) {
+  right: 60px;
+  top: 10px;
+  animation-delay: .9s;
+}
+.rttw b:nth-child(4) {
+  right: 20px;
+  bottom: 8px;
+  animation-delay: 1.35s;
+}
+@keyframes rttw {
+  0%, 100% {
+    transform: scale(0) rotate(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(90deg);
+    opacity: 1;
+  }
+}
+.rtfly {
+  position: fixed;
+  z-index: 61;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px #ffd84a);
+}
+.rtff {
+  position: fixed;
+  z-index: 61;
+  font-style: normal;
+  font-size: 20px;
+  pointer-events: none;
+}
+.rtcv .rtpk {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  opacity: 0;
+  animation: rtpk 2.4s infinite;
+}
+.rtcv .rtpk svg {
+  animation: none !important;
+}
+@keyframes rtpk {
+  0%, 60%, 100% {
+    opacity: 0;
+  }
+  70%, 85% {
+    opacity: 1;
+  }
+}
+#rtf {
+  display: inline-block;
+}
+#rtf.bump {
+  animation: pop .4s;
+}
+#rtb.can {
+  animation: rtp 1.2s infinite, rtjump 3s 1s infinite;
+}
+@keyframes rtjump {
+  0%, 88%, 100% {
+    transform: none;
+  }
+  92% {
+    transform: translateY(-4px) scale(1.02);
+  }
+  96% {
+    transform: translateY(1px);
+  }
+}
 @keyframes rtp {
   50% {
     box-shadow: 0 3px 0 rgba(0, 0, 0, .667), 0 0 14px #5cff8a;
@@ -4984,7 +5249,7 @@ footer {
   <div class="ov" id="chov" hidden><div class="rays"></div><h2></h2><div class="cv"></div><div class="tap">Toca para abrir</div><ul></ul><button class="btn" id="chok" hidden>¡Genial!</button></div>
   <div class="ov" id="route" hidden>
     <div class="shead"><h2>Ruta de cofres</h2><div class="spts">🚩 <b id="rtf">0</b></div><button class="btn2" id="rtclose">Volver</button></div>
-    <div id="rthead"></div><button class="rwall" id="rtall" hidden></button><div id="rtlist"></div></div>
+    <div class="rtbg"><i style="--x:0%;--t:6s;--dl:-0s;--s:3px"></i><i style="--x:37%;--t:13s;--dl:-2s;--s:5px"></i><i style="--x:74%;--t:11s;--dl:-4s;--s:7px"></i><i style="--x:11%;--t:9s;--dl:-6s;--s:9px"></i><i style="--x:48%;--t:7s;--dl:-8s;--s:3px"></i><i style="--x:85%;--t:14s;--dl:-10s;--s:5px"></i><i style="--x:22%;--t:12s;--dl:-1s;--s:7px"></i><i style="--x:59%;--t:10s;--dl:-3s;--s:9px"></i><i style="--x:96%;--t:8s;--dl:-5s;--s:3px"></i><i style="--x:33%;--t:6s;--dl:-7s;--s:5px"></i><i style="--x:70%;--t:13s;--dl:-9s;--s:7px"></i><i style="--x:7%;--t:11s;--dl:-0s;--s:9px"></i><i style="--x:44%;--t:9s;--dl:-2s;--s:3px"></i><i style="--x:81%;--t:7s;--dl:-4s;--s:5px"></i><i style="--x:18%;--t:14s;--dl:-6s;--s:7px"></i><i style="--x:55%;--t:12s;--dl:-8s;--s:9px"></i></div><div id="rthead"></div><button class="rwall" id="rtall" hidden></button><div id="rtlist"></div></div>
   <div class="ov" id="pass" hidden>
     <div class="shead"><h2>Pase de batalla</h2><div class="spts">★ <b id="bppts">0</b></div><button class="btn2" id="bpclose">Volver</button></div>
     <div id="bphead"></div><div id="bpel"></div><button class="rwall" id="bpall" hidden></button><div id="bplist"></div></div>
@@ -10958,6 +11223,30 @@ var _a, _b, _c, _d;
     rt2().f += n;
     saveTI2();
     return n;
+  }, rtFly2 = function(sv) {
+    if (!sv) return;
+    const b = sv.getBoundingClientRect(), cl = sv.cloneNode(true);
+    cl.classList.add("rtfly");
+    cl.style.cssText = `left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`;
+    document.body.appendChild(cl);
+    const dx = innerWidth / 2 - (b.left + b.width / 2), dy = innerHeight * 0.42 - (b.top + b.height / 2);
+    cl.animate([{ transform: "translate(0,0) scale(1) rotate(0)" }, { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 60}px) scale(1.8) rotate(-10deg)`, offset: 0.55 }, { transform: `translate(${dx}px,${dy}px) scale(2.6) rotate(0)`, opacity: 0 }], { duration: 650, easing: "cubic-bezier(.3,.6,.4,1)" }).onfinish = () => cl.remove();
+  }, rtFlags2 = function(n) {
+    const a = $("estars"), b = $("rtwin") && $("rtwin").querySelector(".rtbar");
+    if (!a || !b) return;
+    const A2 = a.getBoundingClientRect(), B = b.getBoundingClientRect();
+    for (let k = 0; k < n * 3; k++) setTimeout(() => {
+      const f = document.createElement("i");
+      f.className = "rtff";
+      f.textContent = "\u{1F6A9}";
+      f.style.cssText = `left:${A2.left + A2.width * (0.2 + Math.random() * 0.6)}px;top:${A2.top + A2.height / 2}px`;
+      document.body.appendChild(f);
+      const dx = B.left + B.width * (0.2 + Math.random() * 0.6) - parseFloat(f.style.left), dy = B.top - parseFloat(f.style.top);
+      f.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 0 }, { transform: `translate(calc(-50% + ${dx * 0.4}px),calc(-50% + ${dy * 0.3 - 50}px)) scale(1.4) rotate(-15deg)`, opacity: 1, offset: 0.45 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.6) rotate(10deg)`, opacity: 0.9 }], { duration: 750, easing: "ease-in-out" }).onfinish = () => {
+        f.remove();
+        sfx2("tick", 0.35);
+      };
+    }, k * 110);
   }, rtBurst2 = function(el3, cols, n) {
     if (!el3 || !el3.getBoundingClientRect) return;
     const b = el3.getBoundingClientRect(), cx2 = b.left + b.width / 2, cy = b.top + b.height / 2;
@@ -10988,6 +11277,7 @@ var _a, _b, _c, _d;
     }
     cards.forEach(([c, t], k) => setTimeout(() => {
       c.classList.add("boom");
+      setTimeout(() => rtFly2(c.querySelector(".rtch svg")), 330);
       rtBurst2(c.querySelector("svg"), RTCOL[t] || RTCOL.n, t === "g" || t === "m" ? 34 : 22);
       sfx2("rtclaim", 1);
       if (t === "l" || t === "g" || t === "m") sfx2("legend", 0.7);
@@ -11013,7 +11303,7 @@ var _a, _b, _c, _d;
     const r = rt2(), pe = rtPend(), nx = r.c + 1, a = rtNeed2(nx - 1), need = rtNeed2(nx), have = Math.min(r.f, need) - a, t = rtT(nx), w = pe ? 100 : Math.round(have / (need - a) * 100);
     const s0 = (_a2 = r.ss) != null ? _a2 : r.f, grew = r.f > s0, w0 = grew && !pe ? Math.max(0, Math.round((Math.min(s0, need) - a) / (need - a) * 100)) : w;
     b.className = (pe ? "can" : "") + (grew ? " grew" : "");
-    b.innerHTML = `<div class="rti"><div class="rtt"><span><em class="rtflag">\u{1F6A9}</em> Ruta de cofres</span><small>${pe ? "\xA1Cofre listo!" : have + "/" + (need - a)}</small></div><div class="rtbar"><i style="width:${w0}%"></i><u></u></div></div><div class="rtcv">${pe ? '<div class="rtrays"></div>' : ""}${chestSVG2(t, 0)}</div>`;
+    b.innerHTML = `<div class="rti"><div class="rtt"><span><em class="rtflag">\u{1F6A9}</em> Ruta de cofres</span><small>${pe ? "\xA1Cofre listo!" : have + "/" + (need - a)}</small></div><div class="rtbar"><i style="width:${w0}%"></i><u></u></div></div><div class="rtcv">${pe ? '<div class="rtrays"></div><span class="rtpk">' + chestSVG2(t, 1) + "</span>" : ""}${chestSVG2(t, 0)}</div>`;
     if (grew) {
       setTimeout(() => {
         if ($("start").hidden) return;
@@ -11052,13 +11342,19 @@ var _a, _b, _c, _d;
     for (let i = top; i >= lo; i--) {
       const a = rtNeed2(i - 1), nd = rtNeed2(i), t = rtT(i), st3 = i <= r.c ? "done" : nd <= r.f ? "can" : "lock", fl = Math.max(0, Math.min(1, (r.f - a) / (nd - a))), f0 = Math.max(0, Math.min(1, (s0 - a) / (nd - a))), dl = fr && i >= fr ? (i - fr) * 0.45 : 0;
       const me = i === nx && !pe || pe && i === r.c + pe ? `<s class="rtme" style="bottom:calc(${(anim ? f0 : fl) * 100}% - 12px);transition-delay:${dl}s" data-b="${fl}">\u{1F6A9}</s>` : "";
-      h += `<div class="rtn ${st3}${i === nx ? " cur" : ""}${jd.includes(i) ? " jd" : ""}${t === "g" || t === "m" ? " big" : ""}" style="--d:${Math.min(0.9, (top - i) * 0.03)}s"><div class="rtl"><i style="height:${(anim ? f0 : fl) * 100}%;transition-delay:${dl}s" data-h="${fl}"></i>${me}<b>${i}</b></div><div class="rtc ${t}" data-rt="${i}">${st3 === "can" ? '<div class="rtrays"></div>' : ""}${chestSVG2(t, st3 === "done")}<div class="rtx"><h3>${CHT[t].n}</h3><div class="rtq">\u{1F6A9} ${nd} banderas${st3 === "lock" ? " \xB7 faltan " + (nd - r.f) : ""}</div></div>${st3 === "done" ? "<em>\u2713</em>" : st3 === "can" ? i === nx ? "<button>Reclamar</button>" : "<em>\u{1F381}</em>" : "<em>\u{1F512}</em>"}</div></div>`;
+      h += `<div class="rtn ${st3}${i === nx ? " cur" : ""}${jd.includes(i) ? " jd" : ""}${t === "g" || t === "m" ? " big" : ""}" style="--d:${Math.min(0.9, (top - i) * 0.03)}s;--i:${i % 5 * 0.35}s"><div class="rtl"><i style="height:${(anim ? f0 : fl) * 100}%;transition-delay:${dl}s" data-h="${fl}"></i>${me}<b>${i}</b></div><div class="rtc ${t}" data-rt="${i}">${st3 === "can" ? '<div class="rtrays"></div>' : ""}${i === nx && st3 === "lock" ? '<span class="rtnext">\xA1SIGUIENTE!</span>' : ""}${t === "g" || t === "m" ? '<span class="rttw"><b>\u2726</b><b>\u2726</b><b>\u2726</b><b>\u2726</b></span>' : ""}<span class="rtch">${chestSVG2(t, st3 === "done")}</span><div class="rtx"><h3>${CHT[t].n}</h3><div class="rtq">\u{1F6A9} ${nd} banderas${st3 === "lock" ? " \xB7 faltan " + (nd - r.f) : ""}</div></div>${st3 === "done" ? "<em>\u2713</em>" : st3 === "can" ? i === nx ? "<button>Reclamar</button>" : "<em>\u{1F381}</em>" : "<em>\u{1F512}</em>"}</div></div>`;
     }
     L.innerHTML = h;
     r.jd = [];
     if (anim && s0 < r.f) {
       r.sv = r.f;
       saveTI2();
+      {
+        const e = $("rtf");
+        e.classList.remove("bump");
+        void e.offsetWidth;
+        e.classList.add("bump");
+      }
       requestAnimationFrame(() => requestAnimationFrame(() => {
         L.querySelectorAll(".rtl i").forEach((e) => e.style.height = e.dataset.h * 100 + "%");
         L.querySelectorAll(".rtme").forEach((e) => e.style.bottom = `calc(${e.dataset.b * 100}% - 12px)`);
@@ -11207,6 +11503,7 @@ var _a, _b, _c, _d;
       const f1 = Math.min(r02.f, nd) - a, f0 = Math.max(0, Math.min(r02.f - n, nd) - a);
       $("rtwin").innerHTML = `<button class="rtw${pe ? " can" : ""}" id="rtgo"><span class="rtcv">${pe ? '<span class="rtrays"></span>' : ""}${chestSVG2(t, 0)}</span><span class="rtwx"><span class="rtwt">${n ? '<b class="rtplus">\u{1F6A9} +' + n + "</b> " : ""}${pe ? '<span class="ok">\xA1Cofre de la ruta listo!</span>' : 'Ruta: <b id="rtwn">' + f0 + "</b>/" + (nd - a) + " \u2192 " + CHT[t].n}</span><span class="rtbar"><i style="width:${f0 / (nd - a) * 100}%" data-w="${pe ? 100 : f1 / (nd - a) * 100}"></i><u></u></span></span></button>`;
       $("rtgo").onclick = () => openRoute2("end");
+      if (n) setTimeout(() => rtFlags2(n), 1250);
       if (n) setTimeout(() => {
         sfx2("rtflag");
         const i = $("rtwin").querySelector(".rtbar i");
@@ -12958,7 +13255,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
