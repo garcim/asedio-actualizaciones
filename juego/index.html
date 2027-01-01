@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='7.4';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='7.5';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4676,6 +4676,107 @@ footer {
 #chov .bstep.ff.fl .bc {
   animation: none;
 }
+#chov canvas.chp {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+#chov .chpb {
+  z-index: 1;
+}
+#chov .chpf {
+  z-index: 6;
+}
+#chov.shk > .cv,
+#chov.shk > .chst {
+  animation: chshk .42s linear;
+}
+#chov.shk2 > .cv,
+#chov.shk2 > .chst {
+  animation: chshk2 .56s linear;
+}
+@keyframes chshk {
+  0%, 100% {
+    margin: 0;
+  }
+  15% {
+    margin: -5px 0 0 6px;
+  }
+  30% {
+    margin: 4px 0 0 -5px;
+  }
+  45% {
+    margin: -3px 0 0 4px;
+  }
+  60% {
+    margin: 3px 0 0 -3px;
+  }
+  80% {
+    margin: -1px 0 0 1px;
+  }
+}
+@keyframes chshk2 {
+  0%, 100% {
+    margin: 0;
+  }
+  10% {
+    margin: -10px 0 0 11px;
+  }
+  22% {
+    margin: 8px 0 0 -10px;
+  }
+  34% {
+    margin: -7px 0 0 8px;
+  }
+  46% {
+    margin: 6px 0 0 -6px;
+  }
+  60% {
+    margin: -4px 0 0 4px;
+  }
+  75% {
+    margin: 2px 0 0 -2px;
+  }
+}
+#chov .cvi.opened.spit {
+  animation: chspit .36s cubic-bezier(.2, 1.6, .4, 1);
+}
+@keyframes chspit {
+  0% {
+    transform: scale(1.2, .82);
+  }
+  45% {
+    transform: scale(.93, 1.12) translateY(-12px);
+  }
+  100% {
+    transform: none;
+  }
+}
+#chov #chok.pop {
+  animation: okpop .55s cubic-bezier(.2, 1.8, .4, 1), okgl 1.4s .55s ease-in-out infinite alternate;
+}
+@keyframes okpop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+@keyframes okgl {
+  to {
+    box-shadow:
+      0 5px 0 #1e1a08,
+      0 0 22px #ffd84a,
+      0 0 44px rgba(255, 176, 46, .533),
+      inset 0 2px 0 rgba(255, 255, 255, .667);
+  }
+}
 #chov .bstep.ff.gone {
   transition: transform .4s ease-in, opacity .35s;
 }
@@ -6363,7 +6464,7 @@ footer {
   </div>
   <div class="ov" id="dkinfo" hidden><div class="rwbox"><div class="dkic"></div><h2></h2><div class="dkr"></div><div class="dkst"></div><div class="dkbt"></div></div></div>
   <div class="ov" id="chask" hidden><div class="rwbox"><div class="cv"></div><h2></h2><div class="ct"></div><button class="btn" id="chun"></button><button class="btn2" id="chnow"></button><button class="btn2" id="chno">Cerrar</button></div></div>
-  <div class="ov" id="chov" hidden><div class="rays"></div><div class="chgl"></div><h2></h2><div class="chdots"></div><div class="cv"></div><div class="tap">Toca para abrir</div><div class="chst"></div><ul></ul><div class="chfl"></div><button class="btn2" id="chskip" hidden>Saltar ⏩</button><button class="btn" id="chok" hidden>¡Genial!</button></div>
+  <div class="ov" id="chov" hidden><div class="rays"></div><div class="chgl"></div><canvas class="chp chpb"></canvas><h2></h2><div class="chdots"></div><div class="cv"></div><div class="tap">Toca para abrir</div><div class="chst"></div><ul></ul><canvas class="chp chpf"></canvas><div class="chfl"></div><button class="btn2" id="chskip" hidden>Saltar ⏩</button><button class="btn" id="chok" hidden>¡Genial!</button></div>
   <div class="ov" id="route" hidden>
     <div class="shead"><h2>Ruta de cofres</h2><div class="spts">🚩 <b id="rtf">0</b></div><button class="btn2" id="rtclose">Volver</button></div>
     <div class="rtbg"><i style="--x:0%;--t:6s;--dl:-0s;--s:3px"></i><i style="--x:37%;--t:13s;--dl:-2s;--s:5px"></i><i style="--x:74%;--t:11s;--dl:-4s;--s:7px"></i><i style="--x:11%;--t:9s;--dl:-6s;--s:9px"></i><i style="--x:48%;--t:7s;--dl:-8s;--s:3px"></i><i style="--x:85%;--t:14s;--dl:-10s;--s:5px"></i><i style="--x:22%;--t:12s;--dl:-1s;--s:7px"></i><i style="--x:59%;--t:10s;--dl:-3s;--s:9px"></i><i style="--x:96%;--t:8s;--dl:-5s;--s:3px"></i><i style="--x:33%;--t:6s;--dl:-7s;--s:5px"></i><i style="--x:70%;--t:13s;--dl:-9s;--s:7px"></i><i style="--x:7%;--t:11s;--dl:-0s;--s:9px"></i><i style="--x:44%;--t:9s;--dl:-2s;--s:3px"></i><i style="--x:81%;--t:7s;--dl:-4s;--s:5px"></i><i style="--x:18%;--t:14s;--dl:-6s;--s:7px"></i><i style="--x:55%;--t:12s;--dl:-8s;--s:9px"></i></div><div id="rthead"></div><button class="rwall" id="rtall" hidden></button><div id="rtlist"></div></div>
@@ -10233,6 +10334,164 @@ var _a, _b, _c, _d;
         N(0.6, 0.06, 6500, "highpass", 0.1);
         TP(hz(84), 0.7, "sine", 0.04, 0.3);
         break;
+      case "chland": {
+        const m = A.chm || "w";
+        TP(74, 0.32, "sine", 0.6, 0, 0.45);
+        N(0.03, 0.2, 900, "lowpass");
+        N(0.42, 0.42, 520, "lowpass", 0, 0.7, 0.35);
+        N(0.6, 0.08, 1800, "bandpass", 0.04, 0.8, 0.4);
+        if (m === "w") for (let i = 0; i < 3; i++) N(0.05, 0.2, 700 + i * 260, "bandpass", 0.07 + i * 0.06, 3);
+        else if (m === "c") [91, 98, 103].forEach((k2, i) => TP(hz(k2), 0.35, "sine", 0.03, 0.05 + i * 0.05));
+        else for (let i = 0; i < 3; i++) TP(900 + i * 340, 0.12, "triangle", 0.035, 0.06 + i * 0.05, 0.97);
+        break;
+      }
+      case "chbeat":
+        TP(62, 0.17, "sine", 0.55, 0, 0.55);
+        N(0.03, 0.16, 900, "lowpass");
+        TP(54, 0.2, "sine", 0.4, 0.16, 0.55);
+        N(0.03, 0.1, 800, "lowpass", 0.16);
+        break;
+      case "chnote": {
+        const S2 = [72, 74, 76, 79, 81, 84, 86, 88], m = S2[Math.min(S2.length - 1, (A.chp || 1) - 1)];
+        TP(hz(m), 1.1, "sine", 0.075);
+        TP(hz(m + 12), 0.55, "sine", 0.025, 4e-3);
+        TP(hz(m + 19), 0.3, "triangle", 0.014, 8e-3);
+        TP(hz(m - 12), 0.5, "triangle", 0.03);
+        tone2(hz(m), 0.7, "sine", 0.035 * v, now + 0.02, A.ech);
+        break;
+      }
+      case "chswell": {
+        const c = A.ctx, L = Math.max(0.3, A.chsw || 0.66), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), og = c.createGain();
+        s.buffer = A.nz;
+        s.loop = true;
+        f.type = "bandpass";
+        f.Q.value = 0.9;
+        f.frequency.setValueAtTime(700, now);
+        f.frequency.exponentialRampToValueAtTime(8500, now + L);
+        g.gain.setValueAtTime(1e-4, now);
+        g.gain.exponentialRampToValueAtTime(0.42 * v, now + L * 0.96);
+        g.gain.linearRampToValueAtTime(1e-4, now + L + 0.05);
+        s.connect(f);
+        f.connect(g);
+        g.connect(D);
+        s.start(now);
+        s.stop(now + L + 0.08);
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(140, now);
+        o.frequency.exponentialRampToValueAtTime(560, now + L);
+        og.gain.setValueAtTime(1e-4, now);
+        og.gain.exponentialRampToValueAtTime(0.05 * v, now + L * 0.95);
+        og.gain.linearRampToValueAtTime(1e-4, now + L + 0.04);
+        o.connect(og);
+        og.connect(D);
+        o.start(now);
+        o.stop(now + L + 0.06);
+        break;
+      }
+      case "chboom":
+        TP(68, 1.1, "sine", 0.55, 0, 0.3);
+        N(0.9, 0.45, 260, "lowpass", 0, 0.6, 0.3);
+        N(0.35, 0.3, 1400, "bandpass", 0.02, 0.7, 0.4);
+        E(1, 0.4, 380);
+        for (let i = 0; i < 8; i++) N(0.03, 0.12, 4e3 + Math.random() * 3e3, "highpass", 0.15 + Math.random() * 0.6);
+        break;
+      case "chshatter":
+        for (let i = 0; i < 12; i++) {
+          const dl = Math.random() * 0.45;
+          N(0.04 + Math.random() * 0.05, 0.2, 5e3 + Math.random() * 5e3, "highpass", dl);
+          TP(2200 + Math.random() * 4200, 0.18 + Math.random() * 0.2, "sine", 0.02, dl);
+        }
+        N(0.5, 0.15, 6500, "highpass", 0, 0, 0.6);
+        break;
+      case "coinrain": {
+        const n = Math.max(3, Math.min(20, A.cnr || 10));
+        for (let i = 0; i < n; i++) {
+          const dl = i * 0.065 + Math.random() * 0.05, f = hz(93 + (Math.random() * 8 | 0));
+          TP(f, 0.12, "square", 0.026, dl);
+          TP(f * 1.5, 0.16, "sine", 0.03, dl + 0.01);
+        }
+        break;
+      }
+      case "chchoir": {
+        const c = A.ctx, lp = c.createBiquadFilter(), g = c.createGain();
+        lp.type = "lowpass";
+        lp.frequency.value = 2200;
+        lp.connect(g);
+        g.connect(D);
+        g.gain.setValueAtTime(1e-4, now);
+        g.gain.exponentialRampToValueAtTime(0.5 * v, now + 0.35);
+        g.gain.setValueAtTime(0.5 * v, now + 0.9);
+        g.gain.exponentialRampToValueAtTime(1e-4, now + 2.6);
+        [60, 64, 67, 72, 76].forEach((m, i) => [-7, 7].forEach((dt) => {
+          const o = c.createOscillator(), og = c.createGain();
+          o.type = i % 2 ? "triangle" : "sawtooth";
+          o.frequency.value = hz(m);
+          o.detune.value = dt;
+          og.gain.value = i % 2 ? 0.05 : 0.022;
+          o.connect(og);
+          og.connect(lp);
+          o.start(now);
+          o.stop(now + 2.7);
+        }));
+        setTimeout(() => {
+          try {
+            lp.disconnect();
+            g.disconnect();
+          } catch (e) {
+          }
+        }, 3200);
+        break;
+      }
+      case "fwlaunch":
+        TP(700 + Math.random() * 300, 0.55, "sine", 0.04, 0, 2.6);
+        N(0.55, 0.07, 2600, "bandpass", 0, 2.5, 1.6);
+        break;
+      case "fwpop":
+        N(0.22, 0.38, 800, "lowpass");
+        TP(110, 0.22, "sine", 0.28, 0, 0.5);
+        for (let i = 0; i < 9; i++) N(0.02, 0.12, 5e3 + Math.random() * 4e3, "highpass", 0.08 + Math.random() * 0.55);
+        E(0.5, 0.25, 700);
+        break;
+      case "cardc":
+        TP(hz(84), 0.32, "triangle", 0.06);
+        TP(hz(91), 0.4, "sine", 0.05, 0.05);
+        N(0.25, 0.05, 7500, "highpass", 0.02);
+        break;
+      case "sparkle":
+        for (let i = 0; i < 5; i++) TP(hz(96 + (Math.random() * 12 | 0)), 0.16, "sine", 0.03, i * 0.05 + Math.random() * 0.03);
+        break;
+      case "barfill":
+        TP(520, 0.72, "sine", 0.045, 0, 2.3);
+        TP(1040, 0.72, "triangle", 0.018, 0, 2.3);
+        for (let i = 0; i < 7; i++) N(0.02, 0.05, 3e3 + i * 500, "bandpass", i * 0.1, 3);
+        break;
+      case "cntdone":
+        TP(hz(88), 0.45, "sine", 0.07);
+        TP(hz(95), 0.35, "sine", 0.04, 0.025);
+        N(0.05, 0.15, 2500, "bandpass", 0, 2);
+        break;
+      case "sumtick": {
+        const j = Math.min(24, A.cnp || 0);
+        TP(hz(76 + j), 0.09, "triangle", 0.045);
+        N(0.03, 0.1, 3200, "bandpass", 0, 3);
+        break;
+      }
+      case "btnpop":
+        TP(hz(79), 0.12, "square", 0.035);
+        TP(hz(86), 0.18, "square", 0.035, 0.07);
+        N(0.06, 0.15, 2600, "bandpass", 0, 2);
+        break;
+      case "chclose":
+        N(0.32, 0.28, 1400, "bandpass", 0, 1, 0.35);
+        TP(hz(79), 0.25, "sine", 0.045);
+        TP(hz(84), 0.3, "sine", 0.04, 0.06);
+        break;
+      case "bolt":
+        N(0.12, 0.3, 3800, "bandpass", 0, 3, 0.6);
+        TP(1800, 0.08, "square", 0.03, 0, 0.4);
+        N(0.05, 0.2, 7e3, "highpass", 0.04);
+        TP(90, 0.25, "sawtooth", 0.08, 0, 0.5);
+        break;
       case "rifle":
         N(0.06, 0.35, 2600, "bandpass", 0, 1.2);
         N(0.12, 0.18, 900, "lowpass");
@@ -12135,6 +12394,622 @@ var _a, _b, _c, _d;
     dkBadge2();
     $("chask").hidden = true;
     chShow2(c.t, it);
+  }, pfXY2 = function(el3) {
+    const b = el3.getBoundingClientRect();
+    return [b.left + b.width / 2, b.top + b.height / 2, b];
+  }, pfRun2 = function() {
+    if (!PF.raf) PF.raf = requestAnimationFrame(pfFrame2);
+  }, pfAdd2 = function(o) {
+    if (PF.P.length >= 650 * pfQ()) return null;
+    o.m = o.l = o.l || 1;
+    if (o.a == null) o.a = 1;
+    o.vx = o.vx || 0;
+    o.vy = o.vy || 0;
+    o.c = pfH(o.c);
+    PF.P.push(o);
+    pfRun2();
+    return o;
+  }, pfEmit2 = function(d, fn) {
+    PF.E.push({ t: 0, d, fn });
+    pfRun2();
+  }, pfInit2 = function(d) {
+    const b = d.querySelector(".chpb"), f = d.querySelector(".chpf"), w = d.clientWidth, h = d.clientHeight;
+    if (!b || !f || !w || !h) return 0;
+    const dp = Math.min(1.5, devicePixelRatio || 1), W2 = Math.round(w * dp), H2 = Math.round(h * dp);
+    if (b.width !== W2 || b.height !== H2) {
+      b.width = f.width = W2;
+      b.height = f.height = H2;
+    }
+    PF.W = w;
+    PF.H = h;
+    PF.dp = dp;
+    PF.cb = b;
+    PF.cf = f;
+    PF.gb = b.getContext("2d");
+    PF.gf = f.getContext("2d");
+    PF.lg = null;
+    return 1;
+  }, pfFree2 = function() {
+    PF.P.length = 0;
+    PF.E.length = 0;
+    PF.acc = 0;
+    PF.cc = null;
+    if (PF.cb) {
+      PF.cb.width = PF.cb.height = PF.cf.width = PF.cf.height = 1;
+    }
+    PF.W = PF.H = 0;
+    PF.gb = PF.gf = null;
+    PF.lt = 0;
+  }, pfFrame2 = function(ts) {
+    if (ts === PF.lts && PF.raf > 0) return;
+    PF.lts = ts;
+    PF.raf = -1;
+    const d = $("chov");
+    if (!d || d.hidden) {
+      pfFree2();
+      PF.raf = 0;
+      return;
+    }
+    try {
+      if (PF.gb && PF.W === d.clientWidth && PF.H === d.clientHeight || pfInit2(d)) {
+        const dt = Math.min(0.05, Math.max(0, (ts - (PF.lt || ts)) / 1e3));
+        PF.lt = ts;
+        PF.t += dt;
+        pfAmb2(d, dt);
+        for (const e of PF.E) {
+          e.t += dt;
+          e.fn(e, dt, Math.min(1, e.t / e.d));
+        }
+        PF.E = PF.E.filter((e) => e.t < e.d);
+        const gb = PF.gb, gf = PF.gf, dp = PF.dp;
+        gb.setTransform(1, 0, 0, 1, 0, 0);
+        gb.globalAlpha = 1;
+        gb.clearRect(0, 0, PF.cb.width, PF.cb.height);
+        gf.setTransform(1, 0, 0, 1, 0, 0);
+        gf.globalAlpha = 1;
+        gf.clearRect(0, 0, PF.cf.width, PF.cf.height);
+        gb.setTransform(dp, 0, 0, dp, 0, 0);
+        gf.setTransform(dp, 0, 0, dp, 0, 0);
+        if (d._t === "m") pfLights2(gb);
+        const P = PF.P, L = P.length;
+        let n = 0;
+        for (let i = 0; i < L; i++) {
+          const p = P[i];
+          p.l -= dt;
+          if (p.l <= 0) {
+            if (p.k === "fw") pfBoom2(p);
+            continue;
+          }
+          pfUpd2(p, dt);
+          pfDraw2(p.b ? gb : gf, p);
+          P[n++] = p;
+        }
+        for (let i = L; i < P.length; i++) P[n++] = P[i];
+        P.length = n;
+        gb.globalCompositeOperation = gf.globalCompositeOperation = "source-over";
+      }
+    } catch (e) {
+      PF.P.length = 0;
+      PF.E.length = 0;
+    }
+    PF.raf = requestAnimationFrame(pfFrame2);
+  }, pfUpd2 = function(p, dt) {
+    if (p.k === "sk") {
+      const q = 1 - p.l / p.m, e = q * q, u = Math.max(0, q - 0.16);
+      p.px = p.x0 + (p.tx - p.x0) * u * u;
+      p.py = p.y0 + (p.ty - p.y0) * u * u;
+      p.x = p.x0 + (p.tx - p.x0) * e;
+      p.y = p.y0 + (p.ty - p.y0) * e;
+      return;
+    }
+    if (p.k === "ob") {
+      p.th += p.om * dt;
+      const s = Math.sin(p.th);
+      p.x = p.cx + Math.cos(p.th) * p.R;
+      p.y = p.cy + s * p.R * p.e;
+      p.b = s < 0 ? 1 : 0;
+      return;
+    }
+    if (p.dr) {
+      const k = Math.max(0, 1 - p.dr * dt);
+      p.vx *= k;
+      p.vy *= k;
+    }
+    p.vy += (p.g || 0) * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    if (p.vr) p.r += p.vr * dt;
+    if (p.wo) p.x += Math.sin(PF.t * p.wf + p.ph) * p.wo * dt;
+    if (p.k === "fw") pfAdd2({ k: "g", x: p.x, y: p.y, vx: pR(-15, 15), vy: pR(10, 40), l: pR(0.25, 0.5), s: pR(2, 4), c: p.c, b: 1, a: 0.8 });
+  }, pfDraw2 = function(g, p) {
+    const q = p.l / p.m, A2 = p.a * Math.min(1, (p.m - p.l) / (p.fi || 0.06)) * Math.min(1, q * (p.fo || 1.8));
+    if (A2 < 0.01) return;
+    g.globalAlpha = Math.min(1, A2);
+    switch (p.k) {
+      case "g":
+      case "ob":
+        g.globalCompositeOperation = p.n ? "source-over" : "lighter";
+        g.drawImage(glowC2(p.c), p.x - p.s, p.y - p.s, p.s * 2, p.s * 2);
+        break;
+      case "k": {
+        g.globalCompositeOperation = "lighter";
+        const sp = Math.hypot(p.vx, p.vy) || 1, ln = Math.min(p.s * 7, sp * 0.05) + 1;
+        g.strokeStyle = p.c;
+        g.lineWidth = p.s;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(p.x, p.y);
+        g.lineTo(p.x - p.vx / sp * ln, p.y - p.vy / sp * ln);
+        g.stroke();
+        break;
+      }
+      case "sh":
+        g.globalCompositeOperation = p.lt ? "lighter" : "source-over";
+        g.fillStyle = p.c;
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.r);
+        g.beginPath();
+        g.moveTo(0, -p.s);
+        g.lineTo(p.s * 0.55, p.s * 0.6);
+        g.lineTo(-p.s * 0.5, p.s * 0.4);
+        g.closePath();
+        g.fill();
+        g.restore();
+        break;
+      case "co": {
+        g.globalCompositeOperation = "source-over";
+        const c = Math.cos(p.r), rx = Math.abs(c) * p.s + 0.6;
+        g.fillStyle = c > 0 ? "#ffd23a" : "#e0a21a";
+        g.strokeStyle = "#8a5a00";
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.ellipse(p.x, p.y, rx, p.s, 0, 0, 6.283);
+        g.fill();
+        g.stroke();
+        if (c > 0.35) {
+          g.fillStyle = "#fff8d0";
+          g.beginPath();
+          g.ellipse(p.x - rx * 0.3, p.y - p.s * 0.35, rx * 0.28, p.s * 0.22, 0, 0, 6.283);
+          g.fill();
+        }
+        break;
+      }
+      case "st": {
+        g.globalCompositeOperation = "lighter";
+        const s = p.s * (0.55 + 0.45 * Math.sin(PF.t * (p.wf || 9) + (p.ph || 0)));
+        g.drawImage(glowC2(p.c), p.x - s * 1.6, p.y - s * 1.6, s * 3.2, s * 3.2);
+        g.fillStyle = "#fff";
+        g.beginPath();
+        g.moveTo(p.x, p.y - s);
+        g.lineTo(p.x + s * 0.18, p.y - s * 0.18);
+        g.lineTo(p.x + s, p.y);
+        g.lineTo(p.x + s * 0.18, p.y + s * 0.18);
+        g.lineTo(p.x, p.y + s);
+        g.lineTo(p.x - s * 0.18, p.y + s * 0.18);
+        g.lineTo(p.x - s, p.y);
+        g.lineTo(p.x - s * 0.18, p.y - s * 0.18);
+        g.closePath();
+        g.fill();
+        break;
+      }
+      case "ri": {
+        g.globalCompositeOperation = "lighter";
+        const k = 1 - q, r = p.s + (p.s2 - p.s) * (1 - (1 - k) * (1 - k));
+        g.strokeStyle = p.c;
+        g.lineWidth = Math.max(0.5, (p.w || 6) * q);
+        g.beginPath();
+        g.ellipse(p.x, p.y, r, r * (p.sy || 1), 0, 0, 6.283);
+        g.stroke();
+        break;
+      }
+      case "bm": {
+        g.globalCompositeOperation = "lighter";
+        const L = p.s * Math.min(1, (1 - q) * 4);
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.r);
+        g.drawImage(pfBeam2(p.c), 0, -p.w / 2, L, p.w);
+        g.restore();
+        break;
+      }
+      case "cf":
+        g.globalCompositeOperation = "source-over";
+        g.fillStyle = p.c;
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.r);
+        g.scale(1, Math.cos(PF.t * p.wf + p.ph));
+        g.fillRect(-p.s / 2, -p.s * 0.3, p.s, p.s * 0.6);
+        g.restore();
+        break;
+      case "rn":
+        g.globalCompositeOperation = "lighter";
+        g.strokeStyle = p.c;
+        g.lineWidth = 1.6;
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.r);
+        g.beginPath();
+        g.moveTo(0, -p.s);
+        g.lineTo(p.s * 0.6, 0);
+        g.lineTo(0, p.s);
+        g.lineTo(-p.s * 0.6, 0);
+        g.closePath();
+        g.stroke();
+        g.restore();
+        break;
+      case "fw":
+        g.globalCompositeOperation = "lighter";
+        g.drawImage(glowC2(p.c), p.x - 8, p.y - 8, 16, 16);
+        break;
+      case "sk":
+        g.globalCompositeOperation = "lighter";
+        g.strokeStyle = p.c;
+        g.lineWidth = p.s;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(p.x, p.y);
+        g.lineTo(p.px == null ? p.x : p.px, p.py == null ? p.y + 0.1 : p.py);
+        g.stroke();
+        g.drawImage(glowC2(p.c), p.x - p.s * 3, p.y - p.s * 3, p.s * 6, p.s * 6);
+        break;
+      case "bl": {
+        g.globalCompositeOperation = "lighter";
+        const dx = p.x2 - p.x, dy = p.y2 - p.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+        g.lineCap = g.lineJoin = "round";
+        g.beginPath();
+        g.moveTo(p.x, p.y);
+        for (let i = 1; i < 7; i++) {
+          const t = i / 7, o = (Math.random() - 0.5) * L * 0.24;
+          g.lineTo(p.x + dx * t + nx * o, p.y + dy * t + ny * o);
+        }
+        g.lineTo(p.x2, p.y2);
+        g.strokeStyle = p.c;
+        g.lineWidth = 5;
+        g.globalAlpha = Math.min(1, A2 * 0.45);
+        g.stroke();
+        g.strokeStyle = "#ffffff";
+        g.lineWidth = 1.5;
+        g.globalAlpha = Math.min(1, A2);
+        g.stroke();
+        break;
+      }
+      case "ch":
+        g.globalCompositeOperation = "lighter";
+        g.strokeStyle = p.c;
+        g.lineWidth = 3;
+        g.lineCap = g.lineJoin = "round";
+        g.beginPath();
+        g.moveTo(p.x - p.s, p.y + p.s * 0.5);
+        g.lineTo(p.x, p.y - p.s * 0.5);
+        g.lineTo(p.x + p.s, p.y + p.s * 0.5);
+        g.stroke();
+        break;
+    }
+  }, pfBeam2 = function(c) {
+    if (PF.BM[c]) return PF.BM[c];
+    const g = document.createElement("canvas");
+    g.width = 128;
+    g.height = 32;
+    const x = g.getContext("2d"), h = x.createLinearGradient(0, 0, 128, 0);
+    h.addColorStop(0, c);
+    h.addColorStop(0.3, c + "bb");
+    h.addColorStop(1, c + "00");
+    x.fillStyle = h;
+    x.fillRect(0, 0, 128, 32);
+    x.globalCompositeOperation = "destination-in";
+    const v = x.createLinearGradient(0, 0, 0, 32);
+    v.addColorStop(0, "#0000");
+    v.addColorStop(0.5, "#000f");
+    v.addColorStop(1, "#0000");
+    x.fillStyle = v;
+    x.fillRect(0, 0, 128, 32);
+    return PF.BM[c] = g;
+  }, pfLights2 = function(g) {
+    const W2 = PF.W, H2 = PF.H, L = H2 * 1.2;
+    if (!PF.lg || PF.lgL !== L) {
+      PF.lg = g.createLinearGradient(0, 0, L, 0);
+      PF.lg.addColorStop(0, "rgba(255,246,216,.34)");
+      PF.lg.addColorStop(1, "rgba(255,246,216,0)");
+      PF.lgL = L;
+    }
+    g.globalCompositeOperation = "lighter";
+    g.globalAlpha = 1;
+    g.fillStyle = PF.lg;
+    for (let i = 0; i < 2; i++) {
+      const a = -Math.PI / 2 + (i ? -0.38 : 0.38) + Math.sin(PF.t * 0.62 + i * 2.2) * 0.34;
+      g.save();
+      g.translate(i ? W2 * 0.94 : W2 * 0.06, H2 + 24);
+      g.rotate(a);
+      g.beginPath();
+      g.moveTo(0, -5);
+      g.lineTo(L, -L * 0.11);
+      g.lineTo(L, L * 0.11);
+      g.lineTo(0, 5);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+  }, pfAmb2 = function(d, dt) {
+    const t = d._t || "n", ph = d._ph, f = ph === "shut" ? (d._tp || 0) / (d._nt || 3) : 1, r = (ph === "shut" ? 3 + 7 * f : ph === "opening" ? 12 : ph === "cards" ? 4 : 2.5) * pfQ() * ("lmg".includes(t) ? 1.4 : 1);
+    PF.acc += r * dt;
+    while (PF.acc >= 1) {
+      PF.acc--;
+      pfAmb12(t);
+    }
+    if (ph === "shut" && d._tp) {
+      if (!PF.cc) {
+        const cv2 = d.querySelector(".cv");
+        if (cv2) {
+          const [x, y, b] = pfXY2(cv2);
+          PF.cc = [x, y + b.height * 0.08, b.width * 0.62];
+        }
+      }
+      if (PF.cc && Math.random() < dt * (4 + 16 * f) * pfQ()) {
+        const C2 = RTCOL[t] || RTCOL.n;
+        pfAdd2({ k: "ob", cx: PF.cc[0], cy: PF.cc[1], R: PF.cc[2] * pR(0.85, 1.15), e: pR(0.3, 0.45), th: pR(0, 6.283), om: pR(2.2, 3.6) * (1 + f), x: 0, y: 0, l: pR(1, 1.8), s: pR(4, 9), c: pK(C2), a: 0.9, fi: 0.25, fo: 2.5 });
+      }
+    }
+  }, pfAmb12 = function(t) {
+    const W2 = pW(), H2 = pH(), c = pK(PFA[t] || PFA.n), u = Math.random();
+    if (t === "l" && u < 0.6) return pfAdd2({ k: "g", x: pR(0, W2), y: H2 + 10, vx: pR(-10, 10), vy: pR(-130, -60), wo: pR(20, 50), wf: pR(2, 4), ph: pR(0, 6), l: pR(2.2, 4), s: pR(2.5, 5), c, b: 1, a: 0.9, fi: 0.3, fo: 3 });
+    if (t === "e" && u < 0.35) return pfAdd2({ k: "rn", x: pR(W2 * 0.05, W2 * 0.95), y: pR(H2 * 0.4, H2), vx: 0, vy: pR(-30, -14), r: pR(0, 3), vr: pR(-1, 1), l: pR(2.5, 4), s: pR(4, 7), c, b: 1, a: 0.55, fi: 0.5, fo: 3 });
+    if (t === "g" && u < 0.4) return pfAdd2({ k: "sh", lt: 1, x: pR(0, W2), y: pR(H2 * 0.2, H2), vx: pR(-12, 12), vy: pR(-26, -8), r: pR(0, 6), vr: pR(-2, 2), l: pR(2.5, 4.5), s: pR(3, 6), c, b: 1, a: 0.7, fi: 0.5, fo: 3 });
+    if ("gop".includes(t) && u < 0.62) return pfAdd2({ k: "st", x: pR(W2 * 0.1, W2 * 0.9), y: pR(H2 * 0.12, H2 * 0.8), vx: 0, vy: 0, l: pR(0.7, 1.3), s: pR(4, 9), c, wf: pR(6, 12), ph: pR(0, 6), b: 1, a: 0.9, fi: 0.2, fo: 2 });
+    if (t === "g" && u < 0.75) return pfAdd2({ k: "g", x: pR(0, W2), y: pR(0, H2), vx: pR(-8, 8), vy: pR(-8, 8), l: pR(3, 5), s: pR(40, 90), c, b: 1, a: 0.12, fi: 1, fo: 2.5 });
+    pfAdd2({ k: "g", x: pR(0, W2), y: pR(H2 * 0.3, H2 + 10), vx: pR(-8, 8), vy: pR(-40, -12), wo: pR(6, 18), wf: pR(1, 2.5), ph: pR(0, 6), l: pR(2.5, 4.5), s: pR(1.6, 3.6), c, b: 1, a: 0.7, fi: 0.4, fo: 3 });
+  }, pfRing2 = function(x, y, c, r0, r1, l, w, b, sy) {
+    pfAdd2({ k: "ri", x, y, s: r0, s2: r1, l: l || 0.55, c, w: w || 6, b: b ? 1 : 0, sy, a: 0.9, fi: 0.01, fo: 1 });
+  }, pfBurst2 = function(x, y, o) {
+    const n = Math.round((o.n || 20) * pfQ()), C2 = o.c || ["#ffffff"], sp = o.sp == null ? Math.PI : o.sp, r = o.r || 0;
+    for (let i = 0; i < n; i++) {
+      const a = o.a0 == null ? pR(0, 6.283) : o.a0 + pR(-sp, sp), v = pR(o.v0 || 120, o.v1 || 380);
+      pfAdd2({ k: o.k || "k", x: x + pR(-r, r), y: y + pR(-r, r), vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: o.g == null ? 260 : o.g, dr: o.dr == null ? 1.6 : o.dr, l: pR(o.l0 || 0.45, o.l1 || 0.95), s: pR(o.s0 || 1.6, o.s1 || 3.2), c: pK(C2), r: pR(0, 6), vr: pR(-9, 9), wf: pR(7, 12), ph: pR(0, 6), lt: o.lt, b: o.b ? 1 : 0, a: o.al || 1, fi: 0.01, fo: o.fo || 1.6 });
+    }
+  }, pfCoins2 = function(x, y, n, up) {
+    n = Math.max(1, Math.round(n * pfQ()));
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + pR(-0.75, 0.75), v = pR(260, 540) * (up || 1);
+      pfAdd2({ k: "co", x: x + pR(-20, 20), y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 900, dr: 0.3, l: pR(1.2, 1.8), s: pR(6, 9), r: pR(0, 6), vr: pR(8, 16), c: "#ffd23a", fi: 0.01, fo: 4 });
+    }
+  }, pfSuck2 = function(x, y, C2, dur, rad, rate) {
+    pfEmit2(dur, (e, dt) => {
+      e.acc = (e.acc || 0) + rate * pfQ() * dt;
+      while (e.acc >= 1) {
+        e.acc--;
+        const a = pR(0, 6.283), r = pR(rad * 0.7, rad * 1.3), x0 = x + Math.cos(a) * r, y0 = y + Math.sin(a) * r;
+        pfAdd2({ k: "sk", x0, y0, tx: x, ty: y, x: x0, y: y0, l: pR(0.35, 0.6), s: pR(1.5, 3), c: pK(C2), a: 0.95, fi: 0.08, fo: 3 });
+      }
+    });
+  }, pfTrail2 = function(x0, y0, x1, y1, dur, C2) {
+    pfEmit2(dur, (e, dt, p) => {
+      const k = 1 - Math.pow(1 - p, 3), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
+      for (let i = 0; i < 2; i++) pfAdd2({ k: "g", x: x + pR(-14, 14), y: y + pR(-14, 14), vx: pR(-30, 30), vy: pR(-30, 30), dr: 2, l: pR(0.3, 0.6), s: pR(3, 7), c: pK(C2), a: 0.85, fi: 0.02, fo: 1.5 });
+      if (Math.random() < 0.4) pfAdd2({ k: "st", x: x + pR(-20, 20), y: y + pR(-20, 20), vx: 0, vy: 0, l: pR(0.35, 0.6), s: pR(4, 7), c: pK(C2), wf: 10, ph: pR(0, 6), a: 1, fi: 0.03, fo: 2 });
+    });
+  }, pfFw2 = function(x, y, C2, dl) {
+    setTimeout(() => {
+      if (!pfOn()) return;
+      const H2 = pH(), sx = x + pR(-40, 40);
+      pfAdd2({ k: "fw", x: sx, y: H2 + 10, vx: (x - sx) / 0.7, vy: -(H2 + 10 - y) / 0.7, g: 0, l: 0.7, c: pK(C2), cols: C2, b: 1, fi: 0.01, fo: 9 });
+      sfx2("fwlaunch", 0.45);
+    }, dl || 0);
+  }, pfBoom2 = function(p) {
+    const C2 = p.cols || [p.c], n = Math.round(38 * pfQ());
+    for (let i = 0; i < n; i++) {
+      const a = i / n * 6.283 + pR(-0.1, 0.1), v = pR(120, 230);
+      pfAdd2({ k: "k", x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 140, dr: 1.3, l: pR(0.8, 1.3), s: pR(1.4, 2.4), c: pK(C2), b: 1, fi: 0.01, fo: 1.4 });
+    }
+    pfAdd2({ k: "g", x: p.x, y: p.y, vx: 0, vy: 0, l: 0.35, s: 70, c: C2[0], b: 1, a: 0.8, fi: 0.01, fo: 1 });
+    pfRing2(p.x, p.y, C2[0], 8, 110, 0.6, 3, 1);
+    sfx2("fwpop", 0.5);
+  }, pfBolts2 = function(x, y, b, C2, n) {
+    for (let i = 0; i < n; i++) {
+      const a = pR(0, 6.283), r0 = Math.min(b.width, b.height) * 0.48, r1 = r0 + pR(50, 120);
+      pfAdd2({ k: "bl", x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0, x2: x + Math.cos(a) * r1, y2: y + Math.sin(a) * r1, vx: 0, vy: 0, l: pR(0.18, 0.34), c: pK(C2), fi: 0.01, fo: 1.5 });
+    }
+  }, pfConf2 = function(C2, n, top) {
+    n = Math.round(n * pfQ());
+    const W2 = pW(), H2 = pH();
+    for (let i = 0; i < n; i++) pfAdd2(top ? { k: "cf", x: pR(0, W2), y: pR(-90, -10), vx: pR(-50, 50), vy: pR(60, 200), g: 160, dr: 0.6, wo: pR(30, 70), wf: pR(2, 5), ph: pR(0, 6), r: pR(0, 6), vr: pR(-6, 6), l: pR(3, 4.6), s: pR(7, 12), c: pK(C2), fi: 0.05, fo: 5 } : { k: "cf", x: W2 / 2 + pR(-W2 * 0.25, W2 * 0.25), y: H2 * 0.45 + pR(-40, 40), vx: pR(-280, 280), vy: pR(-760, -320), g: 560, dr: 1.3, wo: pR(30, 70), wf: pR(2, 5), ph: pR(0, 6), r: pR(0, 6), vr: pR(-6, 6), l: pR(2.4, 3.6), s: pR(7, 12), c: pK(C2), fi: 0.02, fo: 4 });
+  }, pfShake2 = function(d, s) {
+    d.classList.remove("shk", "shk2");
+    void d.offsetWidth;
+    d.classList.add(s > 1 ? "shk2" : "shk");
+    clearTimeout(d._shk);
+    d._shk = setTimeout(() => d.classList.remove("shk", "shk2"), 600);
+  }, pfLand2 = function(d) {
+    const cv2 = d.querySelector(".cv");
+    if (!cv2) return;
+    const [x, , b] = pfXY2(cv2), by = b.bottom - b.height * 0.08;
+    for (let i = 0; i < Math.round(22 * pfQ()); i++) {
+      const s = Math.random() < 0.5 ? -1 : 1;
+      pfAdd2({ k: "g", n: 1, x: x + s * pR(10, b.width * 0.42), y: by + pR(-6, 4), vx: s * pR(60, 230), vy: pR(-60, -10), dr: 2.2, g: -10, l: pR(0.7, 1.3), s: pR(18, 34), c: pK(["#d8ccaa", "#b8aa88", "#eee4cc"]), a: 0.55, fi: 0.02, fo: 1.5 });
+    }
+    pfRing2(x, by, "#fff2c8", b.width * 0.25, b.width * 0.85, 0.45, 4, 1, 0.32);
+    pfShake2(d, 1);
+    A.chm = CHMAT[d._t] || "w";
+    sfx2("chland", 0.8);
+  }, chBeat2 = function(d) {
+    clearTimeout(d._hb);
+    if (d.hidden || d._ph !== "shut") return;
+    const f = (d._tp || 0) / (d._nt || 3);
+    sfx2("chbeat", 0.3 + 0.4 * f);
+    const cv2 = d.querySelector(".cv");
+    if (cv2) {
+      const [x, y, b] = pfXY2(cv2);
+      pfRing2(x, y, pfH((RTCOL[d._t] || RTCOL.n)[0]), b.width * 0.35, b.width * (0.75 + 0.25 * f), 0.6, 3 + 4 * f, 1);
+    }
+    d._hb = setTimeout(() => chBeat2(d), Math.max(360, 1050 - 640 * f));
+  }, pfTap2 = function(d, ci, n, f, t) {
+    const cv2 = d.querySelector(".cv"), [x, y, b] = pfXY2(cv2), RC = (RTCOL[t] || RTCOL.n).map(pfH), m = CHMAT[t] || "w", M = PFM[m], nd = 6 + n * 3;
+    pfRing2(x, y + b.height * 0.05, RC[0], b.width * 0.2, b.width * (0.7 + f * 0.5), 0.5, 5 + f * 5);
+    if (f >= 0.5) pfRing2(x, y, "#ffffff", b.width * 0.15, b.width * (0.5 + f * 0.4), 0.4, 3);
+    if (m === "w") pfBurst2(x, y + b.height * 0.1, { n: nd, k: "sh", c: M, v0: 120, v1: 320, g: 620, dr: 0.6, l0: 0.6, l1: 1.1, s0: 3, s1: 6, a0: -Math.PI / 2, sp: 1.3, r: b.width * 0.3 });
+    else if (m === "m") pfBurst2(x, y, { n: nd + 4, k: "k", c: ["#fff6c0", "#ffd84a", "#ffb02e", "#ffffff"], v0: 200, v1: 480, g: 520, dr: 1.2, l0: 0.3, l1: 0.7, s0: 1.2, s1: 2.4, r: b.width * 0.3 });
+    else if (m === "g") {
+      pfBurst2(x, y, { n: nd, k: "k", c: M, v0: 160, v1: 420, g: 420, dr: 1.4, s0: 1.4, s1: 2.6, r: b.width * 0.3 });
+      pfCoins2(x, y - b.height * 0.1, n > 2 ? 2 : 1);
+    } else pfBurst2(x, y, { n: nd, k: "sh", lt: 1, c: M, v0: 140, v1: 380, g: 380, dr: 0.9, l0: 0.6, l1: 1.1, s0: 3, s1: 6.5, r: b.width * 0.3 });
+    pfBurst2(x, y, { n: 4 + n * 2, k: "g", c: RC, v0: 40, v1: 140, g: -20, dr: 1.5, l0: 0.5, l1: 1, s0: 6, s1: 13, r: b.width * 0.35 });
+    pfBurst2(x, y - b.height * 0.1, { n: 2 + n, k: "st", c: RC, v0: 40, v1: 160, g: 0, dr: 1.8, l0: 0.5, l1: 0.9, s0: 5, s1: 9, r: b.width * 0.4 });
+    ci.querySelectorAll(".ck path").forEach((p, i) => {
+      const c = CRKP[i];
+      if (!c) return;
+      const px = b.left + c[0] / 100 * b.width, py = b.top + c[1] / 90 * b.height;
+      pfAdd2({ k: "bm", x: px, y: py, r: Math.atan2(py - y, px - x) + pR(-0.25, 0.25), s: pR(60, 130) * (0.6 + f), w: pR(10, 18), l: pR(0.35, 0.6), c: pK([RC[0], "#fff6d8"]), a: 0.2 + 0.75 * f, fi: 0.02, fo: 1.3 });
+    });
+  }, pfOpenPre2 = function(d, t) {
+    const [x, y, b] = pfXY2(d.querySelector(".cv")), RC = (RTCOL[t] || RTCOL.n).map(pfH);
+    pfSuck2(x, y, RC.concat(["#ffffff"]), 0.62, Math.max(b.width, b.height) * 1.25, 120);
+    A.chsw = 0.66;
+    sfx2("chswell", 0.9);
+  }, pfOpen2 = function(d, t, mg) {
+    const [x, y, b] = pfXY2(d.querySelector(".cv")), RC = (RTCOL[t] || RTCOL.n).map(pfH), m = CHMAT[t] || "w", big = mg || t === "l" || t === "g", R = Math.max(pW(), pH());
+    pfShake2(d, 2);
+    [0, 90, 200].forEach((dl, i) => setTimeout(() => pfOn() && pfRing2(x, y, i === 1 ? "#ffffff" : RC[i ? 1 : 0], b.width * 0.3, R * (0.55 + i * 0.15), 0.75, 10 - i * 2), dl));
+    pfBurst2(x, y, { n: big ? 80 : 55, k: "k", c: RC.concat(["#ffffff", "#fff6c0"]), v0: 250, v1: 720, g: 300, dr: 1.5, l0: 0.5, l1: 1.1, s0: 1.6, s1: 3.4, r: 20 });
+    pfBurst2(x, y - b.height * 0.15, { n: big ? 22 : 14, k: "sh", lt: m === "c" ? 1 : 0, c: PFM[m], v0: 200, v1: 560, g: 700, dr: 0.5, l0: 0.8, l1: 1.4, s0: 4, s1: 8, a0: -Math.PI / 2, sp: 1.4, r: 30 });
+    pfBurst2(x, y, { n: 14, k: "st", c: RC, v0: 60, v1: 260, g: 0, dr: 1.8, l0: 0.6, l1: 1.2, s0: 6, s1: 12, r: 40 });
+    pfBurst2(x, y, { n: 10, k: "g", c: [RC[0], "#ffffff"], v0: 20, v1: 120, g: 0, dr: 2, l0: 0.4, l1: 0.8, s0: 30, s1: 60 });
+    for (let i = 0; i < Math.round((big ? 14 : 9) * pfQ()); i++) pfAdd2({ k: "bm", x, y: y - b.height * 0.1, r: -Math.PI / 2 + pR(-1.25, 1.25), s: pR(pH() * 0.35, pH() * 0.6), w: pR(18, 40), l: pR(0.7, 1.2), c: pK([RC[0], "#fff6d8", "#ffffff"]), a: 0.55, fi: 0.05, fo: 1.6 });
+    pfCoins2(x, y - b.height * 0.2, big ? 26 : m === "w" ? 6 : 12, 1.2);
+    sfx2("chboom", 0.7);
+    if (m === "c") sfx2("chshatter", 0.9);
+    A.cnr = big ? 18 : 10;
+    setTimeout(() => pfOn() && sfx2("coinrain", 0.7), 180);
+    if (big) {
+      sfx2("chchoir", 0.55);
+      const C2 = t === "g" ? ["#5cf0ff", "#ff8ae8", "#e8fdff"] : t === "m" ? ["#ffd84a", "#ff5a3a", "#ffffff"] : ["#ffd84a", "#ff9a2e", "#fff6c0"];
+      for (let i = 0; i < (t === "g" ? 6 : 4); i++) pfFw2(pR(pW() * 0.15, pW() * 0.85), pR(pH() * 0.12, pH() * 0.38), C2, 300 + i * 330);
+    }
+  }, pfOut2 = function(d, s) {
+    if (d._ff || s._x == null) return;
+    const RC = (RTCOL[d._t] || RTCOL.n).map(pfH), x0 = d.clientWidth / 2, y0 = s._oy;
+    pfTrail2(x0, y0, s._x, s._y, 0.42, ["#ffffff", "#fff6c0", RC[0]]);
+    pfBurst2(x0, y0, { n: 10, k: "k", c: [RC[0], "#ffffff"], v0: 90, v1: 260, a0: -Math.PI / 2, sp: 0.9, g: 320, dr: 1.2, l0: 0.3, l1: 0.6 });
+    const ci = d.querySelector(".cvi");
+    if (ci) {
+      ci.classList.remove("spit");
+      void ci.offsetWidth;
+      ci.classList.add("spit");
+      clearTimeout(ci._sp);
+      ci._sp = setTimeout(() => ci.classList.remove("spit"), 380);
+    }
+  }, pfSus2 = function(d, bc, q, dur) {
+    const [x, y, b] = pfXY2(bc), C2 = PFRC[q] || PFRC.e;
+    pfSuck2(x, y, C2, dur, Math.max(b.width, b.height) * 0.95, q === "l" ? 90 : 60);
+    A.chsw = dur;
+    sfx2("chswell", q === "l" ? 0.8 : 0.6);
+    if (q !== "u") pfEmit2(dur, (e, dt) => {
+      e.acc = (e.acc || 0) + dt * (q === "l" ? 9 : 7);
+      while (e.acc >= 1) {
+        e.acc--;
+        pfBolts2(x, y, b, C2, 1);
+        if (q === "e") sfx2("zap", 0.3);
+      }
+    });
+  }, pfFlip2 = function(d, bc, r, up, lite) {
+    const [x, y, b] = pfXY2(bc), q = up ? "u" : r, k = lite ? 0.35 : 1;
+    if (q === "c") {
+      pfRing2(x, y, "#ffffff", b.width * 0.4, b.width * 1.1, 0.5, 4);
+      pfBurst2(x, y, { n: 16 * k, k: "g", c: ["#ffffff", "#e8f0ff"], v0: 80, v1: 220, g: 0, dr: 2, s0: 3, s1: 7, r: b.width * 0.35 });
+      pfBurst2(x, y, { n: 5 * k, k: "st", c: ["#ffffff"], v0: 30, v1: 120, g: 0, dr: 2, s0: 5, s1: 9, r: b.width * 0.4 });
+      if (!lite) sfx2("cardc", 0.8);
+      return;
+    }
+    if (q === "r") {
+      pfRing2(x, y, "#ffb866", b.width * 0.4, b.width * 1.3, 0.6, 5);
+      pfBurst2(x, y, { n: 28 * k, k: "k", c: ["#ffb866", "#ff8a2e", "#fff0d0"], v0: 160, v1: 420, g: 200, dr: 1.6, r: b.width * 0.3 });
+      pfBurst2(x, y, { n: 8 * k, k: "st", c: ["#ffd8a0", "#ffffff"], v0: 40, v1: 160, g: 0, dr: 2, s0: 5, s1: 10, r: b.width * 0.45 });
+      if (!lite) sfx2("sparkle", 0.7);
+      return;
+    }
+    const C2 = PFRC[q] || PFRC.e;
+    pfBurst2(x, y, { n: (q === "l" ? 70 : 45) * k, k: "k", c: C2, v0: 220, v1: 620, g: 220, dr: 1.5, l0: 0.55, l1: 1.1, s0: 1.6, s1: 3.2, r: b.width * 0.3 });
+    if (lite) return;
+    pfShake2(d, q === "l" ? 2 : 1);
+    [0, 100, 220].slice(0, q === "l" ? 3 : 2).forEach((dl, i) => setTimeout(() => pfOn() && pfRing2(x, y, C2[i], b.width * 0.45, b.width * (1.5 + i * 0.5), 0.7, 8 - i * 2), dl));
+    pfBurst2(x, y, { n: 12, k: "st", c: C2, v0: 50, v1: 220, g: 0, dr: 1.8, l0: 0.7, l1: 1.3, s0: 6, s1: 12, r: b.width * 0.5 });
+    if (q === "e") {
+      pfBolts2(x, y, b, C2, 7);
+      setTimeout(() => pfOn() && pfBolts2(x, y, b, C2, 5), 160);
+      sfx2("bolt", 0.8);
+    }
+    if (q === "u") for (let i = 0; i < Math.round(14 * pfQ()); i++) pfAdd2({ k: "ch", x: x + pR(-b.width * 0.6, b.width * 0.6), y: y + pR(0, b.height * 0.5), vx: 0, vy: pR(-160, -90), l: pR(0.8, 1.3), s: pR(6, 11), c: pK(C2), a: 0.95, fi: 0.05, fo: 2 });
+    if (q === "l") {
+      pfCoins2(x, y, 16);
+      const F = ["#ffd84a", "#ff9a2e", "#fff6c0", "#ff5a8a", "#5cf0ff", "#ffffff"];
+      for (let i = 0; i < 5; i++) pfFw2(pR(pW() * 0.12, pW() * 0.88), pR(pH() * 0.08, pH() * 0.34), F.slice(i % 4, i % 4 + 3), 200 + i * 300);
+      sfx2("chchoir", 0.5);
+    }
+  }, pfTick2 = function(el3) {
+    const [x, y] = pfXY2(el3);
+    pfBurst2(x, y, { n: 3, k: "g", c: ["#ffe27a", "#ffffff"], v0: 40, v1: 140, g: 0, dr: 2, l0: 0.25, l1: 0.45, s0: 3, s1: 6, r: 8 });
+  }, pfPop2 = function(el3) {
+    const [x, y, b] = pfXY2(el3.parentNode);
+    pfRing2(x, y, "#ffe27a", b.height * 0.4, b.height * 1.6, 0.4, 3);
+    pfBurst2(x, y, { n: 10, k: "k", c: ["#ffe27a", "#ffffff"], v0: 100, v1: 260, g: 120, dr: 1.8, l0: 0.3, l1: 0.55, r: b.width * 0.3 });
+  }, pfBarGo2 = function(s) {
+    const bb = s.querySelector(".bbar");
+    if (!bb || bb.classList.contains("mx")) return;
+    const b0 = parseFloat(bb.style.getPropertyValue("--b0")) || 0, b1 = parseFloat(bb.style.getPropertyValue("--b1")) || 0, rd = bb.classList.contains("rdy");
+    if (b1 <= b0 + 0.5) return;
+    setTimeout(() => {
+      if (!pfOn() || !bb.isConnected) return;
+      const R = bb.getBoundingClientRect();
+      sfx2("barfill", 0.6);
+      pfEmit2(0.75, (e, dt, p) => {
+        const k = 1 - Math.pow(1 - p, 3), x = R.left + R.width * (b0 + (b1 - b0) * k) / 100, y = R.top + R.height / 2;
+        for (let i = 0; i < 2; i++) pfAdd2({ k: "g", x: x + pR(-3, 3), y: y + pR(-7, 7), vx: pR(-80, -20), vy: pR(-40, 40), dr: 2, l: pR(0.25, 0.5), s: pR(3, 6), c: pK(rd ? ["#8affb0", "#ffffff"] : ["#a8e8ff", "#ffffff"]), a: 0.9, fi: 0.02, fo: 1.5 });
+      });
+      if (rd) setTimeout(() => {
+        if (!pfOn()) return;
+        pfBurst2(R.left + R.width * b1 / 100, R.top + R.height / 2, { n: 18, k: "k", c: ["#5cff8a", "#b8ffcc", "#ffffff"], v0: 120, v1: 300, g: 150, dr: 1.6 });
+        for (let i = 0; i < Math.round(8 * pfQ()); i++) pfAdd2({ k: "ch", x: R.left + pR(0, R.width), y: R.top, vx: 0, vy: pR(-120, -70), l: pR(0.6, 1), s: pR(5, 8), c: "#8affb0", a: 0.9, fi: 0.05, fo: 2 });
+      }, 800);
+    }, 150);
+  }, pfNew2 = function(s) {
+    const nb = s.querySelector(".bnew");
+    if (!nb) return;
+    const [x, y] = pfXY2(nb);
+    pfRing2(x, y, "#ffd84a", 8, 70, 0.45, 4);
+    pfBurst2(x, y, { n: 14, k: "k", c: ["#ffd84a", "#fff8c0", "#ffffff"], v0: 110, v1: 300, g: 200, dr: 1.6, l0: 0.3, l1: 0.6 });
+  }, pfMed2 = function(d, el3, pt, ex, n) {
+    const [x, y, b] = pfXY2(el3), lite = d._ff;
+    pfRing2(x, y, "#ffd84a", b.width * 0.3, b.width * 1.2, 0.55, 6);
+    pfBurst2(x, y, { n: lite ? 8 : 26, k: "k", c: ["#ffd84a", "#fff6c0", "#ffffff"], v0: 150, v1: 420, g: 220, dr: 1.5, r: b.width * 0.25 });
+    if (lite) return;
+    if (pt) {
+      const c = Math.min(26, 6 + Math.round(Math.sqrt(n)));
+      pfCoins2(x, y - b.height * 0.1, c);
+      A.cnr = Math.min(18, 4 + Math.round(c / 2));
+      sfx2("coinrain", 0.6);
+    }
+    if (ex) {
+      pfShake2(d, 1);
+      for (let i = 0; i < 3; i++) pfFw2(pR(pW() * 0.15, pW() * 0.85), pR(pH() * 0.1, pH() * 0.35), ["#ffd84a", "#ff9a2e", "#fff6c0"], 150 + i * 280);
+      sfx2("chchoir", 0.45);
+    }
+  }, pfTile2 = function(el3) {
+    const [x, y, r] = pfXY2(el3);
+    pfRing2(x, y, "#5cd8ff", r.width * 0.3, r.width * 0.95, 0.4, 4);
+    pfBurst2(x, y, { n: 12, k: "g", c: ["#5cd8ff", "#e8fdff"], v0: 60, v1: 200, g: 0, dr: 2, l0: 0.35, l1: 0.7, s0: 3, s1: 7, r: r.width * 0.3 });
+  }, pfSumFx2 = function(d, it) {
+    pfConf2(["#ffd84a", "#ff5a8a", "#5cf0ff", "#8affb0", "#c77dff", "#ffffff"], 60, 1);
+    d.querySelectorAll("ul li").forEach((li, j) => {
+      if (j > 26) return;
+      chT2(d, 90 + j * 45, () => {
+        A.cnp = j;
+        sfx2("sumtick", 0.55);
+        const x = it[j];
+        if (x && "elx".includes(x.r || "-")) {
+          const [X, Y, b] = pfXY2(li);
+          pfBurst2(X, Y, { n: 8, k: "st", c: x.r === "e" ? ["#c77dff", "#ffffff"] : ["#ffd84a", "#ffffff"], v0: 30, v1: 120, g: 0, dr: 2, l0: 0.5, l1: 0.9, s0: 4, s1: 8, r: b.width * 0.35 });
+        }
+      });
+    });
   }, chT2 = function(d, ms3, fn) {
     const o = { fn, done: 0, at: performance.now() + ms3 };
     o.id = setTimeout(() => {
@@ -12169,21 +13044,15 @@ var _a, _b, _c, _d;
     void f.offsetWidth;
     f.classList.add("go");
   }, chConf2 = function(o, cols, n) {
-    for (let i = 0; i < n; i++) {
-      const c = document.createElement("i");
-      c.className = "conf";
-      c.style.left = Math.random() * 100 + "%";
-      c.style.background = cols[i % cols.length];
-      c.style.setProperty("--dx", (Math.random() - 0.5) * 180 + "px");
-      c.style.setProperty("--rot", Math.random() * 900 - 450 + "deg");
-      c.style.animationDuration = 1.7 + Math.random() * 1.5 + "s";
-      c.style.animationDelay = Math.random() * 0.35 + "s";
-      o.appendChild(c);
-      setTimeout(() => c.remove(), 4e3);
-    }
+    pfConf2(cols, Math.round(n * 1.5), 0);
   }, chShow2 = function(t, it) {
     const d = $("chov"), T = CHT[t], nt = CHNT[t] || 3, RC = RTCOL[t] || RTCOL.n;
     chClr2(d);
+    clearTimeout(d._hb);
+    clearTimeout(d._lt);
+    PF.P.length = 0;
+    PF.E.length = 0;
+    PF.cc = null;
     d.className = "ov s-shut ch-" + t + (t !== "n" ? " gold" : "") + (T.mega ? " mega" : "") + (t === "g" ? " giga" : "");
     d.style.setProperty("--ca", RC[0]);
     d.style.setProperty("--cb", RC[1]);
@@ -12211,6 +13080,11 @@ var _a, _b, _c, _d;
     d.hidden = false;
     sfx2(T.mega ? "heavy" : "capfly", 0.6);
     if (t === "g") setTimeout(() => sfx2("thunder", 0.5), 300);
+    pfRun2();
+    d._lt = setTimeout(() => {
+      if (!d.hidden && d._ph === "shut" && !d._tp) pfLand2(d);
+    }, 390);
+    d._hb = setTimeout(() => chBeat2(d), 1e3);
   }, chReveal2 = function() {
     const d = $("chov");
     if (d.hidden) return;
@@ -12240,7 +13114,9 @@ var _a, _b, _c, _d;
       sfx2("chtap", 0.9);
       if (f >= 0.5) sfx2("chcrack", 0.35 + f * 0.5);
       if (t === "g" && n >= nt - 2) sfx2("thunder", 0.4);
-      rtBurst2(ci, RC, 5 + n * 3);
+      pfTap2(d, ci, n, f, t);
+      A.chn = nt;
+      sfx2("chnote", 0.8);
       const l = nt - n;
       d.querySelector(".tap").textContent = l > 1 ? "\xA1Sigue! Faltan " + l : "\xA1Un toque m\xE1s!";
       try {
@@ -12257,6 +13133,9 @@ var _a, _b, _c, _d;
     ci.className = "cvi burst";
     sfx2("chtap", 1);
     sfx2("chrise", 0.9);
+    clearTimeout(d._hb);
+    sfx2("chnote", 1);
+    pfOpenPre2(d, t);
     try {
       navigator.vibrate && navigator.vibrate([30, 40, 70]);
     } catch (e) {
@@ -12269,9 +13148,10 @@ var _a, _b, _c, _d;
       sfx2("chburst", 1);
       sfx2("capopen", 0.6);
       chT2(d, 260, () => sfx2("coin", 0.8));
-      rtBurst2(ci, RC, mg ? 44 : 28);
+      pfOpen2(d, t, mg);
       if (t === "g") {
         confetti22(d);
+        chConf2(d, RC, 30);
         sfx2("boomL", 0.55);
       } else chConf2(d, RC.concat(["#ffd84a", "#fff"]), mg ? 46 : "elo".includes(t) ? 34 : 18);
       if (mg) chT2(d, 480, () => sfx2("bugle", 0.8));
@@ -12329,6 +13209,9 @@ var _a, _b, _c, _d;
   }, chDy2 = function(d, s, el3) {
     s.style.setProperty("--dy", "0px");
     const R = d.getBoundingClientRect(), b = el3.getBoundingClientRect();
+    s._x = b.left + b.width / 2;
+    s._y = b.top + b.height / 2;
+    s._oy = R.bottom - 50;
     s.style.setProperty("--dy", Math.round(R.bottom - 50 - (b.top + b.height / 2)) + "px");
   }, chRoll2 = function(d, el3, to) {
     if (!el3) return;
@@ -12346,6 +13229,7 @@ var _a, _b, _c, _d;
         lt = now;
         A.cnp++;
         sfx2("cntup", 0.45);
+        if (A.cnp % 2) pfTick2(el3);
       }
       d._raf = p < 1 ? requestAnimationFrame(f) : 0;
     };
@@ -12355,6 +13239,10 @@ var _a, _b, _c, _d;
       d._raf = 0;
       el3.textContent = to;
       el3.parentNode.classList.add("pop");
+      if (!d._ff) {
+        sfx2("cntdone", 0.7);
+        pfPop2(el3);
+      }
     });
   }, chCard2 = function(d, s, x) {
     const k = x.k, r = rar(k), up = x.r === "x" && !!x.lv, q = up ? "u" : r, big = up || r === "e" || r === "l", lv = TI.lv[k] || 1, need = CPN[lv] || 0, hv = (TI.cp || {})[k] || 0, n = x.n || 1;
@@ -12374,21 +13262,23 @@ var _a, _b, _c, _d;
     chDy2(d, s, bc);
     chArt2(s.querySelector(".bca"), k);
     sfx2("cardout", 0.7);
+    pfOut2(d, s);
     chT2(d, 30, () => s.classList.add("in"));
     const tf = big ? r === "l" ? 1750 : 1300 : 470;
     if (big) chT2(d, 470, () => {
       s.classList.add("sus");
       sfx2("chsusp", r === "l" ? 1 : 0.75);
+      if (!d._ff) pfSus2(d, bc, q, (tf - 470) / 1e3);
     });
     chT2(d, tf, () => {
       s.classList.remove("sus");
       s.classList.add("fl");
       sfx2("cardflip", 0.8);
+      pfFlip2(d, bc, r, up, d._ff);
       if (big) {
         const cl = up ? ["#5cff8a", "#fff", "#ffd84a", "#b8ffcc"] : r === "l" ? ["#ffd84a", "#fff6c0", "#fff", "#ffb02e"] : ["#c77dff", "#f0d8ff", "#fff", "#8a2be2"];
         chFlash2(d, cl[0]);
         sfx2(up ? "cardup" : r === "l" ? "cardleg" : "cardepic", 1);
-        rtBurst2(bc, cl, d._ff ? 12 : 32);
         if (!d._ff && r === "l") chConf2(d, cl, 42);
         try {
           navigator.vibrate && navigator.vibrate(r === "l" ? [40, 50, 90] : 50);
@@ -12399,7 +13289,11 @@ var _a, _b, _c, _d;
     chT2(d, tf + 330, () => {
       s.classList.add("dn");
       if (!up) chRoll2(d, s.querySelector(".bcnt b"), n);
-      if (x.nw) chT2(d, 330, () => sfx2("cardnew", 0.9));
+      if (!d._ff && !up) pfBarGo2(s);
+      if (x.nw) chT2(d, 330, () => {
+        sfx2("cardnew", 0.9);
+        if (!d._ff) pfNew2(s);
+      });
       else if (!up && hv >= need && lv < LVMAX) chT2(d, 420, () => sfx2("power", 0.55));
     });
   }, chMed2 = function(d, s, x) {
@@ -12408,15 +13302,14 @@ var _a, _b, _c, _d;
     s.innerHTML = `<div class="bray"><i></i></div>${ex ? BPT + '<div class="bban">\xA1EXCLUSIVO!</div>' : ""}<div class="bmed">${pt ? coinSVG2() : "<span>" + x.ic + "</span>"}</div>${pt ? '<div class="bcnt">+<b>0</b></div><div class="bsub">' + (ex ? x.tx.replace(/^\d+\s*/, "") : "puntos") + "</div>" : '<div class="bsub big">' + x.tx + "</div>"}`;
     chDy2(d, s, s.querySelector(".bmed"));
     sfx2("cardout", 0.6);
+    pfOut2(d, s);
     chT2(d, 30, () => s.classList.add("in"));
     chT2(d, 430, () => {
       s.classList.add("fl", "dn");
       if (pt) chRoll2(d, s.querySelector(".bcnt b"), n);
       sfx2(ex ? "legend" : "coin", ex ? 0.8 : 0.9);
-      if (ex) {
-        chFlash2(d, "#fff3b0");
-        rtBurst2(s.querySelector(".bmed"), ["#ffd84a", "#fff", "#ffb02e"], d._ff ? 10 : 30);
-      }
+      pfMed2(d, s.querySelector(".bmed"), pt, ex, n);
+      if (ex) chFlash2(d, "#fff3b0");
     });
   }, chVent2 = function(d, s, vg) {
     const m = {};
@@ -12429,10 +13322,14 @@ var _a, _b, _c, _d;
     s.innerHTML = `<div class="bray"><i></i></div><div class="bvt">\u{1F381} Ventajas</div><div class="bvs">${V.map((v) => `<div class="bv"><span>${v.ic}</span><b>\xD7${v.n}</b><small>${v.nm}</small></div>`).join("")}</div>`;
     chDy2(d, s, s.querySelector(".bvs"));
     sfx2("cardout", 0.6);
+    pfOut2(d, s);
     chT2(d, 30, () => s.classList.add("in"));
     V.forEach((v, i) => chT2(d, 260 + i * 210, () => {
       const b = s.querySelectorAll(".bv")[i];
-      if (b) b.classList.add("on");
+      if (b) {
+        b.classList.add("on");
+        if (!d._ff) pfTile2(b);
+      }
       A.cnp = i;
       sfx2("vpop", 0.8);
     }));
@@ -12472,8 +13369,14 @@ var _a, _b, _c, _d;
       if (x.k && icons[x.k]) li.firstChild.getContext("2d").drawImage(icons[x.k], 0, 0);
     });
     sfx2("chsum", 0.8);
+    pfSumFx2(d, it);
     chT2(d, 300 + Math.min(1100, it.length * 45), () => {
-      $("chok").hidden = false;
+      const ok = $("chok");
+      ok.hidden = false;
+      ok.classList.remove("pop");
+      void ok.offsetWidth;
+      ok.classList.add("pop");
+      sfx2("btnpop", 0.7);
     });
   }, chArt2 = function(cv2, k) {
     const W2 = cv2.clientWidth || 150, H2 = cv2.clientHeight || 130, dp = Math.min(3, devicePixelRatio || 1), sc = W2 / 120;
@@ -15496,7 +16399,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -15747,7 +16650,7 @@ var _a, _b, _c, _d;
   } catch (e) {
   }
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-  const THR = { chtap: 0.05, cntup: 0.03, vpop: 0.05, cardflip: 0.05, cardout: 0.05, cardaway: 0.05, zap: 0.06, mechstep1: 0.12, rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
+  const THR = { chland: 0.3, chbeat: 0.25, chnote: 0.05, chswell: 0.3, chboom: 0.3, chshatter: 0.3, coinrain: 0.35, chchoir: 0.6, fwlaunch: 0.1, fwpop: 0.07, cardc: 0.05, sparkle: 0.09, barfill: 0.25, cntdone: 0.1, sumtick: 0.03, btnpop: 0.2, chclose: 0.2, bolt: 0.07, chtap: 0.05, cntup: 0.03, vpop: 0.05, cardflip: 0.05, cardout: 0.05, cardaway: 0.05, zap: 0.06, mechstep1: 0.12, rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
   const MEL = [
     [76, -1, 74, -1, 72, -1, 69, -1, 72, -1, 74, 76, -1, -1, -1, -1],
     [77, -1, 76, -1, 74, -1, 72, -1, 74, -1, 72, 69, -1, -1, -1, -1],
@@ -15809,6 +16712,16 @@ var _a, _b, _c, _d;
   }, 1e3);
   const CHNT = { n: 3, p: 3, o: 4, e: 4, l: 5, m: 6, g: 7 }, CHMAT = { n: "w", p: "m", o: "g", e: "g", l: "g", m: "m", g: "c" };
   const CRK = ["M50 57L46.5 62L49.5 65.5L45 71.5L47 76", "M31 31L36 35.5L33.5 39.5L38.5 44", "M69 27L63.5 33L67 36.5L61.5 43", "M13 59L20.5 62L18 67.5L25.5 73", "M87 57L79.5 61L82 66.5L74.5 71.5", "M41 20L44.5 25.5L41.5 30L45 34", "M59 63L65 67.5L62 72.5L68.5 78", "M23 48L27 53L24 58", "M77 47L73 52L76.5 57"];
+  const PF = { P: [], E: [], raf: 0, W: 0, H: 0, dp: 1, lt: 0, acc: 0, t: 0, gb: null, gf: null, cb: null, cf: null, BM: {}, cc: null, lg: null, lgL: 0 };
+  const PFM = { w: ["#8a5a2a", "#b07a3e", "#5e3a16", "#d8a868"], m: ["#9aa4ae", "#cfd6de", "#6c7680", "#eef2f6"], g: ["#ffd84a", "#ffe9a0", "#c8901a", "#fff6c0"], c: ["#aef6ff", "#5cf0ff", "#ff8ae8", "#ffffff"] };
+  const PFA = { n: ["#e8d8b0", "#c8b890"], p: ["#dfe8ff", "#ffffff"], o: ["#ffd84a", "#fff0a0"], e: ["#c77dff", "#e8c8ff"], l: ["#ff9a2e", "#ffd84a", "#ff5a1e"], m: ["#d8e0b0", "#ffd84a"], g: ["#5cf0ff", "#ff8ae8", "#e8fdff"] };
+  const CRKP = CRK.map((s) => s.match(/M([\d.]+) ([\d.]+)/).slice(1).map(Number));
+  const pR = (a, b) => a + Math.random() * (b - a), pK = (a) => a[Math.random() * a.length | 0], pfH = (c) => c && c.length === 4 ? "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c;
+  const pfQ = () => GQS.lv >= 1 ? 1 : 0.7, pfOn = () => {
+    const d = $("chov");
+    return !!d && !d.hidden;
+  }, pW = () => PF.W || innerWidth, pH = () => PF.H || innerHeight;
+  const PFRC = { e: ["#c77dff", "#f0d8ff", "#8a2be2", "#ffffff"], l: ["#ffd84a", "#fff6c0", "#ffb02e", "#ffffff"], u: ["#5cff8a", "#b8ffcc", "#ffffff"] };
   const chBusy = (d) => (d._tm || []).some((o) => !o.done);
   const BPT = '<div class="bpt">' + "<i></i>".repeat(12) + "</div>";
   const BCP = {
@@ -16327,6 +17240,7 @@ var _a, _b, _c, _d;
       return;
     }
     if (ev.target.id === "chok") {
+      sfx2("chclose", 0.7);
       $("chov").hidden = true;
       if (bpNext2()) return;
       if (!$("pass").hidden) renderPass2();

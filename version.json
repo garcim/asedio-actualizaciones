@@ -1,6 +1,6 @@
 {
- "versionCode": 69,
- "versionName": "7.4",
- "notas": "Cofres con dibujos nuevos; ábrelos a toques con grietas, brillo y sonidos; las cartas salen una a una y giran al tocarlas (épicas y legendarias con suspense); cartas grandes muy detalladas y resumen final. Se quita el botón Mapa.",
+ "versionCode": 70,
+ "versionName": "7.5",
+ "notas": "Apertura de cofres con muchos más efectos y sonidos: polvo al caer, latido, energía girando, luz por las grietas, gran explosión con monedas y fuegos artificiales, relámpagos en las épicas, fuegos en las legendarias y confeti final.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
