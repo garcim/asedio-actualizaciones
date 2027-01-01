@@ -4,6 +4,10 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
+<script>(function(){var V='6.6';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
+var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
+Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
 <script>
 (function(){var errs=[];window.addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' (línea '+e.lineno+')':''))});
 setTimeout(function(){if(window.__arranque)return;var m=navigator.userAgent.match(/Chrome\/(\d+)/),v=m?m[1]:'?';
@@ -1212,6 +1216,73 @@ footer {
 #slist .it.lk {
   opacity: .62;
   filter: grayscale(.5);
+}
+#slist .it button.upfree,
+#dkinfo .btn.upfree {
+  background:
+    linear-gradient(
+      #b8ffb0,
+      #3ccf4e 50%,
+      #1a8a2a);
+  color: #05300a;
+  border-color: #d8ffd0;
+  font-weight: 900;
+  animation: upg 1s ease-in-out infinite alternate;
+}
+@keyframes upg {
+  to {
+    box-shadow: 0 0 14px 2px #5cff8a;
+    filter: brightness(1.12);
+  }
+}
+.dkc {
+  padding-bottom: 14px;
+}
+.dkc .cpb {
+  position: absolute;
+  z-index: 4;
+  left: 2%;
+  right: 2%;
+  bottom: 0;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .6);
+  border: 1px solid #ffffff44;
+  overflow: hidden;
+}
+.dkc .cpb i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(#7ad0ff, #2a7ad8);
+}
+.dkc .cpb.ok i {
+  background: linear-gradient(#b8ffb0, #2ebd45);
+}
+.dkc .cpb.mx i {
+  background: linear-gradient(#ffe27a, #c8901a);
+}
+.dkc .cpb b {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-size: 8px;
+  line-height: 11px;
+  white-space: nowrap;
+  letter-spacing: -.2px;
+  color: #fff;
+  text-shadow: 0 1px 1px #000;
+}
+.dkc .cpb.ok {
+  animation: upg .8s ease-in-out infinite alternate;
+  border-color: #d8ffd0;
+}
+#chask .pity {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #a8ffb8;
+  font-weight: 700;
 }
 .prow .dkb {
   background:
@@ -8852,7 +8923,7 @@ var _a, _b, _c, _d;
     const d = $("chask");
     d.querySelector(".cv").innerHTML = chestSVG2(c.t, 0);
     d.querySelector("h2").textContent = CHT[c.t].n;
-    d.querySelector(".ct").innerHTML = `\u2B50 ${CHT[c.t].pts[0]}\u2013${CHT[c.t].pts[1]} puntos \xB7 \u{1F0CF} ${CHT[c.t].cards} cartas${c.t === "o" ? " \xB7 \u{1F4E6} ventaja segura" : c.t === "m" ? " \xB7 \u{1F381} 1 de cada ventaja \xB7 \u{1F7EA} 2 cartas \xE9picas o legendarias seguras \xB7 \u{1F3F0} 10 % de torres exclusivas" : c.t === "g" ? " de 12 tipos \xB7 \u{1F381} 3 de cada ventaja \xB7 \u{1F7E5} 2 legendarias y 2 \xE9picas seguras \xB7 \u2B06\uFE0F 2 mejoras gratis \xB7 \u{1F3F0} 35 % de torres exclusivas" : ""}${CHL[c.t] ? ` \xB7 \u{1F7EA} \xE9pica ${pctS2(CHL[c.t][0])} \xB7 \u{1F7E8} legendaria ${pctS2(CHL[c.t][1])}` : ""}`;
+    d.querySelector(".ct").innerHTML = `\u2B50 ${CHT[c.t].pts[0]}\u2013${CHT[c.t].pts[1]} puntos \xB7 \u{1F0CF} ${CHT[c.t].cards} cartas${c.t === "o" ? " \xB7 \u{1F4E6} ventaja segura" : c.t === "m" ? " \xB7 \u{1F381} 1 de cada ventaja \xB7 \u{1F7EA} 2 cartas \xE9picas o legendarias seguras \xB7 \u{1F3F0} 10 % de torres exclusivas" : c.t === "g" ? " de 12 tipos \xB7 \u{1F381} 3 de cada ventaja \xB7 \u{1F7E5} 2 legendarias y 2 \xE9picas seguras \xB7 \u2B06\uFE0F 2 mejoras gratis \xB7 \u{1F3F0} 35 % de torres exclusivas" : ""}${CHL[c.t] ? ` \xB7 \u{1F7EA} \xE9pica ${pctS2(CHL[c.t][0])} \xB7 \u{1F7E8} legendaria ${pctS2(CHL[c.t][1])}` : ""}${pityInit2(), `<div class="pity">\u{1F340} \xC9pica segura como muy tarde en ${Math.max(1, PITY.e - TI.pe)} cofre${PITY.e - TI.pe > 1 ? "s" : ""} \xB7 legendaria en ${Math.max(1, PITY.l - TI.pl)}</div>`}`;
     const b1 = d.querySelector("#chun"), b2 = d.querySelector("#chnow");
     b1.hidden = !!c.end;
     b1.disabled = busy;
@@ -8873,8 +8944,12 @@ var _a, _b, _c, _d;
     it.push({ ic: "\u2B50", tx: p + " puntos" });
     const sh = (a) => a.sort(() => Math.random() - 0.5), EL = [], pk = (r) => {
       const a = sh(DECK.filter((k2) => r.includes(rar(k2)) && !EL.includes(k2))), nu = a.filter((k2) => !owned2(k2));
-      const k = (nu.length && Math.random() < 0.7 ? nu : a)[0];
-      if (k) EL.push(k);
+      const k = (nu.length && Math.random() < 0.6 ? nu : a)[0];
+      if (k) {
+        EL.push(k);
+        return 1;
+      }
+      return 0;
     };
     if (T.mega === 2) {
       pk("l");
@@ -8884,32 +8959,54 @@ var _a, _b, _c, _d;
     } else if (T.mega) {
       pk("el");
       pk("el");
-    } else {
-      const L = CHL[c.t] || [0, 0];
-      if (Math.random() < L[0]) pk("e");
-      if (Math.random() < L[1]) pk("l");
+    } else if (c.t === "e") pk("e");
+    else if (c.t === "l") pk("l");
+    {
+      const RT2 = CHR[c.t] || CHR.n;
+      let g = 0;
+      while (EL.length < T.ty && g++ < 40) {
+        const x = Math.random(), r = x < RT2.l ? "l" : x < RT2.l + RT2.e ? "e" : x < RT2.l + RT2.e + RT2.r ? "r" : "c";
+        if (!pk(r) && !pk("cr")) break;
+      }
     }
-    const pool = [...EL, ...sh(DECK.filter((k) => "cr".includes(rar(k)))).slice(0, Math.max(1, T.ty - EL.length))];
+    pityInit2();
+    TI.pe++;
+    TI.pl++;
+    let pit = "";
+    if (!EL.some((k) => rar(k) === "l") && TI.pl >= PITY.l) {
+      if (EL.length >= T.ty) {
+        const i2 = EL.findIndex((k) => "cr".includes(rar(k)));
+        if (i2 >= 0) EL.splice(i2, 1);
+      }
+      if (pk("l")) pit = "l";
+    }
+    if (!EL.some((k) => rar(k) === "e") && TI.pe >= PITY.e) {
+      if (EL.length >= T.ty) {
+        const i2 = EL.findIndex((k) => "cr".includes(rar(k)));
+        if (i2 >= 0) EL.splice(i2, 1);
+      }
+      if (pk("e")) pit = pit || "e";
+    }
+    if (EL.some((k) => rar(k) === "e")) TI.pe = 0;
+    if (EL.some((k) => rar(k) === "l")) TI.pl = 0;
+    if (pit) it.push({ ic: "\u{1F340}", r: "x", tx: pit === "l" ? "\xA1Suerte garantizada: legendaria!" : "\xA1Suerte garantizada: \xE9pica!" });
+    const pool = sh(EL).sort((a, b) => "lerc".indexOf(rar(a)) - "lerc".indexOf(rar(b)));
     TI.own = TI.own || [];
-    let left = Math.round(T.cards * Math.min(M, 2));
+    const tot = Math.round(T.cards * Math.min(M, 2)), sw = pool.reduce((a, k) => a + CPW[rar(k)], 0);
     TI.cp = TI.cp || {};
     pool.forEach((k, j) => {
-      const n = j === pool.length - 1 ? left : Math.max(1, Math.round(T.mega ? left / (pool.length - j) * (0.8 + Math.random() * 0.4) : left * (0.3 + Math.random() * 0.3)));
-      left -= n;
-      if (n <= 0) return;
+      const r = rar(k);
+      let n = Math.max(1, Math.round(tot * CPW[r] / sw * (0.85 + Math.random() * 0.3)));
+      if (r === "l") n = T.mega === 2 ? 2 : T.mega ? 1 + (Math.random() < 0.4) : 1;
+      else if (r === "e") n = Math.min(n, T.mega ? 6 : 4);
+      const rd0 = cpReady2(k);
       TI.cp[k] = (TI.cp[k] || 0) + n;
-      let up = 0;
-      while ((TI.lv[k] || 1) < LVMAX && TI.cp[k] >= CPN[TI.lv[k] || 1]) {
-        TI.cp[k] -= CPN[TI.lv[k] || 1];
-        TI.lv[k] = (TI.lv[k] || 1) + 1;
-        up = 1;
-      }
       const nw = !owned2(k);
       if (nw) {
         TI.own.push(k);
         (TI.nw = TI.nw || []).push(k);
       }
-      it.push({ k, r: rar(k), tx: (nw ? "\xA1NUEVA carta " + RARN[rar(k)].toLowerCase() + "! " : "") + C[k].n + " \xD7" + n, up: nw ? "\u{1F513} Desbloqueada" : up ? "\xA1Nivel " + TI.lv[k] + "!" : "" });
+      it.push({ k, r: rar(k), tx: (nw ? "\xA1NUEVA carta " + RARN[rar(k)].toLowerCase() + "! " : "") + C[k].n + " \xD7" + n, up: nw ? "\u{1F513} Desbloqueada" : !rd0 && cpReady2(k) ? "\u2B06\uFE0F \xA1Lista para mejorar!" : "" });
     });
     for (let v = T.v; v > 0; v--) if (v >= 1 || Math.random() < v) {
       const ks = Object.keys(VENT), k = ks[Math.random() * ks.length | 0];
@@ -8954,6 +9051,7 @@ var _a, _b, _c, _d;
     }
     saveTI2();
     renderChests2();
+    dkBadge2();
     $("chask").hidden = true;
     const d = $("chov");
     d.querySelector(".cv").innerHTML = chestSVG2(c.t, 0);
@@ -9043,14 +9141,26 @@ var _a, _b, _c, _d;
     return `<span>${bpInfo2(r)[0]}</span>`;
   }, cpAdd2 = function(k, n) {
     TI.cp = TI.cp || {};
+    const r0 = cpReady2(k);
     TI.cp[k] = (TI.cp[k] || 0) + n;
-    let up = 0;
-    while ((TI.lv[k] || 1) < LVMAX && TI.cp[k] >= CPN[TI.lv[k] || 1]) {
-      TI.cp[k] -= CPN[TI.lv[k] || 1];
-      TI.lv[k] = (TI.lv[k] || 1) + 1;
-      up = 1;
-    }
-    return up ? " \xB7 \xA1Nivel " + TI.lv[k] + "!" : "";
+    return !r0 && cpReady2(k) ? " \xB7 \u2B06\uFE0F \xA1Lista para mejorar!" : "";
+  }, cpReady2 = function(k) {
+    const lv = TI.lv[k] || 1;
+    return owned2(k) && lv < LVMAX && ((TI.cp || {})[k] || 0) >= CPN[lv];
+  }, cpUp2 = function(k) {
+    if (!cpReady2(k)) return false;
+    const lv = TI.lv[k] || 1;
+    TI.cp[k] -= CPN[lv];
+    TI.lv[k] = lv + 1;
+    saveTI2();
+    audio2();
+    sfx2("capatk", 0.7);
+    setTimeout(() => sfx2("coin", 0.8), 180);
+    msToast2("\u2B06\uFE0F " + C[k].n + " sube a nivel " + TI.lv[k] + " (+" + Math.round((lvM(k) - 1) * 100) + " % vida y da\xF1o)");
+    if (typeof dkBadge2 === "function") dkBadge2();
+    return true;
+  }, cpReadyN2 = function() {
+    return DECK.filter(cpReady2).length;
   }, bpGive2 = function(r, out) {
     if (r.p) {
       pts += r.p;
@@ -9644,6 +9754,14 @@ var _a, _b, _c, _d;
       o.appendChild(d);
       setTimeout(() => d.remove(), 4200);
     }
+  }, pityInit2 = function() {
+    if (TI.pe == null) TI.pe = 8;
+    if (TI.pl == null) TI.pl = 25;
+  }, chP2 = function(t, r) {
+    const T = CHT[t];
+    if (T.mega === 2 || t === r) return 1;
+    const gu = T.mega ? 2 : t === "e" || t === "l" ? 1 : 0, pn = (1 - CHR[t][r]) ** (T.ty - gu), pg = T.mega ? r === "e" ? 0.41 * 0.41 : 0.59 * 0.59 : 1;
+    return 1 - pn * pg;
   }, rarFx2 = function(k, team, x, y) {
     const r = rar(k);
     if (r !== "e" && r !== "l") return;
@@ -9690,7 +9808,7 @@ var _a, _b, _c, _d;
     w.className = "dkc" + (o.lk ? " lkd" : "");
     w.dataset.r = rar(k);
     w.dataset.k = k;
-    w.innerHTML = `<div class="card" data-t="${cat2(k)}" data-r="${rar(k)}"><canvas width="120" height="160"></canvas><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${RBADGE[rar(k)][1]}${C[k].n}</span>${RBADGE[rar(k)][0]}</div>${o.lk ? "" : `<span class="lvt">Nv ${TI.lv[k] || 1}</span>`}${o.nw ? '<span class="nwb">\xA1NUEVA!</span>' : ""}`;
+    w.innerHTML = `<div class="card" data-t="${cat2(k)}" data-r="${rar(k)}"><canvas width="120" height="160"></canvas><span class="co">${C[k].c}</span><span class="nm${C[k].n.length > 11 ? " lg" : ""}">${RBADGE[rar(k)][1]}${C[k].n}</span>${RBADGE[rar(k)][0]}</div>${o.lk ? "" : (TI.lv[k] || 1) < LVMAX ? `<span class="cpb${cpReady2(k) ? " ok" : ""}"><i style="width:${Math.min(100, ((TI.cp || {})[k] || 0) / CPN[TI.lv[k] || 1] * 100)}%"></i><b>${cpReady2(k) ? "\u2B06 a Nv " + ((TI.lv[k] || 1) + 1) : "Nv " + (TI.lv[k] || 1) + " \xB7 " + ((TI.cp || {})[k] || 0) + "/" + CPN[TI.lv[k] || 1]}</b></span>` : `<span class="cpb mx"><i style="width:100%"></i><b>Nv ${LVMAX} \xB7 M\xC1X</b></span>`}${o.nw ? '<span class="nwb">\xA1NUEVA!</span>' : ""}`;
     const x = w.querySelector("canvas").getContext("2d");
     if (icons[k]) x.drawImage(icons[k], 0, 0);
     return w;
@@ -9741,6 +9859,25 @@ var _a, _b, _c, _d;
       b.onclick = f;
       B.appendChild(b);
     };
+    if (mode !== "lk") {
+      const lv = TI.lv[k] || 1;
+      if (cpReady2(k)) bt("\u2B06\uFE0F Mejorar gratis", "btn upfree", () => {
+        cpUp2(k);
+        dkInfo2(k, mode);
+        renderDeck2();
+      });
+      else if (lv < LVMAX) {
+        const x = document.createElement("p");
+        x.style.cssText = "margin:0;width:100%;font-size:13px;color:#cfe4ff";
+        x.textContent = `\u{1F0CF} ${(TI.cp || {})[k] || 0}/${CPN[lv]} copias para subir a nivel ${lv + 1} gratis`;
+        B.appendChild(x);
+      } else {
+        const x = document.createElement("p");
+        x.style.cssText = "margin:0;width:100%;font-size:13px;color:#ffd84a";
+        x.textContent = "\u2B50 Nivel m\xE1ximo";
+        B.appendChild(x);
+      }
+    }
     if (mode === "col") bt("Usar", "btn", () => {
       DKSW = k;
       P.hidden = true;
@@ -9750,7 +9887,7 @@ var _a, _b, _c, _d;
     if (mode === "lk") {
       const x = document.createElement("p");
       x.style.cssText = "margin:0;font-size:13px;color:#ddd";
-      x.textContent = r === "l" ? "\u{1F512} Se consigue en cofres: segura en el legendario, mega y gigacofre; con suerte en los dem\xE1s." : "\u{1F512} Se consigue en cofres: segura en el \xE9pico, mega y gigacofre; con suerte en los dem\xE1s.";
+      x.textContent = "cr".includes(r) ? "\u{1F512} Se consigue en cualquier cofre. Los mejores cofres traen m\xE1s cartas distintas." : r === "l" ? "\u{1F512} Se consigue en cofres: segura en el legendario, mega y gigacofre; con suerte en los dem\xE1s." : "\u{1F512} Se consigue en cofres: segura en el \xE9pico, mega y gigacofre; con suerte en los dem\xE1s.";
       B.appendChild(x);
     }
     bt("Cerrar", "btn2", () => {
@@ -9777,7 +9914,7 @@ var _a, _b, _c, _d;
     const b = $("deckb");
     if (!b) return;
     let s = b.querySelector(".bdg");
-    const n = (TI.nw || []).length;
+    const n = (TI.nw || []).length + cpReadyN2();
     if (n && !s) {
       s = document.createElement("span");
       s.className = "bdg";
@@ -9790,7 +9927,7 @@ var _a, _b, _c, _d;
   }, pctS2 = function(v) {
     return v >= 1 ? "segura" : (v * 100 < 1 ? (v * 100).toFixed(1) : Math.round(v * 100)) + " %";
   }, owned2 = function(k) {
-    return "cr".includes(rar(k)) || (TI.own || []).includes(k);
+    return ST0.includes(k) || (TI.own || []).includes(k);
   }, rivalCan2 = function(k) {
     const r = rar(k), n = CAMPN;
     if ("cr".includes(r)) return true;
@@ -11508,7 +11645,7 @@ var _a, _b, _c, _d;
     const L = $("slist");
     L.innerHTML = "";
     if (shTab === "cartas") {
-      $("snote").textContent = "Cada nivel da un 8% m\xE1s de vida y da\xF1o. Sube con puntos o juntando cartas de los cofres (\u{1F0CF}). Las \xE9picas y legendarias se desbloquean solo en cofres: cuanto mejor el cofre, m\xE1s suerte.";
+      $("snote").textContent = "Cada nivel da un 8% m\xE1s de vida y da\xF1o. Junta copias de los cofres (\u{1F0CF}) y mejora gratis, o mejora con puntos. Las \xE9picas y legendarias se desbloquean solo en cofres: cuanto mejor el cofre, m\xE1s suerte.";
       for (const k of [...DECK.filter(owned2), ...DECK.filter((k2) => !owned2(k2))]) {
         const lv = TI.lv[k] || 1, mx = lv >= LVMAX, cost = LVC[lv];
         const d = document.createElement("div");
@@ -11522,7 +11659,7 @@ var _a, _b, _c, _d;
           L.appendChild(d);
           continue;
         }
-        d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}<span class="rk ${rar(k)}">${RARN[rar(k)]}</span></div><div class="pips">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</div><div class="t2">Nivel ${lv}${lv > 1 ? " \xB7 +" + Math.round((lvM(k) - 1) * 100) + "%" : ""}${mx ? "" : ` \xB7 \u{1F0CF} ${(TI.cp || {})[k] || 0}/${CPN[lv]}`}</div><button data-buy="lv:${k}" ${mx || pts < cost ? "disabled" : ""}>${mx ? "M\xE1ximo" : "Mejorar \u2605" + cost}</button></div>`;
+        d.innerHTML = `<canvas width="120" height="160"></canvas><div class="tx"><div class="t1">${C[k].n}<span class="rk ${rar(k)}">${RARN[rar(k)]}</span></div><div class="pips">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</div><div class="t2">Nivel ${lv}${lv > 1 ? " \xB7 +" + Math.round((lvM(k) - 1) * 100) + "%" : ""}${mx ? "" : ` \xB7 \u{1F0CF} ${(TI.cp || {})[k] || 0}/${CPN[lv]}`}</div>${cpReady2(k) ? `<button data-buy="up:${k}" class="upfree">\u2B06\uFE0F Mejorar gratis</button>` : `<button data-buy="lv:${k}" ${mx || pts < cost ? "disabled" : ""}>${mx ? "M\xE1ximo" : "Mejorar \u2605" + cost}</button>`}</div>`;
         const g = d.firstChild.getContext("2d");
         if (icons[k]) g.drawImage(icons[k], 0, 0);
         L.appendChild(d);
@@ -11634,7 +11771,7 @@ var _a, _b, _c, _d;
       }
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, chReveal = chReveal2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -12128,8 +12265,12 @@ var _a, _b, _c, _d;
     TI.tut = 1;
     saveTI2();
   }
-  const CHL = { n: [0.03, 3e-3], p: [0.08, 0.01], o: [0.2, 0.03], e: [1, 0.08], l: [0.6, 1] };
+  const CHR = { n: { c: 0.78, r: 0.2, e: 0.018, l: 2e-3 }, p: { c: 0.7, r: 0.262, e: 0.033, l: 5e-3 }, o: { c: 0.6, r: 0.32, e: 0.07, l: 0.01 }, e: { c: 0.6, r: 0.32, e: 0.07, l: 0.01 }, l: { c: 0.6, r: 0.32, e: 0.07, l: 0.01 }, m: { c: 0.5, r: 0.38, e: 0.1, l: 0.02 }, g: { c: 0.5, r: 0.38, e: 0.1, l: 0.02 } };
+  const CPW = { c: 1, r: 0.45, e: 0.12, l: 0.05 };
+  const PITY = { e: 12, l: 45 };
+  const CHL = { n: [chP2("n", "e"), chP2("n", "l")], p: [chP2("p", "e"), chP2("p", "l")], o: [chP2("o", "e"), chP2("o", "l")], e: [1, chP2("e", "l")], l: [chP2("l", "e"), 1] };
   const DK0 = ["recluta", "drones", "peloton", "mortero", "misil", "paraca", "cazas", "jeep"];
+  const ST0 = [...DK0, "franco", "medico"];
   let DKSW = null;
   $("deckb").onclick = openDeck2;
   $("dkclose").onclick = () => {
@@ -12184,6 +12325,14 @@ var _a, _b, _c, _d;
   dkBadge2();
   if (!TI.own) {
     TI.own = DECK.filter((k) => "el".includes(rar(k)) && ((TI.lv[k] || 1) > 1 || ((TI.cp || {})[k] || 0) > 0));
+    saveTI2();
+  }
+  if (TI.ownv !== 2) {
+    const vet = (st2().match || 0) > 0 || Object.keys(TI.lv || {}).length > 0 || Object.keys(TI.cp || {}).length > 0;
+    if (vet) {
+      for (const k of DECK) if ("cr".includes(rar(k)) && !TI.own.includes(k)) TI.own.push(k);
+    }
+    TI.ownv = 2;
     saveTI2();
   }
   const recTxt = () => {
@@ -12269,7 +12418,9 @@ var _a, _b, _c, _d;
     if (!b || b.disabled) return;
     const [t, k] = b.dataset.buy.split(":");
     audio2();
-    if (t === "lv") {
+    if (t === "up") {
+      cpUp2(k);
+    } else if (t === "lv") {
       const lv = TI.lv[k] || 1, cost = LVC[lv];
       if (lv >= LVMAX || pts < cost) return;
       pts -= cost;
