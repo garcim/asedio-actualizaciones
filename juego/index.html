@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='9.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='10.0';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4043,9 +4043,9 @@ footer {
 #chov .rays {
   left: 50%;
   top: 46%;
-  width: 1000px;
-  height: 1000px;
-  margin: -500px;
+  width: 760px;
+  height: 760px;
+  margin: -380px;
   background: repeating-conic-gradient(var(--ca,#ffd84a) 0 6deg, transparent 6deg 18deg);
   -webkit-mask:
     radial-gradient(
@@ -4115,6 +4115,22 @@ footer {
 }
 #chov .chfl.go {
   animation: chfl .65s ease-out;
+}
+#chov .chfl:not(.go) {
+  display: none;
+}
+body.chon #app > header,
+body.chon #app > footer,
+body.chon #c,
+body.chon #start,
+body.chon #shop,
+body.chon #deckov,
+body.chon #route,
+body.chon #pass,
+body.chon #mis,
+body.chon #campov,
+body.chon #end {
+  visibility: hidden;
 }
 @keyframes chfl {
   0% {
@@ -14856,6 +14872,8 @@ var _a, _b, _c, _d;
     f.classList.remove("go");
     void f.offsetWidth;
     f.classList.add("go");
+    clearTimeout(f._t);
+    f._t = setTimeout(() => f.classList.remove("go"), 700);
   }, chConf2 = function(o, cols, n) {
     pfConf2(cols, Math.round(n * 1.5), 0);
   }, chShow2 = function(t, it) {
@@ -18618,8 +18636,10 @@ var _a, _b, _c, _d;
         step2(dt * tsc);
         perf2(raw);
       }
-      draw2();
-      hud2();
+      if (G.run || !document.body.classList.contains("chon")) {
+        draw2();
+        hud2();
+      }
     } catch (e) {
       if (++DERR < 4) console.error("Fallo al dibujar: " + e.message);
       if (GQS.lv > 0) {
@@ -19310,6 +19330,13 @@ var _a, _b, _c, _d;
   const MCC = { c: "#dfe6f2", r: "#ffb866", e: "#c77dff", l: "#ffd84a", u: "#5cff8a" };
   const CQC = { c: ["#ffffff", "#dfe8ff"], r: ["#ffb866", "#fff0d0"], e: PFRC.e, l: PFRC.l, u: PFRC.u };
   const chBusy = (d) => (d._tm || []).some((o) => !o.done);
+  (function() {
+    const d = document.getElementById("chov");
+    if (!d || !window.MutationObserver) return;
+    const u = () => document.body.classList.toggle("chon", !d.hidden);
+    new MutationObserver(u).observe(d, { attributes: true, attributeFilter: ["hidden"] });
+    u();
+  })();
   const BPT = '<div class="bpt">' + "<i></i>".repeat(12) + "</div>";
   const BCP = {
     c: { f: ["#f6f9fa", "#a7b2b7", "#485155"], e: "#161b1d", rb: ["#f4f7f8", "#97a3a8"], rt: "#1a2023", rs: "#ffffffaa", pn: ["#3d4a23", "#141a0b"], gm: ["#ffffff", "#8aa0a6"] },

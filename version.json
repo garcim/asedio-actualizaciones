@@ -1,6 +1,6 @@
 {
- "versionCode": 94,
- "versionName": "9.9",
- "notas": "Sin selector de dificultad: la dificultad la marca la campaña (muy fácil, fácil, normal, medio, difícil)",
+ "versionCode": 95,
+ "versionName": "10.0",
+ "notas": "Apertura de cofres mucho más fluida",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
