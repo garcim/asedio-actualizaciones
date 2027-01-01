@@ -1,6 +1,6 @@
 {
- "versionCode": 74,
- "versionName": "7.9",
- "notas": "Baraja más fácil: la pantalla se desliza entera con el dedo y arriba aparece tu baraja en pequeño para cambiar cartas sin volver arriba.",
+ "versionCode": 75,
+ "versionName": "8.0",
+ "notas": "Campaña hasta el nivel 200 (Campaña Élite del 101 al 200) y nuevas animaciones al cambiar cartas en la baraja.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
