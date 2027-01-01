@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='8.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='8.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -2129,6 +2129,175 @@ footer {
 #dragc[data-r=l] {
   border-color: #ffd84a;
   box-shadow: 0 10px 18px rgba(0, 0, 0, .667), 0 0 12px #ffd84a;
+}
+#dgov {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 27;
+  background: rgba(0, 0, 0, .867);
+}
+#dgov[hidden],
+#dgb[hidden],
+#wbb[hidden] {
+  display: none;
+}
+.dgbox {
+  background: linear-gradient(#3a4420, #1d220e);
+  border: 3px solid #e6c15a;
+  border-radius: 16px;
+  padding: 14px 12px;
+  width: min(94vw, 380px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .667);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  animation: dgin .35s ease-out;
+}
+@keyframes dgin {
+  from {
+    transform: scale(.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.dgbox h2 {
+  margin: 0;
+  color: #ffe27a;
+  font-size: 22px;
+  text-shadow: 0 3px 0 #1a2008;
+}
+.dgbox p {
+  margin: 0;
+  font-size: 12px;
+  color: #e8edd0;
+}
+.dggrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.dgd {
+  position: relative;
+  background: rgba(0, 0, 0, .333);
+  border: 2px solid #5a6436;
+  border-radius: 10px;
+  padding: 5px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #dfe5c4;
+  min-height: 76px;
+}
+.dgd b {
+  font-size: 10px;
+  color: #cfd6a8;
+}
+.dgi {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.dgd small {
+  font-size: 8.5px;
+  line-height: 1.15;
+}
+.dgc {
+  display: block;
+  width: 40px;
+  height: 34px;
+}
+.dgc svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dgd.big .dgc {
+  width: 58px;
+  height: 46px;
+}
+.dgd.big {
+  grid-column: span 2;
+  border-color: #c77dff;
+  background: linear-gradient(#3a2250, #1c1028);
+}
+.dgd.big .dgi {
+  font-size: 30px;
+}
+.dgd.got {
+  opacity: .5;
+}
+.dgd.got:after {
+  content: "\2714";
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  color: #7dff8a;
+  font-size: 16px;
+  font-weight: 900;
+}
+.dgd.now {
+  border-color: #ffd84a;
+  box-shadow: 0 0 12px #ffd84a;
+  animation: dgp 1s ease-in-out infinite alternate;
+}
+@keyframes dgp {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+.dgnx {
+  color: #ffe27a !important;
+  font-weight: 800;
+}
+#dgb {
+  border-color: #ffd84a;
+  animation: dgp .8s ease-in-out infinite alternate;
+}
+#wbb {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(92vw, 330px);
+  margin: 5px auto 0;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 2px solid #c77dff;
+  background: linear-gradient(#34204a, #1a1026);
+  color: #f0dcff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .667);
+}
+#wbb i {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+#wbb i u {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #c77dff;
+  text-decoration: none;
+}
+#wbb i u.on {
+  background: #ffd84a;
+  border-color: #ffd84a;
+  box-shadow: 0 0 6px #ffd84a;
 }
 .card.rdy {
   animation: rdy .45s ease-out;
@@ -7234,7 +7403,7 @@ footer {
     <div class="difs" id="difs" role="radiogroup" aria-label="Dificultad"></div>
     <div id="dnote"></div>
     <div class="prow"><button class="btn" id="play">Jugar</button><button class="btn dkb" id="deckb">🃏 Baraja</button><button class="btn tbtn" id="torb">🏆 Torneo</button></div>
-    <div id="ptsrow"><div id="ptsm"></div><button class="btn2" id="shopb">🛒 Tienda</button><button class="btn2" id="passb">🎖️ Pase</button><button class="btn2" id="misb">📋 Misiones</button></div>
+    <div id="ptsrow"><div id="ptsm"></div><button class="btn2" id="dgb" hidden aria-label="Regalo diario">🎁</button><button class="btn2" id="shopb">🛒 Tienda</button><button class="btn2" id="passb">🎖️ Pase</button><button class="btn2" id="misb">📋 Misiones</button></div>
     <div id="rec"></div>
     <div class="sprow"><button class="apst" id="apoyos"><span>💛</span> Apoya el juego</button><button class="invb" id="invb">📤 Invitar a un amigo</button></div>
     <div id="cred">Gráficos: Kenney.nl (CC0)</div>
@@ -15759,6 +15928,89 @@ var _a, _b, _c, _d;
       rtBusy = 0;
       bpNext2();
     }, Math.min(1300, 560 + cards.length * Math.min(260, 1200 / n)));
+  }, dgState2 = function() {
+    const g = TI.dg || { d: "", n: 0 }, can = g.d !== today(), i = can ? g.d === dKey(-1) ? g.n % 7 : 0 : (g.n + 6) % 7;
+    return { g, can, i };
+  }, dgTxt2 = function(r) {
+    const a = [];
+    if (r.p) a.push("\u2B50 " + Math.round(r.p * rwM()));
+    if (r.ch) a.push(CHT[r.ch].n);
+    if (r.v === "all") a.push("1 de cada ventaja");
+    else if (r.v) a.push(VENT[r.v].n);
+    return a;
+  }, dgOpen2 = function() {
+    audio2();
+    const { can, i } = dgState2();
+    let d = $("dgov");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "dgov";
+      d.className = "ov";
+      document.body.appendChild(d);
+      d.addEventListener("click", (ev) => {
+        const id2 = ev.target.id;
+        if (id2 === "dgok") dgClaim2();
+        else if (id2 === "dgx" || id2 === "dgov") {
+          sfx2("click", 0.5);
+          d.hidden = true;
+          dgHome2();
+        }
+      });
+    }
+    d.innerHTML = `<div class="dgbox"><h2>\u{1F381} Regalo diario</h2><p>Entra cada d\xEDa para recoger tu regalo. \xA1El d\xEDa 7 hay un <b>Cofre \xE9pico</b>! Si faltas un d\xEDa, vuelves al d\xEDa 1.</p><div class="dggrid">${DG.map((r, k) => `<div class="dgd${k < i || !can && k === i ? " got" : ""}${can && k === i ? " now" : ""}${k === 6 ? " big" : ""}"><b>D\xEDa ${k + 1}</b><span class="dgi">${dgIc(r)}</span><small>${dgTxt2(r).join("<br>")}</small></div>`).join("")}</div>${can ? '<button class="btn" id="dgok">\u{1F381} \xA1Recoger!</button>' : `<p class="dgnx">\xA1Vuelve ma\xF1ana a por el d\xEDa ${(i + 1) % 7 + 1}!</p>`}<button class="btn2" id="dgx">${can ? "Luego" : "Cerrar"}</button></div>`;
+    d.hidden = false;
+    sfx2(can ? "rtready" : "click", 0.7);
+  }, dgClaim2 = function() {
+    const { can, i } = dgState2();
+    if (!can) return;
+    const r = DG[i], out = [];
+    if (r.p) {
+      const pp = Math.round(r.p * rwM());
+      pts += pp;
+      out.push(["\u2B50", pp + " puntos"]);
+    }
+    if (r.v === "all") {
+      for (const k in VENT) TI.inv[k] = (TI.inv[k] || 0) + 1;
+      out.push(["\u{1F381}", "1 de cada ventaja"]);
+    } else if (r.v) {
+      TI.inv[r.v] = (TI.inv[r.v] || 0) + 1;
+      out.push([VENT[r.v].ic, "1 \xD7 " + VENT[r.v].n]);
+    }
+    if (r.ch) {
+      BPQ.push(r.ch);
+      out.push([CHI[r.ch], CHT[r.ch].n + " (se abre ahora)"]);
+    }
+    if (i === 6) out.push(["\u{1F525}", "\xA1Semana completa! Ma\xF1ana empieza otra"]);
+    TI.dg = { d: today(), n: i + 1 };
+    saveTI2();
+    $("dgov").hidden = true;
+    popShow2("\xA1Regalo del d\xEDa " + (i + 1) + "!", '<div class="bpbig">\u{1F381}</div>', out);
+    dgHome2();
+  }, dgHome2 = function() {
+    const b = $("dgb"), { can } = dgState2();
+    if (b) b.hidden = !can;
+    if (can && !dgShown && (TI.tut || st2().match) && !$("start").hidden && $("chov").hidden && $("rwd").hidden && (!$("tut") || $("tut").hidden)) {
+      dgShown = 1;
+      setTimeout(() => {
+        if (!$("start").hidden && $("rwd").hidden && $("chov").hidden && dgState2().can) dgOpen2();
+      }, 900);
+    }
+  }, wbStrip2 = function() {
+    let b = $("wbb");
+    const w = TI.wb || { w: 0 };
+    if (!b) {
+      const rt3 = $("rtb");
+      if (!rt3) return;
+      b = document.createElement("button");
+      b.id = "wbb";
+      rt3.insertAdjacentElement("afterend", b);
+      b.onclick = () => {
+        sfx2("click", 0.5);
+        msToast2("\u{1F381} Gana 3 partidas y te llevas un Cofre legendario con una carta legendaria segura");
+      };
+    }
+    b.hidden = !!w.done;
+    if (!w.done) b.innerHTML = `<span>\u{1F381}</span><span>Cofre de bienvenida: gana 3 partidas</span><i>${[0, 1, 2].map((k) => `<u class="${k < w.w ? "on" : ""}"></u>`).join("")}</i>`;
   }, rtStrip2 = function() {
     var _a2;
     const b = $("rtb");
@@ -15947,6 +16199,21 @@ var _a, _b, _c, _d;
       }
       saveTI2();
     }
+    if (r === "w" && !(TI.wb && TI.wb.done)) {
+      TI.wb = TI.wb || { w: 0 };
+      TI.wb.w++;
+      if (TI.wb.w >= 3) {
+        TI.wb.done = 1;
+        lines.push(["\u{1F381} \xA1Cofre de bienvenida conseguido!", ""]);
+        if (G.campBoss) BPQ.push("l");
+        else setTimeout(() => {
+          BPQ.push("l");
+          popShow2("\xA1Cofre de bienvenida!", '<div class="bpbig">\u{1F381}</div>', [[CHI.l, CHT.l.n + " (se abre ahora)"], ["\u2728", "Trae una carta legendaria segura"]]);
+          sfx2("bugle");
+        }, 2600);
+      } else lines.push(["\u{1F381} Cofre de bienvenida: " + TI.wb.w + "/3 victorias", ""]);
+      saveTI2();
+    }
     const p0 = pts;
     pts = Math.max(0, pts + dp);
     try {
@@ -16087,6 +16354,8 @@ var _a, _b, _c, _d;
     setTimeout(() => $("end").hidden = false, 700);
   }, renderDifs2 = function() {
     rtStrip2();
+    wbStrip2();
+    dgHome2();
     const as = $("ascenso");
     if (as) as.remove();
     {
@@ -17955,7 +18224,7 @@ var _a, _b, _c, _d;
       it(P.ic, P.n, "+ " + P.oro + " \u{1FA99} de regalo", `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay = campPlay2, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
   const W = 18, H = 32, BR = [3.5, 14.5], RT = 15.2, RB = 16.8;
   const TEAM = ["#3d8bfd", "#e5484d"];
   const C = {
@@ -18669,6 +18938,14 @@ var _a, _b, _c, _d;
   };
   let rtBusy = 0;
   const RTCOL = { n: ["#ffcf7a", "#d49a5c", "#fff"], p: ["#fff", "#c9d3d9", "#5cb8ff"], o: ["#ffe27a", "#f2c43c", "#fff"], e: ["#c77dff", "#a05cff", "#fff"], l: ["#ff6a4a", "#ffd84a", "#fff"], m: ["#5cd8ff", "#c77dff", "#ffd84a", "#fff"], g: ["#9ff", "#ffd84a", "#ff7ad9", "#7dff9a", "#fff"] };
+  const DG = [{ p: 100 }, { ch: "n" }, { p: 250, v: "sum" }, { ch: "o" }, { v: "all" }, { p: 500 }, { ch: "e", p: 300 }];
+  const dKey = (o) => {
+    const d = /* @__PURE__ */ new Date();
+    d.setDate(d.getDate() + o);
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  };
+  let dgShown = 0;
+  const dgIc = (r) => r.ch ? `<span class="dgc">${chestSVG2(r.ch)}</span>` : r.v === "all" ? "\u{1F381}" : r.v ? VENT[r.v].ic : "\u2B50";
   let rtAmb = 0, rtSY = 0;
   if (!TI.own) {
     TI.own = DECK.filter((k) => "el".includes(rar(k)) && ((TI.lv[k] || 1) > 1 || ((TI.cp || {})[k] || 0) > 0));
@@ -18877,6 +19154,10 @@ var _a, _b, _c, _d;
     renderShop2();
     if (A.ctx) sfx2("tick");
   });
+  $("dgb").onclick = () => {
+    sfx2("click", 0.6);
+    dgOpen2();
+  };
   $("rwok").onclick = () => {
     $("rwd").hidden = true;
     if (bpNext2()) return;
