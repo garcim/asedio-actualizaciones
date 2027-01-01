@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asedio">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='7.2';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='7.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -8942,6 +8942,31 @@ var _a, _b, _c, _d;
         N(1.4, 0.15, 500, "bandpass", 0, 1);
         for (let i = 0; i < 3; i++) T(hz(64 + i * 5), 0.2, "triangle", 0.08, 0.6 + i * 0.12);
         break;
+      case "mechstep1":
+        T(65, 0.2, "sine", 0.4, 0, 0.5);
+        N(0.08, 0.22, 1500, "bandpass", 0.02, 3);
+        T(1100, 0.05, "square", 0.025, 0.07, 0.6);
+        break;
+      case "mechdie":
+        T(400, 0.8, "sawtooth", 0.15, 0, 0.15);
+        N(0.5, 0.4, 800, "lowpass");
+        for (let i = 0; i < 5; i++) N(0.04, 0.2, 3500, "bandpass", 0.1 + i * 0.09, 5);
+        break;
+      case "zap":
+        N(0.05, 0.25, 4500, "bandpass", 0, 6);
+        T(2400, 0.05, "square", 0.04, 0, 0.5);
+        break;
+      case "emp":
+        T(120, 0.9, "sawtooth", 0.2, 0, 0.2);
+        N(0.9, 0.35, 3e3, "bandpass", 0, 1, 0.1);
+        T(1600, 0.5, "sine", 0.1, 0, 0.2);
+        break;
+      case "dronelaunch":
+        for (let i = 0; i < 4; i++) {
+          T(500 + i * 140, 0.18, "square", 0.05, i * 0.09, 2);
+          N(0.1, 0.1, 2500, "bandpass", i * 0.09, 3);
+        }
+        break;
       case "rtwhoosh":
         N(0.5, 0.3, 400, "bandpass", 0, 1.2, 6);
         T(300, 0.45, "sine", 0.12, 0, 3);
@@ -9516,6 +9541,16 @@ var _a, _b, _c, _d;
         G.pj.push({ x, y: ty - dir * 3, sx: x, sy: ty - dir * 3, tx: x + (Math.random() - 0.5) * 0.4, ty, t: -n * 0.16, dur: 0.75, spell: k, team, pw: team ? G.em || 1 : lvM(k) });
       }
     } else if (k === "orbital") {
+      {
+        const g0 = G;
+        for (let i2 = 0; i2 < 4; i2++) setTimeout(() => {
+          if (G === g0) {
+            G.fx.push({ x, y, t: 0, dur: 0.5, k: "ring", r: cd.rad * (1.6 - i2 * 0.35), c: "#5cf8ff" });
+            sfx2("tick", 0.4, x);
+          }
+        }, i2 * 110);
+      }
+      light2(x, y, 2.5, "#77ffff", 0.3, 1.2);
       G.fx.push({ x, y, t: 0, dur: 1.3, k: "tgt", r: cd.rad });
       G.fx.push({ x, y, t: 0, dur: 1.4, k: "beam", c: "#5cf8ff" });
       G.pj.push({ x, y: y - 14, sx: x, sy: y - 14, tx: x, ty: y, t: -0.4, dur: 0.8, spell: k, team, pw: team ? G.em || 1 : lvM(k) });
@@ -9557,6 +9592,49 @@ var _a, _b, _c, _d;
       burst2(e.x, e.y, 12, "spark", { v: 3, dur: 0.6, sz: 0.08, col: "#c77dff" });
       burst2(e.x, e.y, 6, "ember", { v: 1.6, vz: 3, dur: 1, sz: 0.07, col: "#e2c2ff" });
       light2(e.x, e.y, 2.2, "#b46bff", 0.4, 0.9);
+    }
+    if (e.hp <= 0 && !e.tw && !e.dfx && (e.k === "goliat" || e.k === "mecha" || e.k === "railgun" || e.k === "nodriza")) {
+      e.dfx = 1;
+      const gx = e.x, gy = e.y, g0 = G;
+      if (e.k === "goliat") {
+        sfx2("boomL", 1, gx);
+        shake2(8);
+        G.fx.push({ x: gx, y: gy, t: 0, dur: 1, k: "boom", r: 2.8 });
+        G.fx.push({ x: gx, y: gy, t: 0, dur: 0.8, k: "shock", r: 4 });
+        burst2(gx, gy, 20, "debris", { v: 6, vz: 9, dur: 1.4, sz: 0.16 });
+        burst2(gx, gy, 14, "fire", { v: 3, dur: 0.7, sz: 0.4 });
+        burst2(gx, gy, 10, "smoke2", { v: 1.2, dur: 3, sz: 0.7 });
+        scar2("scorch", gx, gy, 2);
+        setTimeout(() => {
+          if (G === g0) {
+            sfx2("boomS", 0.8, gx);
+            G.fx.push({ x: gx + 0.6, y: gy - 0.4, t: 0, dur: 0.6, k: "boom", r: 1.4 });
+          }
+        }, 260);
+      } else if (e.k === "mecha") {
+        sfx2("mechdie", 1, gx);
+        burst2(gx, gy, 16, "spark", { v: 4, dur: 0.6, sz: 0.08, col: "#aaf8ff" });
+        burst2(gx, gy, 10, "debris", { v: 4, vz: 6, dur: 1.1, sz: 0.12 });
+        G.fx.push({ x: gx, y: gy, t: 0, dur: 0.7, k: "boom", r: 1.8 });
+        for (let i = 0; i < 3; i++) setTimeout(() => {
+          if (G === g0) {
+            burst2(gx + (Math.random() - 0.5), gy + (Math.random() - 0.5), 6, "spark", { v: 2.5, dur: 0.3, sz: 0.06, col: "#77ffff" });
+            sfx2("zap", 0.5, gx);
+          }
+        }, 150 + i * 160);
+      } else if (e.k === "railgun") {
+        sfx2("emp", 1, gx);
+        G.flash = 0.25;
+        for (let i = 0; i < 3; i++) setTimeout(() => {
+          if (G === g0) G.fx.push({ x: gx, y: gy, t: 0, dur: 0.7, k: "ring", r: 1.6 + i * 1.1, c: "#77ffff" });
+        }, i * 110);
+        burst2(gx, gy, 24, "spark", { v: 5, dur: 0.6, sz: 0.08, col: "#aaf8ff" });
+        light2(gx, gy, 4, "#77ffff", 0.5, 0.8);
+      } else {
+        sfx2("dronelaunch", 1, gx);
+        G.fx.push({ x: gx, y: gy, t: 0, dur: 0.8, k: "ring", r: 2.4, c: "#d8f0ff" });
+        burst2(gx, gy, 12, "spark", { v: 3, dur: 0.5, sz: 0.07, col: "#d8f0ff" });
+      }
     }
     if (e.hp <= 0 && !e.tw && RK[e.k] === "l") {
       G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.9, k: "beam", c: "#ffd84a" });
@@ -9700,6 +9778,35 @@ var _a, _b, _c, _d;
       }
     } else if (k === "fantasma") {
       sfx2("cloak", u.team ? 0.2 : 0.4, u.x);
+    } else if (k === "goliat") {
+      sfx2("cannon", u.team ? 0.5 : 0.9, u.x);
+      setTimeout(() => {
+        sfx2("cannon", u.team ? 0.4 : 0.7, u.x);
+      }, 110);
+      shake2(3);
+      const pa = fa + Math.PI / 2;
+      for (const sd of [-0.2, 0.2]) burst2(mx + Math.cos(pa) * sd, my + Math.sin(pa) * sd, 6, "fire", { a: fa, sp: 0.3, v: 3.5, dur: 0.25, sz: 0.25 });
+      burst2(mx, my, 4, "smoke2", { a: fa, sp: 0.5, v: 1.2, dur: 1.2, sz: 0.3 });
+      if (tg) {
+        G.fx.push({ x: tg.x, y: tg.y, t: 0, dur: 0.5, k: "shock", r: 2.2 });
+        scar2("scorch", tg.x, tg.y, 1);
+      }
+    } else if (k === "mecha") {
+      burst2(u.x, u.y, 2, "casing", { a: fa + Math.PI / 2, sp: 0.8, v: 2.5, vz: 3, dur: 0.6, sz: 0.06 });
+      if (tg && Math.random() < 0.3) burst2(tg.x, tg.y, 3, "spark", { v: 2, dur: 0.2, sz: 0.06, col: "#ffd84a" });
+    } else if (k === "railgun" && tg) {
+      sfx2("crack", 0.6, tg.x);
+      G.fx.push({ x: tg.x, y: tg.y, t: 0, dur: 0.45, k: "ring", r: 1.4, c: "#77ffff" });
+      G.fx.push({ x: tg.x, y: tg.y, t: 0, dur: 0.4, k: "shock", r: 1.8 });
+      burst2(tg.x, tg.y, 12, "spark", { v: 4, dur: 0.4, sz: 0.08, col: "#aaf8ff" });
+      light2(tg.x, tg.y, 2.5, "#77ffff", 0.35, 0.5);
+      const n = 8;
+      for (let i = 1; i < n; i++) {
+        const f = i / n;
+        burst2(mx + (tg.x - mx) * f, my + (tg.y - my) * f, 1, "spark", { v: 0.4, dur: 0.35, sz: 0.07, col: "#dff" });
+      }
+    } else if (k === "nodriza" && tg) {
+      sfx2("rifle", u.team ? 0.2 : 0.4, u.x);
     } else if (k === "fortaleza" && tg) {
       burst2(tg.x, tg.y, 10, "fire", { v: 3, dur: 0.4, sz: 0.3 });
       shake2(2);
@@ -10190,6 +10297,18 @@ var _a, _b, _c, _d;
           const cd = C[p.spell];
           if (p.spell === "orbital") {
             shake2(8);
+            burst2(p.tx, p.ty, 14, "fire", { v: 3, dur: 0.5, sz: 0.3, col: "#aaf8ff" });
+            burst2(p.tx, p.ty, 10, "smoke2", { v: 1, dur: 2, sz: 0.5 });
+            {
+              const g0 = G, ox = p.tx, oy = p.ty;
+              setTimeout(() => {
+                if (G === g0) {
+                  G.flash = 0.25;
+                  sfx2("thunder", 0.5, ox);
+                  burst2(ox, oy, 10, "ember", { v: 1.5, vz: 3, dur: 1.2, sz: 0.07, col: "#aaf8ff" });
+                }
+              }, 350);
+            }
             G.flash = 0.45;
             sfx2("orbital", 1, p.tx);
             scar2("scorch", p.tx, p.ty, cd.rad);
@@ -11235,6 +11354,78 @@ var _a, _b, _c, _d;
   }, vfx2 = function(u, dt) {
     var _a2, _b2;
     const r = Math.random, az = u.air ? 0.55 : 0;
+    if (u.k === "goliat") {
+      const b = (u.ang || 0) + Math.PI;
+      for (const sd of [-0.35, 0.35]) if (r() < dt * (u.mv ? 7 : 3)) burst2(u.x + Math.cos(b + sd) * 1.15, u.y + Math.sin(b + sd) * 1.15, 1, "smoke2", { a: b, sp: 0.5, v: 0.9, vz: 1.6, dur: 1.6, sz: 0.36 });
+      if (u.mv) {
+        u.gk = (u.gk || 0) - dt;
+        if (u.gk <= 0) {
+          u.gk = 0.55;
+          sfx2("tracks", u.team ? 0.2 : 0.35, u.x);
+          shake2(0.6);
+        }
+        if (r() < dt * 12) {
+          const pa = (u.ang || 0) + Math.PI / 2 * (r() < 0.5 ? -1 : 1);
+          burst2(u.x + Math.cos(pa) * 0.85, u.y + Math.sin(pa) * 0.85, 1, "dust", { v: 0.6, dur: 0.9, sz: 0.35 });
+        }
+      }
+      if (r() < dt * 2) burst2(u.x + (r() - 0.5) * 1.2, u.y + (r() - 0.5) * 1.2, 1, "spark", { v: 0.3, dur: 0.5, sz: 0.06 });
+    } else if (u.k === "mecha") {
+      if (u.mv) {
+        u.ms2 = (u.ms2 || 0) - dt;
+        if (u.ms2 <= 0) {
+          u.ms2 = 0.45;
+          sfx2("mechstep1", u.team ? 0.25 : 0.45, u.x);
+          shake2(0.5);
+          const sd = (u.stp = !u.stp) ? 1 : -1, pa = (u.ang || 0) + Math.PI / 2 * sd;
+          burst2(u.x + Math.cos(pa) * 0.45, u.y + Math.sin(pa) * 0.45, 4, "dust", { v: 0.9, dur: 0.6, sz: 0.22 });
+          G.fx.push({ x: u.x + Math.cos(pa) * 0.45, y: u.y + Math.sin(pa) * 0.45, t: 0, dur: 0.35, k: "ring", r: 0.55, c: "#c9b48a" });
+        }
+      }
+      u.vs = (u.vs || 0) - dt;
+      if (u.vs <= 0) {
+        u.vs = 1.6 + r();
+        light2(u.x, u.y, 1.2, "#77ffff", 0.35, 0.35);
+      }
+      if (r() < dt * 3) burst2(u.x, u.y - 0.3, 1, "smoke2", { v: 0.4, vz: 1.5, dur: 0.9, sz: 0.12 });
+    } else if (u.k === "railgun") {
+      u.arc = (u.arc || 0) - dt;
+      if (u.arc <= 0) {
+        u.arc = 0.35 + r() * 0.6;
+        const a1 = r() * Math.PI * 2, rr = 0.5 + r() * 0.5;
+        G.fx.push({ x: u.x + Math.cos(a1) * rr, y: u.y + Math.sin(a1) * rr, t: 0, dur: 0.18, k: "ring", r: 0.25 + r() * 0.2, c: "#aaf8ff" });
+        burst2(u.x + Math.cos(a1) * rr, u.y + Math.sin(a1) * rr, 3, "spark", { v: 1.6, dur: 0.22, sz: 0.05, col: "#aaf8ff" });
+        if (r() < 0.5) sfx2("zap", u.team ? 0.12 : 0.22, u.x);
+      }
+      const ch = u.la != null ? Math.min(1, (G.t - u.la) / C.railgun.as) : 1;
+      if (ch > 0.75 && r() < dt * 10) {
+        const a1 = r() * Math.PI * 2;
+        burst2(u.x + Math.cos(a1) * 1.1, u.y + Math.sin(a1) * 1.1, 1, "spark", { a: a1 + Math.PI, sp: 0.1, v: 2.2, dur: 0.45, sz: 0.06, col: "#77ffff" });
+      }
+      if (ch > 0.9) {
+        u.cg = (u.cg || 0) - dt;
+        if (u.cg <= 0) {
+          u.cg = 0.3;
+          light2(u.x, u.y, 1.8, "#77ffff", 0.35, 0.3);
+        }
+      }
+    } else if (u.k === "nodriza") {
+      if (r() < dt * 5) {
+        const a1 = r() * Math.PI * 2;
+        burst2(u.x + Math.cos(a1) * 1.3, u.y + Math.sin(a1) * 1.3, 1, "dust", { a: a1, sp: 0.2, v: 1.4, dur: 0.7, sz: 0.3 });
+      }
+      u.nw = (u.nw || 0) - dt;
+      if (u.nw <= 0) {
+        u.nw = 0.9;
+        G.fx.push({ x: u.x, y: u.y, t: 0, dur: 0.8, k: "ring", r: 1.7, c: "#d8f0ff" });
+      }
+      u.nb = (u.nb || 0) - dt;
+      if (u.nb <= 0) {
+        u.nb = 1.1;
+        light2(u.x + Math.cos((u.ang || 0) + Math.PI) * 0.9, u.y - az, 1.2, "#ffc850", 0.35, 0.5);
+      }
+      if (r() < dt * 0.25) sfx2("carrier", u.team ? 0.1 : 0.18, u.x);
+    }
     if (RK[u.k] === "e" && !C[u.k].static) {
       if (r() < dt * 4) burst2(u.x + (r() - 0.5) * vr2(u) * 1.4, u.y - az + (r() - 0.3) * vr2(u), 1, "ember", { v: 0.25, vz: 1.8, dur: 1, sz: 0.06, col: "#c77dff" });
       if (u.mv && r() < dt * 6) burst2(u.x + (r() - 0.5) * 0.4, u.y + 0.15, 1, "spark", { v: 0.3, dur: 0.4, sz: 0.05, col: "#c77dff" });
@@ -13925,7 +14116,7 @@ var _a, _b, _c, _d;
   } catch (e) {
   }
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-  const THR = { rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
+  const THR = { zap: 0.06, mechstep1: 0.12, rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
   const MEL = [
     [76, -1, 74, -1, 72, -1, 69, -1, 72, -1, 74, 76, -1, -1, -1, -1],
     [77, -1, 76, -1, 74, -1, 72, -1, 74, -1, 72, 69, -1, -1, -1, -1],
