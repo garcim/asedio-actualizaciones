@@ -1,6 +1,6 @@
 {
- "versionCode": 109,
- "versionName": "11.4",
- "notas": "Modo de emergencia unas 4 veces más rápido (dibuja a media resolución). Arreglado el error que volvía a salir.",
+ "versionCode": 110,
+ "versionName": "11.5",
+ "notas": "Apertura de cofres más fluida en el modo de emergencia.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }

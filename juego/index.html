@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='11.4';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='11.5';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -14281,7 +14281,7 @@ var _a, _b, _c, _d, _e;
   }, pfInit2 = function(d) {
     const b = d.querySelector(".chpb"), f = d.querySelector(".chpf"), w = d.clientWidth, h = d.clientHeight;
     if (!b || !f || !w || !h) return 0;
-    const dp = GQS.lv >= 2 ? Math.min(1.25, devicePixelRatio || 1) : 1, W2 = Math.round(w * dp), H2 = Math.round(h * dp);
+    const dp = EMERG ? 0.5 : GQS.lv >= 2 ? Math.min(1.25, devicePixelRatio || 1) : 1, W2 = Math.round(w * dp), H2 = Math.round(h * dp);
     if (b.width !== W2 || b.height !== H2) {
       b.width = f.width = W2;
       b.height = f.height = H2;
@@ -14319,11 +14319,15 @@ var _a, _b, _c, _d, _e;
     }
     try {
       if (PF.gb && PF.W === d.clientWidth && PF.H === d.clientHeight || pfInit2(d)) {
+        if (EMERG && PF.lt && ts - PF.lt < 30) {
+          PF.raf = requestAnimationFrame(pfFrame2);
+          return;
+        }
         const dt = Math.min(0.05, Math.max(0, (ts - (PF.lt || ts)) / 1e3));
         PF.lt = ts;
         PF.t += dt;
         pfAmb2(d, dt);
-        chTilt2(d, dt);
+        if (!EMERG) chTilt2(d, dt);
         for (const e of PF.E) {
           e.t += dt;
           e.fn(e, dt, Math.min(1, e.t / e.d));
@@ -19723,7 +19727,7 @@ var _a, _b, _c, _d, _e;
   const PFA = { n: ["#e8d8b0", "#c8b890"], p: ["#dfe8ff", "#ffffff"], o: ["#ffd84a", "#fff0a0"], e: ["#c77dff", "#e8c8ff"], l: ["#ff9a2e", "#ffd84a", "#ff5a1e"], m: ["#d8e0b0", "#ffd84a"], g: ["#5cf0ff", "#ff8ae8", "#e8fdff"] };
   const CRKP = CRK.map((s) => s.match(/M([\d.]+) ([\d.]+)/).slice(1).map(Number));
   const pR = (a, b) => a + Math.random() * (b - a), pK = (a) => a[Math.random() * a.length | 0], pfH = (c) => c && c.length === 4 ? "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c;
-  const pfQ = () => GQS.lv >= 1 ? 1 : 0.7, pfOn = () => {
+  const pfQ = () => EMERG ? 0.3 : GQS.lv >= 1 ? 1 : 0.7, pfOn = () => {
     const d = $("chov");
     return !!d && !d.hidden;
   }, pW = () => PF.W || innerWidth, pH = () => PF.H || innerHeight;
