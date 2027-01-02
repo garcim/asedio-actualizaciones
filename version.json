@@ -1,6 +1,6 @@
 {
- "versionCode": 100,
- "versionName": "10.5",
- "notas": "El juego usa su propio tamaño de letra y ya no se corta con la letra grande del móvil",
+ "versionCode": 101,
+ "versionName": "10.6",
+ "notas": "Arreglo: la app volvía a cerrarse al abrir",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
