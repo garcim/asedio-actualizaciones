@@ -1,6 +1,6 @@
 {
- "versionCode": 115,
- "versionName": "12.0",
- "notas": "Versión 12.0: todas las cartas y unidades con un diseño 3D más bonito: sombras suaves entre piezas, desgaste y brillo en los bordes. Si tienes la 10.8 o anterior y el botón Actualizar no funciona, descarga la app desde la web: https://garcim.github.io/asedio-actualizaciones/",
+ "versionCode": 116,
+ "versionName": "12.1",
+ "notas": "Versión 12.1: las unidades tienen mucho más detalle: remaches, orugas con rueda dentada, ruedas con dibujo, caras más expresivas y más equipo en los soldados. Si tienes la 10.8 o anterior y el botón Actualizar no funciona, descarga la app desde la web: https://garcim.github.io/asedio-actualizaciones/",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
