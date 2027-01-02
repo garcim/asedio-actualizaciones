@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='10.7';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='10.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4206,12 +4206,7 @@ footer {
 }
 body.home #app > header,
 body.home #app > footer {
-  visibility: hidden;
-}
-body.home #start {
-  position: fixed;
-  padding-top: calc(8px + env(safe-area-inset-top));
-  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  display: none;
 }
 body.chon #app > header,
 body.chon #app > footer,
@@ -18820,14 +18815,11 @@ var _a, _b, _c, _d, _e;
     const f = fixPos2(k, p.x, p.y - off);
     f.in = true;
     return f;
-  }, fit2 = function(_, ro) {
+  }, fit2 = function() {
     var _a2;
     const a = $("arena"), w = a.clientWidth - 12, h = a.clientHeight - 12;
-    if (ro && (w <= 0 || h <= 0)) return;
-    const S1 = Math.max(4, Math.min(w / W, h / H)), D1 = Math.min(window.devicePixelRatio || 1, (_a2 = [1.25, 1.75, 3][GQS.lv]) != null ? _a2 : 3);
-    if (ro && Math.abs(S1 - S) < 0.01 && D1 === DPR && cv.width === Math.round(W * S1 * D1)) return;
-    S = S1;
-    DPR = D1;
+    S = Math.max(4, Math.min(w / W, h / H));
+    DPR = Math.min(window.devicePixelRatio || 1, (_a2 = [1.25, 1.75, 3][GQS.lv]) != null ? _a2 : 3);
     cv.style.width = W * S + "px";
     cv.style.height = H * S + "px";
     cv.width = Math.round(W * S * DPR);
@@ -20117,7 +20109,7 @@ var _a, _b, _c, _d, _e;
       setTimeout(() => G.ghost = null, 400);
     } else G.ghost = null;
   });
-  if (window.ResizeObserver) new ResizeObserver(() => fit2(0, 1)).observe($("arena"));
+  if (window.ResizeObserver) new ResizeObserver(fit2).observe($("arena"));
   else addEventListener("resize", () => setTimeout(fit2, 50));
   cv.addEventListener("contextlost", () => {
     if (GQS.lv > 0) {

@@ -1,6 +1,6 @@
 {
- "versionCode": 102,
- "versionName": "10.7",
- "notas": "Arreglado el parpadeo sin fin de la portada",
+ "versionCode": 103,
+ "versionName": "10.8",
+ "notas": "Vuelta a la versión que funcionaba",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
