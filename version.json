@@ -1,6 +1,6 @@
 {
- "versionCode": 101,
- "versionName": "10.6",
- "notas": "Arreglo: la app volvía a cerrarse al abrir",
+ "versionCode": 102,
+ "versionName": "10.7",
+ "notas": "Arreglado el parpadeo sin fin de la portada",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
