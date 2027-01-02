@@ -1,6 +1,6 @@
 {
- "versionCode": 117,
- "versionName": "12.2",
- "notas": "Versión 12.2: el texto LEGENDARIA de las cartas ya cabe bien aunque el móvil tenga la letra grande. Si tienes la 10.8 o anterior y el botón Actualizar no funciona, descarga la app desde la web: https://garcim.github.io/asedio-actualizaciones/",
+ "versionCode": 118,
+ "versionName": "12.3",
+ "notas": "Novedades de la 12.3: portada nueva al abrir el juego con Jugar, Tienda y Créditos. La batalla se ve más nítida en todos los móviles, y en tabletas y ordenadores el juego sale centrado y sin estirar. Si tienes la 10.8 o anterior y el botón Actualizar no funciona, descarga la app desde la web: https://garcim.github.io/asedio-actualizaciones/",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
