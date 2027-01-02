@@ -1,6 +1,6 @@
 {
- "versionCode": 110,
- "versionName": "11.5",
- "notas": "Apertura de cofres más fluida en el modo de emergencia.",
+ "versionCode": 111,
+ "versionName": "11.6",
+ "notas": "Apoyo al juego renovado: donativos de 2, 5 o 10 € con premios de agradecimiento (cofres, Pase de élite, torres exclusivas e insignia de colaborador).",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }

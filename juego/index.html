@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='11.5';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='11.6';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -7795,6 +7795,73 @@ body.chon #end {
   font-weight: 900;
   color: #5cff8a;
 }
+.ortg {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #1a1204;
+  background: #ffd84a;
+  border-radius: 6px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.orx2 {
+  grid-column: 1/-1;
+  text-align: center;
+  font-weight: 900;
+  font-size: 13.5px;
+  color: #5cff8a;
+  background: rgba(10, 42, 20, .533);
+  border: 1px dashed #5cff8a88;
+  border-radius: 10px;
+  padding: 6px;
+}
+.apbar {
+  grid-column: 1/-1;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #ffe9c8;
+  background: linear-gradient(rgba(58, 26, 42, .8), rgba(26, 10, 20, .8));
+  border: 1px solid #ff6b9a88;
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+.apbar .apnv {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #ffd84a;
+}
+.apbar .apnv span {
+  color: #ffb8cc;
+}
+.apbf {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .4);
+  overflow: hidden;
+}
+.apbf u {
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      #ff6b9a,
+      #ffd84a);
+}
+.apam {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+.apam a {
+  flex: 1;
+  text-align: center;
+  padding: 9px 0;
+  font-size: 16px;
+}
 .orodd {
   margin-top: 2px;
   padding: 3px 7px !important;
@@ -7877,10 +7944,11 @@ body.chon #end {
     <div class="stabs mtabs"><button data-m="dia" class="on">📋 Diarias</button><button data-m="lg">🏅 Logros</button></div>
     <div id="msnext"></div><div id="mslist"></div></div>
   <div class="ov" id="apoyo" hidden><div class="rwbox"><button class="apx" id="apclose" aria-label="Cerrar">✕</button><h2>💛 Apoya el juego</h2>
-    <p>El juego es gratis y sin anuncios. Si te gusta, puedes apoyarlo con un donativo voluntario por PayPal. <b>No da ventajas en las partidas.</b></p>
-    <a class="btn appp" id="appay" href="#" target="_blank" rel="noopener">Donar con PayPal</a>
+    <p>Bastión de Acero lo hace <b>una sola persona</b>, gratis y sin anuncios. Cada donativo ayuda a que el juego siga creciendo: cartas nuevas, campaña y mejoras. Es voluntario, por PayPal.</p>
+    <div class="apam"><a class="btn appp" data-am="2" href="#" target="_blank" rel="noopener">2 €</a><a class="btn appp" data-am="5" href="#" target="_blank" rel="noopener">5 €</a><a class="btn appp" data-am="10" href="#" target="_blank" rel="noopener">10 €</a></div>
+    <a class="btn2" id="appay" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Otra cantidad</a>
     <div class="apmail">PayPal: <span id="apmail"></span><button class="btn2" id="apcopy">Copiar</button></div>
-    <div class="apgift">🎁 Agradecimiento: torres <b>Fuerte del aliado</b> e insignia 💛 junto a tu nivel</div>
+    <div class="apgift" id="apgift"></div>
     <div class="apkid">Si eres menor de edad, pide permiso a un adulto.</div>
     <button class="btn2" id="apdone">Ya he apoyado</button></div></div>
   <div class="ov" id="campov" hidden>
@@ -11516,7 +11584,7 @@ var _a, _b, _c, _d, _e;
     const L = plv(), M = rwM();
     xp = xs;
     const lf = L >= LVM ? 1 : (x - lvNeed(L)) / (lvNeed(L + 1) - lvNeed(L));
-    return `<div class="lvb"><small>NV</small>${L}${TI.don ? '<i class="donh">\u{1F49B}</i>' : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}${RKSAFE.includes(i) && i ? ' <i class="rksf" title="Rango protegido">\u{1F6E1}\uFE0F</i>' : ""}<span class="rkb"><u style="width:${Math.round(f * 100)}%"></u></span></div><div class="rs"><span class="rm">premios \xD7${M.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
+    return `<div class="lvb"><small>NV</small>${L}${apIc2() ? '<i class="donh">' + apIc2() + "</i>" : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}${RKSAFE.includes(i) && i ? ' <i class="rksf" title="Rango protegido">\u{1F6E1}\uFE0F</i>' : ""}<span class="rkb"><u style="width:${Math.round(f * 100)}%"></u></span></div><div class="rs"><span class="rm">premios \xD7${M.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
   }, cat2 = function(k) {
     const d = C[k];
     return d.cap ? "cap" : d.spell ? "spell" : d.static || d.mine ? "def" : d.air ? "air" : /^(tanque|jeep|artilleria|antiaereo|blindado|cohetes|pesado)$/.test(k) ? "veh" : "inf";
@@ -16157,11 +16225,14 @@ var _a, _b, _c, _d, _e;
   }, apOpen2 = function() {
     audio2();
     $("appay").href = PPU;
+    for (const a2 of document.querySelectorAll("#apoyo [data-am]")) a2.href = PPU + "&amount=" + a2.dataset.am;
     $("apmail").textContent = PPM;
-    const b = $("apdone");
+    const n = apN2(), a = apT2(), nx = [1, 3, 6].find((x) => x > n);
+    $("apgift").innerHTML = (a ? `<b>${a[1]} ${a[2]}</b> \xB7 has ayudado ${n} ${n === 1 ? "vez" : "veces"}<br>` : "") + (TI.don ? "\u{1F381} Cada nuevo apoyo (uno cada 30 d\xEDas): <b>Cofre \xE9pico</b> y tus cofres en espera se abren ya" : "\u{1F381} Agradecimiento: torres <b>Fuerte del aliado</b>, insignia \u{1F49B}, un <b>Cofre legendario</b> y el <b>Pase de \xE9lite</b>") + (nx === 3 || n < 3 ? "<br>\u{1F451} A los 3 apoyos: torres <b>Fortaleza del mecenas</b>" : "");
+    const b = $("apdone"), ok = apLibre();
     b.dataset.ok = "";
-    b.disabled = !!TI.don;
-    b.textContent = TI.don ? "\u{1F49B} \xA1Gracias por tu apoyo!" : "Ya he apoyado";
+    b.disabled = !ok;
+    b.textContent = ok ? TI.don ? "He vuelto a apoyar" : "Ya he apoyado" : "\u{1F49B} \xA1Gracias! Otro apoyo a partir del " + new Date((TI.dont || 0) + AP_ESPERA).toLocaleDateString("es-ES");
     $("apoyo").hidden = false;
     sfx2("tick");
   }, campNiv2 = function(n) {
@@ -19035,7 +19106,7 @@ var _a, _b, _c, _d, _e;
         if (v.go && !PLAY && !own) continue;
         const d = document.createElement("div");
         d.className = "it";
-        d.innerHTML = `<canvas class="skp" width="160" height="120"></canvas><div class="tx"><div class="t1">${v.n}</div><div class="t2">${v.d2}</div><button data-buy="t:${k}" class="${own ? "own" : ""}" ${on || !own && !v.dn && (v.go || v.rk || v.bp || v.tc || v.mc || pts < v.c) ? "disabled" : ""}>${on ? "En uso" : own ? "Usar" : v.dn ? "\u{1F49B} Apoyar" : v.go ? "\u{1FA99} Tienda de oro" : v.gx ? "\u{1F512} Gigacofre" : v.mc ? "\u{1F512} Arsenal" : v.tc ? "\u{1F512} Copa de Oro" : v.bp ? "\u{1F512} Pase nv" + v.bp : v.rk ? "\u{1F512} " + RANGOS[v.rk][0] : "Comprar \u2605" + v.c}</button></div>`;
+        d.innerHTML = `<canvas class="skp" width="160" height="120"></canvas><div class="tx"><div class="t1">${v.n}</div><div class="t2">${v.d2}</div><button data-buy="t:${k}" class="${own ? "own" : ""}" ${on || !own && !v.dn && (v.go || v.rk || v.bp || v.tc || v.mc || pts < v.c) ? "disabled" : ""}>${on ? "En uso" : own ? "Usar" : v.dn > 1 ? "\u{1F3C5} " + v.dn + " apoyos" : v.dn ? "\u{1F49B} Apoyar" : v.go ? "\u{1FA99} Tienda de oro" : v.gx ? "\u{1F512} Gigacofre" : v.mc ? "\u{1F512} Arsenal" : v.tc ? "\u{1F512} Copa de Oro" : v.bp ? "\u{1F512} Pase nv" + v.bp : v.rk ? "\u{1F512} " + RANGOS[v.rk][0] : "Comprar \u2605" + v.c}</button></div>`;
         L.appendChild(d);
         const cv2 = d.firstChild, g = cv2.getContext("2d");
         if (!READY) continue;
@@ -19158,6 +19229,35 @@ var _a, _b, _c, _d, _e;
         L.appendChild(d);
       }
     }
+  }, apL2 = function() {
+    return [[6, "\u{1F451}", "Mecenas"], [3, "\u{1F3C5}", "Benefactor"], [1, "\u{1F49B}", "Aliado"]];
+  }, apN2 = function() {
+    return Math.max(TI.apN || 0, TI.don ? 1 : 0);
+  }, apT2 = function() {
+    const n = apN2();
+    return apL2().find((a) => n >= a[0]);
+  }, apIc2 = function() {
+    const a = apT2();
+    return a ? a[1] : "";
+  }, apSube2 = function(out, n0) {
+    const a0 = apL2().find((a2) => n0 >= a2[0]);
+    TI.apN = n0 + 1;
+    const a = apT2();
+    if (a && (!a0 || a[0] !== a0[0])) out.push([a[1], "\xA1Ahora eres " + a[2] + "! (insignia junto a tu nivel)"]);
+    if (TI.apN >= 3 && !TI.tskins.includes("mecenas")) {
+      TI.tskins.push("mecenas");
+      out.push(["\u{1F451}", "Torres exclusivas: Fortaleza del mecenas"]);
+    }
+    out.push(["\u{1F49B}", "\xA1Gracias! Con tu ayuda el juego sigue creciendo."]);
+  }, apBar2 = function(L) {
+    const n = apN2(), nx = [1, 3, 6].find((x) => x > n), a = apT2(), d = document.createElement("div");
+    d.className = "apbar";
+    d.innerHTML = `<div>${apMsg}</div><div class="apnv">${a ? `<b>${a[1]} ${a[2]}</b> \xB7 has ayudado ${n} ${n === 1 ? "vez" : "veces"}` : "Todav\xEDa no has apoyado el juego"}${nx ? ` \xB7 <span>siguiente: ${apL2().find((x) => x[0] === nx)[1]} a los ${nx}${nx === 3 ? " (torres del mecenas)" : ""}</span>` : " \xB7 \xA1gracias de coraz\xF3n!"}</div>${nx ? `<i class="apbf"><u style="width:${Math.round(n / nx * 100)}%"></u></i>` : ""}`;
+    L.appendChild(d);
+  }, chYa2 = function() {
+    for (const c of TI.ch || []) if (c) c.end = Date.now() - 1;
+    saveTI2();
+    renderChests2();
   }, apGo2 = function() {
     if (!PLAY) return apOpen2();
     audio2();
@@ -19174,7 +19274,7 @@ var _a, _b, _c, _d, _e;
       if (a) a.scrollIntoView({ block: "center", behavior: "smooth" });
     }, 80);
   }, oroGive2 = function(id2, restore) {
-    const P = ORO_P[id2], out = [];
+    const P = ORO_P[id2], out = [], n0 = apN2();
     TI.oro = TI.oro || 0;
     if (id2 === "pack_inicio") {
       if (!TI.tskins.includes("pionero")) TI.tskins.push("pionero");
@@ -19189,8 +19289,13 @@ var _a, _b, _c, _d, _e;
       TI.pini = 1;
     } else {
       if (P.oro) {
-        TI.oro += P.oro;
-        out.push(["\u{1FA99}", P.oro + " lingotes"]);
+        let o = P.oro;
+        if (!P.ap && !TI.p1 && !restore) {
+          TI.p1 = 1;
+          o *= 2;
+        }
+        TI.oro += o;
+        out.push(["\u{1FA99}", o + " lingotes" + (o > P.oro ? " (\xA1dobles por ser tu primera compra!)" : "")]);
       }
       if (P.ap) {
         TI.don = (TI.don || 0) + 1;
@@ -19199,6 +19304,7 @@ var _a, _b, _c, _d, _e;
         out.push(["\u{1F49B}", "\xA1Muchas gracias por apoyar el juego!"]);
       }
     }
+    if (!restore) apSube2(out, n0);
     saveTI2();
     if (restore) return;
     popShow2(P.ap ? "\xA1Gracias por tu apoyo!" : "\xA1Compra completada!", `<div class="bpbig">${P.ic}</div>`, out);
@@ -19232,6 +19338,8 @@ var _a, _b, _c, _d, _e;
     if (!g || TI.oro < g.c) return;
     if (g.t && TI.tskins.includes(g.t)) return;
     if (g.pase && bp().el) return;
+    if (g.ya && !chWait()) return;
+    if (g.rap && chRap()) return;
     TI.oro -= g.c;
     sfx2("coin", 0.8);
     if (g.ch) {
@@ -19239,6 +19347,14 @@ var _a, _b, _c, _d, _e;
       renderShop2();
       chOpenT2(g.ch);
       return;
+    }
+    if (g.ya) {
+      chYa2();
+      popShow2("\xA1Cofres listos!", '<div class="bpbig">\u26A1</div>', [["\u{1F4E6}", "Todos tus cofres se pueden abrir ya"]]);
+    }
+    if (g.rap) {
+      TI.rap = Date.now() + 7 * 864e5;
+      popShow2("\xA1Desbloqueo r\xE1pido!", '<div class="bpbig">\u23E9</div>', [["\u23F1", "Durante 7 d\xEDas los cofres tardan la mitad en abrirse"]]);
     }
     if (g.p) {
       pts += g.p;
@@ -19275,15 +19391,22 @@ var _a, _b, _c, _d, _e;
       L.appendChild(d);
       return d;
     };
+    apBar2(L);
     if (!TI.pini) {
       hd("\u{1F381} Oferta de bienvenida");
       const P = ORO_P.pack_inicio;
       it(P.ic, P.n, P.d, `<button data-buy="pp:pack_inicio" class="upfree">${pr("pack_inicio")}</button>`, "big");
     }
     hd("\u{1FA99} Comprar lingotes");
+    if (!TI.p1) {
+      const d = document.createElement("div");
+      d.className = "orx2";
+      d.textContent = "\u{1F389} \xA1Tu primera compra de lingotes vale el doble!";
+      L.appendChild(d);
+    }
     for (const id2 of ["oro_100", "oro_550", "oro_1200", "oro_2600"]) {
-      const P = ORO_P[id2];
-      it(P.ic, P.n, `<b style="color:#ffd84a">${P.oro} \u{1FA99}</b>${P.x ? ' <span class="orx">' + P.x + "</span>" : ""}`, `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
+      const P = ORO_P[id2], tg = { oro_1200: "\u2B50 M\xE1s popular", oro_2600: "\u{1F48E} Mejor precio" }[id2];
+      it(P.ic, P.n + (tg ? ` <span class="ortg">${tg}</span>` : ""), `<b style="color:#ffd84a">${TI.p1 ? P.oro : "<s>" + P.oro + "</s> " + P.oro * 2} \u{1FA99}</b>${P.x ? ' <span class="orx">' + P.x + "</span>" : ""}`, `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
     hd("\u{1F4E6} Cofres");
     for (const id2 of ["ch_e", "ch_l", "ch_m", "ch_g"]) {
@@ -19297,10 +19420,19 @@ var _a, _b, _c, _d, _e;
     }
     {
       const g = ORO_G.pase, el3 = bp().el;
-      it("\u{1F451}", "Pase de \xE9lite", el3 ? "Ya est\xE1 activo" : "Tambi\xE9n se consigue con \u2605" + BPC, `<button data-buy="og:pase" ${el3 || o < g.c ? "disabled" : ""}>${el3 ? "Activo" : "\u{1FA99} " + g.c}</button>`);
+      it("\u{1F451}", 'Pase de \xE9lite <span class="ortg">\u{1F451} Recomendado</span>', el3 ? "Ya est\xE1 activo" : "Premios de \xE9lite en los 20 niveles del pase. Tambi\xE9n se consigue con \u2605" + BPC, `<button data-buy="og:pase" ${el3 || o < g.c ? "disabled" : ""}>${el3 ? "Activo" : "\u{1FA99} " + g.c}</button>`, el3 ? "" : "big");
+    }
+    hd("\u26A1 Sin esperas");
+    {
+      const g = ORO_G.ya, w = chWait();
+      it("\u26A1", "Abrir todos los cofres ya", w ? `Tienes ${w} ${w === 1 ? "cofre" : "cofres"} esperando` : "No tienes cofres esperando", `<button data-buy="og:ya" ${!w || o < g.c ? "disabled" : ""}>\u{1FA99} ${g.c}</button>`);
+    }
+    {
+      const g = ORO_G.rap, on = chRap();
+      it("\u23E9", "Desbloqueo r\xE1pido (7 d\xEDas)", on ? "Activo hasta el " + new Date(TI.rap).toLocaleDateString("es-ES") : "Los cofres tardan la mitad en abrirse", `<button data-buy="og:rap" ${on || o < g.c ? "disabled" : ""}>${on ? "Activo" : "\u{1FA99} " + g.c}</button>`);
     }
     hd("\u{1F3F0} Torres exclusivas");
-    for (const id2 of ["t_obsidiana", "t_esmeralda"]) {
+    for (const id2 of ["t_obsidiana", "t_esmeralda", "t_glaciar"]) {
       const g = ORO_G[id2], v = TSK[g.t], own = TI.tskins.includes(g.t);
       it(v.em, v.n, v.d2, `<button data-buy="og:${id2}" ${own || o < g.c ? "disabled" : ""}>${own ? "Tuya (c\xE1mbiala en Torres)" : "\u{1FA99} " + g.c}</button>`);
     }
@@ -19316,7 +19448,7 @@ var _a, _b, _c, _d, _e;
       it(P.ic, P.n, "+ " + P.oro + " \u{1FA99} de regalo", `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apL = apL2, apN = apN2, apT = apT2, apIc = apIc2, apSube = apSube2, apBar = apBar2, chYa = chYa2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
   const FASE = (t) => {
     try {
       if (window.Nativo && Nativo.fase) Nativo.fase(String(t));
@@ -19473,6 +19605,8 @@ var _a, _b, _c, _d, _e;
     honor: { n: "Basti\xF3n de honor", c: 0, rk: 7, d2: "Exclusivo del rango Coronel.", w: ["#24345a", "#1a2848", "#24345a", "#34487a", "#101a30"], rim: ["#ffe9a0", "#c8961c", "#1a2848"], deck: ["#e8eefa", "#8a9ac0", "#34487a88"], st: "#1a2848", haz: ["#f2c43c", "#101a30"], pit: ["#101a30", "#24345a", "#f2c43c"], bag: ["#4a5c8a", "#34487a"], br: 0.03, bl: "#f2c43c66", em: "\u272A" },
     pionero: { n: "Fuerte pionero", c: 0, go: 1, d2: "Exclusivo del Pack de inicio.", w: ["#5a3a24", "#462c1a", "#5e3e26", "#7a5234", "#2a1a0e"], rim: ["#ffd08a", "#c8823a", "#462c1a"], deck: ["#f0d8b0", "#b88a5a", "#7a523488"], st: "#462c1a", haz: ["#ff8a3a", "#2a1a0e"], pit: ["#2a1a0e", "#5a3a24", "#ffb050"], bag: ["#c8823a", "#8a5a2a"], br: 0.03, bl: "#ffe0b088", em: "\u272A" },
     obsidiana: { n: "Basti\xF3n de obsidiana", c: 0, go: 1, d2: "Roca negra pulida con runas violeta.", w: ["#1c1826", "#141020", "#201a2c", "#2e2640", "#08060e"], rim: ["#c89cff", "#6a3ac0", "#141020"], deck: ["#3a3050", "#221a34", "#9a5cff66"], st: "#141020", haz: ["#b07aff", "#08060e"], pit: ["#08060e", "#2e2640", "#b07aff"], bag: ["#6a3ac0", "#3a1a70"], br: 0.03, bl: "#d8b8ff88", em: "\u2726" },
+    mecenas: { n: "Fortaleza del mecenas", c: 0, dn: 3, d2: "Agradecimiento por apoyar el juego 3 veces.", w: ["#f2d27a", "#d8b458", "#f0cc6e", "#fff0b8", "#9a7a2a"], rim: ["#fff6d0", "#ffd84a", "#8a6a10"], deck: ["#fffbe8", "#f2d27a", "#c8a04088"], st: "#8a6a10", haz: ["#ff4a6a", "#4a3008"], pit: ["#4a3008", "#d8b458", "#ffec9a"], bag: ["#e8c870", "#b89040"], br: 0.04, bl: "#fff0a088", em: "\u{1F451}" },
+    glaciar: { n: "Ciudadela de hielo", c: 0, go: 1, d2: "Hielo azul con escarcha brillante.", w: ["#cfeaf8", "#a8d4ee", "#c4e4f6", "#eef8ff", "#5a8ab0"], rim: ["#ffffff", "#7ac8f0", "#2a5a80"], deck: ["#f4fbff", "#bfe0f4", "#7ab8e088"], st: "#2a5a80", haz: ["#4ad0ff", "#10304a"], pit: ["#10304a", "#a8d4ee", "#8ae8ff"], bag: ["#b8dcf0", "#88b8d8"], br: 0.03, bl: "#d8f4ff88", em: "\u2744" },
     esmeralda: { n: "Fortaleza esmeralda", c: 0, go: 1, d2: "Muros de jade con remates dorados.", w: ["#0e5a3a", "#0a4a2e", "#10603e", "#1a8a58", "#04301c"], rim: ["#ffe9a0", "#c8961c", "#0a4a2e"], deck: ["#c8f4dc", "#5ac890", "#1a8a5888"], st: "#0a4a2e", haz: ["#ffd84a", "#04301c"], pit: ["#04301c", "#10603e", "#5cffa8"], bag: ["#1a8a58", "#0a4a2e"], br: 0.03, bl: "#c8ffe088", em: "\u2756" },
     oro: { n: "Fortaleza dorada", c: 2e3, d2: "Solo para leyendas.", w: ["#8a6010", "#6a4808", "#8a6010", "#b8860b", "#4a3005"], rim: ["#ffe9a0", "#c8961c", "#6a4808"], deck: ["#fff6cf", "#e8c050", "#b8860b88"], st: "#8a6010", haz: ["#fff2b0", "#8a6010"], pit: ["#4a3005", "#8a6010", "#f2c43c"], bag: ["#f2c43c", "#c8961c"], br: 0.03, bl: "#fff6cf88", em: "\u265B", fx: "oro" },
     giga: { n: "Basti\xF3n de cristal", c: 0, mc: 1, gx: 1, d2: "Exclusivo del Gigacofre del Estado Mayor.", w: ["#bfeefa", "#8ad8ee", "#bfeefa", "#e8fdff", "#3a7a94"], rim: ["#ff8ae8", "#c04ab0", "#5ab8d8"], deck: ["#f4feff", "#a8e4f4", "#5ab8d888"], st: "#3a7a94", haz: ["#ff8ae8", "#0c3a5a"], pit: ["#0c3a5a", "#5ab8d8", "#ff3bd0"], bag: ["#8ad8ee", "#5ab8d8"], br: 0.02, bl: "#5cf0ff66", em: "\u25C6" },
@@ -19897,6 +20031,7 @@ var _a, _b, _c, _d, _e;
   const GQN = ["B\xE1sica", "Alta", "Ultra"];
   const gqTxt = () => GQS.lock ? GQN[GQS.lv] : "Auto \xB7 " + GQN[GQS.lv];
   const PPM = "mangarde@hotmail.es", PPU = "https://www.paypal.com/donate/?business=" + encodeURIComponent(PPM) + "&no_recurring=0&item_name=" + encodeURIComponent("Apoyo a Basti\xF3n de Acero") + "&currency_code=EUR";
+  const AP_ESPERA = 30 * 864e5, apLibre = () => !TI.don || Date.now() - (TI.dont || 0) >= AP_ESPERA;
   $("apoyob").onclick = () => apGo2();
   $("apoyos").onclick = () => apGo2();
   $("apclose").onclick = () => {
@@ -19904,6 +20039,7 @@ var _a, _b, _c, _d, _e;
     if (!$("shop").hidden) renderShop2();
   };
   $("appay").onclick = () => sfx2("coin", 0.5);
+  for (const a of document.querySelectorAll("#apoyo [data-am]")) a.onclick = () => sfx2("coin", 0.5);
   $("apcopy").onclick = () => {
     const b = $("apcopy"), ok = () => {
       b.textContent = "\xA1Copiado!";
@@ -19933,19 +20069,45 @@ var _a, _b, _c, _d, _e;
   };
   $("apdone").onclick = () => {
     const b = $("apdone");
-    if (TI.don) return;
+    if (!apLibre()) return;
     if (!b.dataset.ok) {
       b.dataset.ok = 1;
       b.textContent = "Toca otra vez para confirmar";
       sfx2("tick");
       return;
     }
+    const out = [], pri = !TI.don, n0 = apN2();
     TI.don = 1;
-    if (!TI.tskins.includes("aliado")) TI.tskins.push("aliado");
+    TI.dont = Date.now();
+    if (pri) {
+      if (!TI.tskins.includes("aliado")) TI.tskins.push("aliado");
+      out.push(["\u{1F3F0}", "Torres: " + TSK.aliado.n]);
+      BPQ.push("l");
+      out.push([CHI.l, "Cofre legendario (se abre ahora)"]);
+      if (!bp().el) {
+        bp().el = 1;
+        out.push(["\u{1F451}", "Pase de \xE9lite activado"]);
+        try {
+          rwBadge2();
+        } catch (e) {
+        }
+      }
+    } else {
+      const w = chWait();
+      if (w) {
+        chYa2();
+        out.push(["\u26A1", w + (w === 1 ? " cofre listo" : " cofres listos") + " para abrir"]);
+      }
+      BPQ.push("e");
+      out.push([CHI.e, "Cofre \xE9pico (se abre ahora)"]);
+    }
+    apSube2(out, n0);
     saveTI2();
     $("apoyo").hidden = true;
     if (!$("shop").hidden) renderShop2();
-    popShow2("\xA1Gracias por tu apoyo!", '<div class="bpbig">\u{1F49B}</div>', [["\u{1F3F0}", "Torres: " + TSK.aliado.n], ["\u{1F49B}", "Insignia de aliado junto a tu nivel"]]);
+    renderDifs2();
+    popShow2("\xA1Gracias por tu apoyo!", '<div class="bpbig">\u{1F49B}</div>', out);
+    sfx2("legend", 0.6);
   };
   const CBIO = [
     [20, "bosque"],
@@ -20452,7 +20614,7 @@ var _a, _b, _c, _d, _e;
   $("chun").onclick = () => {
     const i = +$("chask").dataset.i, c = TI.ch[i];
     if (!c || c.end) return;
-    c.end = Date.now() + CHT[c.t].min * 6e4;
+    c.end = Date.now() + CHT[c.t].min * 6e4 * (chRap() ? 0.5 : 1);
     saveTI2();
     renderChests2();
     $("chask").hidden = true;
@@ -20702,8 +20864,14 @@ var _a, _b, _c, _d, _e;
     pt_5: { c: 250, p: 5e3 },
     pase: { c: 350, pase: 1 },
     t_obsidiana: { c: 500, t: "obsidiana" },
-    t_esmeralda: { c: 500, t: "esmeralda" }
+    t_esmeralda: { c: 500, t: "esmeralda" },
+    t_glaciar: { c: 500, t: "glaciar" },
+    ya: { c: 50, ya: 1 },
+    rap: { c: 150, rap: 1 }
   };
+  const apMsg = "\u{1F49B} Basti\xF3n de Acero lo hace una sola persona, sin anuncios. Cada compra ayuda a que el juego siga creciendo.";
+  const chWait = () => (TI.ch || []).filter((c) => c && !(c.end && c.end <= Date.now())).length;
+  const chRap = () => (TI.rap || 0) > Date.now();
   let PLP = {};
   window.playProductos = (l) => {
     try {
