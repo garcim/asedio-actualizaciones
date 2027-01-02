@@ -1,6 +1,6 @@
 {
- "versionCode": 112,
- "versionName": "11.7",
- "notas": "Versión 11.7: en el modo de emergencia ya se desliza bien hacia arriba y hacia abajo (el dedo va 1:1 y el deslizamiento llega más lejos). Menús más ligeros: la tienda, la baraja, la ruta, el pase y las misiones ya no redibujan la batalla de debajo. Si tu app es la 10.8 o anterior y el botón Actualizar no funciona, descárgala desde https://garcim.github.io/asedio-actualizaciones/",
+ "versionCode": 113,
+ "versionName": "11.8",
+ "notas": "Versión 11.8: en el modo de emergencia, al deslizar por la tienda, la baraja y los demás menús la pantalla se dibuja mucho más ligera mientras se mueve y vuelve a verse nítida al parar. Si tu app es la 10.8 o anterior y el botón Actualizar no funciona, descárgala desde https://garcim.github.io/asedio-actualizaciones/",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
