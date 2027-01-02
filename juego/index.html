@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='11.6';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='11.7';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4251,6 +4251,32 @@ body.chon #mis,
 body.chon #campov,
 body.chon #end {
   visibility: hidden;
+}
+body.ovon #app > header,
+body.ovon #app > footer,
+body.ovon #c {
+  visibility: hidden;
+}
+body.emerg #shop,
+body.emerg #deckov {
+  background: #1d2410;
+}
+body.emerg #route,
+body.emerg #pass,
+body.emerg #mis,
+body.emerg #campov,
+body.emerg #start,
+body.emerg #end {
+  background: #1a200d;
+}
+body.emerg .card::after,
+body.emerg .card::before,
+body.emerg .card .rv,
+body.emerg .card .lp,
+body.emerg .card .ep,
+body.emerg .card .lx,
+body.emerg .card .ex {
+  display: none !important;
 }
 @keyframes chfl {
   0% {
@@ -19009,7 +19035,7 @@ var _a, _b, _c, _d, _e;
         step2(dt * tsc);
         perf2(raw);
       }
-      if (G.run || !document.body.classList.contains("chon")) {
+      if (G.run && !G.over || !(OVON || EMERG && ENDON || document.body.classList.contains("chon"))) {
         if (G.run ? !EMERG || ts - HDT >= 30 : !BG || (HOME ? !LITE && ts - HDT > 400 : !EMERG || ts - HDT > 500)) {
           HDT = ts;
           draw2();
@@ -19887,6 +19913,19 @@ var _a, _b, _c, _d, _e;
     if (!d || !window.MutationObserver) return;
     const u = () => document.body.classList.toggle("chon", !d.hidden);
     new MutationObserver(u).observe(d, { attributes: true, attributeFilter: ["hidden"] });
+    u();
+  })();
+  let OVON = 0, ENDON = 0;
+  (function() {
+    if (!window.MutationObserver) return;
+    const els = ["shop", "deckov", "route", "pass", "mis", "campov"].map((i) => document.getElementById(i)).filter(Boolean), en = document.getElementById("end");
+    const u = () => {
+      OVON = els.some((e) => !e.hidden) ? 1 : 0;
+      ENDON = en && !en.hidden ? 1 : 0;
+      document.body.classList.toggle("ovon", !!OVON);
+    };
+    const mo = new MutationObserver(u);
+    els.concat(en ? [en] : []).forEach((e) => mo.observe(e, { attributes: true, attributeFilter: ["hidden"] }));
     u();
   })();
   const BPT = '<div class="bpt">' + "<i></i>".repeat(12) + "</div>";
@@ -20962,7 +21001,7 @@ var _a, _b, _c, _d, _e;
       return "";
     }
   })();
-  if (VER) $("verl").textContent = "v" + VER + (EMERG ? /[?&]media=1/.test(location.search) ? " \xB7 emergencia" : " \xB7 emergencia n\xEDtida" : LITE ? " \xB7 ligero" : "");
+  if (VER) $("verl").textContent = "v" + VER + (EMERG ? /[?&]media=/.test(location.search) ? " \xB7 emergencia" : " \xB7 emergencia n\xEDtida" : LITE ? " \xB7 ligero" : "");
   (function() {
     const N = window.Nativo;
     if (!N || !N.diag) return;

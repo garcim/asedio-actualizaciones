@@ -1,6 +1,6 @@
 {
- "versionCode": 111,
- "versionName": "11.6",
- "notas": "Apoyo al juego renovado: donativos de 2, 5 o 10 € con premios de agradecimiento (cofres, Pase de élite, torres exclusivas e insignia de colaborador).",
+ "versionCode": 112,
+ "versionName": "11.7",
+ "notas": "Versión 11.7: en el modo de emergencia ya se desliza bien hacia arriba y hacia abajo (el dedo va 1:1 y el deslizamiento llega más lejos). Menús más ligeros: la tienda, la baraja, la ruta, el pase y las misiones ya no redibujan la batalla de debajo. Si tu app es la 10.8 o anterior y el botón Actualizar no funciona, descárgala desde https://garcim.github.io/asedio-actualizaciones/",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
