@@ -1,6 +1,6 @@
 {
- "versionCode": 114,
- "versionName": "11.9",
- "notas": "Versión 11.9: ¡seis cartas nuevas! Guardias de escudo, Aerodeslizador (cruza el río), Bomba criogénica (congela), Torre Tesla (rayo en cadena), Dirigible de asalto y la legendaria Valquiria, con dibujos 3D, efectos y sonidos propios. Si tienes la 10.8 o anterior, descarga la app desde la web: https://garcim.github.io/asedio-actualizaciones/",
+ "versionCode": 115,
+ "versionName": "12.0",
+ "notas": "Versión 12.0: todas las cartas y unidades con un diseño 3D más bonito: sombras suaves entre piezas, desgaste y brillo en los bordes. Si tienes la 10.8 o anterior y el botón Actualizar no funciona, descarga la app desde la web: https://garcim.github.io/asedio-actualizaciones/",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
