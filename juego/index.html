@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='11.2';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='11.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -9700,6 +9700,29 @@ var _a, _b, _c, _d, _e;
       x.fillRect(0, 0, 256, 256);
     }
     return g;
+  }, emergFx2 = function() {
+    const out = [];
+    const walk = (rs) => {
+      for (const r of rs) {
+        if (r.selectorText && r.style) {
+          const f = r.style.filter || "";
+          if (/drop-shadow|blur/.test(f)) {
+            const n = f.replace(/(drop-shadow|blur)\((?:[^()]|\([^()]*\))*\)/g, "").trim() || "none";
+            out.push(r.selectorText.split(",").map((x) => "body.emerg " + x.trim()).join(",") + "{filter:" + n + "!important}");
+          }
+        } else if (r.cssRules && !r.selectorText && r.type !== 7) walk(r.cssRules);
+      }
+    };
+    for (const sh of document.styleSheets) {
+      try {
+        walk(sh.cssRules);
+      } catch (e) {
+      }
+    }
+    const st3 = document.createElement("style");
+    st3.textContent = 'body.emerg *,body.emerg *::before,body.emerg *::after{box-shadow:none!important;text-shadow:none!important}body.emerg [style*="drop-shadow"]{filter:none!important}' + out.join("");
+    document.head.appendChild(st3);
+    return out.length;
   }, liteAnims2 = function() {
     const sel = [];
     const walk = (rs) => {
@@ -17333,6 +17356,10 @@ var _a, _b, _c, _d, _e;
     renderCamp2();
   }, draw2 = function() {
     var _a2, _b2, _c2, _d2, _e2, _f, _g;
+    if (G.sel >= 0 && !C[G.hand[0][G.sel]]) {
+      G.ghost = null;
+      G.sel = -1;
+    }
     const s = S, c = cx, t = G.t;
     FDT = Math.max(0, Math.min(0.1, t - ((_a2 = draw2.pt) != null ? _a2 : t)));
     draw2.pt = t;
@@ -18907,7 +18934,7 @@ var _a, _b, _c, _d, _e;
         perf2(raw);
       }
       if (G.run || !document.body.classList.contains("chon")) {
-        if (G.run ? !EMERG || ts - HDT >= 30 : !HOME || !BG || !LITE && ts - HDT > 400) {
+        if (G.run ? !EMERG || ts - HDT >= 30 : !BG || (HOME ? !LITE && ts - HDT > 400 : !EMERG || ts - HDT > 500)) {
           HDT = ts;
           draw2();
           hud2();
@@ -19284,7 +19311,7 @@ var _a, _b, _c, _d, _e;
       it(P.ic, P.n, "+ " + P.oro + " \u{1FA99} de regalo", `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
   const FASE = (t) => {
     try {
       if (window.Nativo && Nativo.fase) Nativo.fase(String(t));
@@ -19530,6 +19557,10 @@ var _a, _b, _c, _d, _e;
   }
   if (LITE) try {
     liteAnims2();
+  } catch (e) {
+  }
+  if (EMERG) try {
+    emergFx2();
   } catch (e) {
   }
   const AMB = { noche: "#4e5894", volcan: "#8c6e62", tormenta: "#7a869c", aurora: "#56649e", pantano: "#c2ccb8" };

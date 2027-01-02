@@ -1,6 +1,6 @@
 {
- "versionCode": 107,
- "versionName": "11.2",
- "notas": "Arreglo para móviles en los que la tarjeta gráfica cerraba el juego: ahora se abre en modo de emergencia.",
+ "versionCode": 108,
+ "versionName": "11.3",
+ "notas": "Modo de emergencia más rápido (sin sombras) y arreglado un error que dejaba el juego muy lento.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
