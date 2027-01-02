@@ -1,6 +1,6 @@
 {
- "versionCode": 99,
- "versionName": "10.4",
- "notas": "Arreglado el parpadeo de la portada al abrir el juego",
+ "versionCode": 100,
+ "versionName": "10.5",
+ "notas": "El juego usa su propio tamaño de letra y ya no se corta con la letra grande del móvil",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
