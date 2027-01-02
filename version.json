@@ -1,6 +1,6 @@
 {
- "versionCode": 108,
- "versionName": "11.3",
- "notas": "Modo de emergencia más rápido (sin sombras) y arreglado un error que dejaba el juego muy lento.",
+ "versionCode": 109,
+ "versionName": "11.4",
+ "notas": "Modo de emergencia unas 4 veces más rápido (dibuja a media resolución). Arreglado el error que volvía a salir.",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }

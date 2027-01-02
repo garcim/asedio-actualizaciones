@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='11.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='11.4';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -18801,7 +18801,8 @@ var _a, _b, _c, _d, _e;
       en._v = fe;
     }
     $("elix").classList.toggle("full", e >= 9.99);
-    document.querySelectorAll(".card").forEach((d, i) => {
+    $("hand").querySelectorAll(".card").forEach((d, i) => {
+      if (!C[G.hand[0][i]]) return;
       const c0 = C[G.hand[0][i]].c, off = c0 > e, nd = off ? Math.round((c0 - e) / c0 * 40) / 40 : 0;
       if (d._nd !== nd) {
         d.style.setProperty("--need", nd);
@@ -19124,17 +19125,17 @@ var _a, _b, _c, _d, _e;
       if (window.Nativo && Nativo.cambiarModo) {
         let m = 0;
         try {
-          m = Math.max(0, Math.min(2, +Nativo.modo() || 0));
+          m = Math.max(0, Math.min(3, +Nativo.modo() || 0));
         } catch (x) {
         }
-        const NM = ["Normal", "Ligero", "Emergencia"], TX = ["Con todos los efectos. Si el juego se cierra solo, pasa a Ligero sin que hagas nada.", "Menos efectos y animaciones, para m\xF3viles que se cierran o van justos.", "Dibuja sin la tarjeta gr\xE1fica: va m\xE1s lento, pero casi nunca se cierra."];
+        const NM = ["Normal", "Ligero", "Emergencia", "Emergencia n\xEDtida"], TX = ["Con todos los efectos. Si el juego se cierra solo, pasa a Ligero sin que hagas nada.", "Menos efectos y animaciones, para m\xF3viles que se cierran o van justos.", "Dibuja sin la tarjeta gr\xE1fica y a media resoluci\xF3n: se ve algo m\xE1s borroso, pero casi nunca se cierra.", "Como Emergencia, pero a resoluci\xF3n completa: m\xE1s n\xEDtido y m\xE1s lento."];
         const d = document.createElement("div");
         d.className = "it rnd";
-        d.innerHTML = `<div class="cmp" style="background:radial-gradient(circle at 50% 40%,#fff3d0,#a8874a 45%,#2a2010)">\u{1F3A8}</div><div class="tx"><div class="t1">Modo de dibujo: ${NM[m]}</div><div class="t2">${TX[m]}</div><button data-md="1">Cambiar a ${NM[(m + 1) % 3]}</button></div>`;
+        d.innerHTML = `<div class="cmp" style="background:radial-gradient(circle at 50% 40%,#fff3d0,#a8874a 45%,#2a2010)">\u{1F3A8}</div><div class="tx"><div class="t1">Modo de dibujo: ${NM[m]}</div><div class="t2">${TX[m]}</div><button data-md="1">Cambiar a ${NM[(m + 1) % 4]}</button></div>`;
         d.querySelector("[data-md]").onclick = (e) => {
           e.stopPropagation();
           try {
-            Nativo.cambiarModo((m + 1) % 3);
+            Nativo.cambiarModo((m + 1) % 4);
           } catch (x) {
           }
         };
@@ -19334,6 +19335,13 @@ var _a, _b, _c, _d, _e;
     }
   } catch (e) {
     FASE("no se pudo restaurar la copia: " + e.message);
+  }
+  if (/[?&]media=1/.test(location.search) && /[?&]emergencia=1/.test(location.search)) try {
+    const mv = document.querySelector("meta[name=viewport]");
+    const cw = document.documentElement.clientWidth || innerWidth;
+    if (mv && cw > 0 && cw < 400) mv.content = "width=" + Math.round(cw * 2) + ",user-scalable=no,viewport-fit=cover";
+    FASE("media resoluci\xF3n: " + cw + " (iw " + innerWidth + ") \u2192 " + Math.round(cw * 2));
+  } catch (e) {
   }
   if (/[?&]ligero=1/.test(location.search) && /[?&]emergencia=1/.test(location.search)) try {
     const gc = HTMLCanvasElement.prototype.getContext;
@@ -20782,7 +20790,7 @@ var _a, _b, _c, _d, _e;
       return "";
     }
   })();
-  if (VER) $("verl").textContent = "v" + VER + (EMERG ? " \xB7 emergencia" : LITE ? " \xB7 ligero" : "");
+  if (VER) $("verl").textContent = "v" + VER + (EMERG ? /[?&]media=1/.test(location.search) ? " \xB7 emergencia" : " \xB7 emergencia n\xEDtida" : LITE ? " \xB7 ligero" : "");
   (function() {
     const N = window.Nativo;
     if (!N || !N.diag) return;
