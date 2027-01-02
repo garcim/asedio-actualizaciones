@@ -1,6 +1,6 @@
 {
- "versionCode": 105,
- "versionName": "11.0",
- "notas": "Si el juego se cierra solo, ahora arranca en modo ligero y te enseña el motivo. Si no ves el botón «Actualizar», entra desde Chrome en garcim.github.io/asedio-actualizaciones y pulsa «Descargar la app (APK)».",
+ "versionCode": 106,
+ "versionName": "11.1",
+ "notas": "Si el juego se cierra, al volver a abrirlo sale una pantalla con el motivo y el botón «Copiar informe». Si aquí no ves el botón «Actualizar», entra desde Chrome en garcim.github.io/asedio-actualizaciones y pulsa «Descargar la app (APK)».",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
