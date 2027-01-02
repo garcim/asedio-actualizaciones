@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='12.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='12.4';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -7002,6 +7002,11 @@ body.emerg .card .ex {
   font-size: 28px;
   flex: none;
 }
+.tstep .tcu {
+  display: block;
+  width: 40px;
+  height: 35px;
+}
 .tstep p {
   margin: 0;
   font-size: 14px;
@@ -8005,22 +8010,27 @@ body.emerg .card .ex {
 }
 #portada .pbj {
   width: 100%;
-  font-size: 31px;
+  font-size: calc(31px*var(--pfk,1));
   padding: 13px 0 12px;
   letter-spacing: .1em;
   border-radius: 16px;
 }
 #portada .pfila {
   display: flex;
-  gap: 12px;
+  justify-content: center;
+}
+#portada .pbl {
+  display: inline-block;
+  white-space: nowrap;
 }
 #portada .pbs {
-  flex: 1;
+  width: 66%;
   min-width: 0;
   font: inherit;
   font-weight: 900;
-  font-size: 18px;
-  letter-spacing: .04em;
+  font-size: calc(19px*var(--pfk,1));
+  letter-spacing: .06em;
+  overflow: hidden;
   text-transform: uppercase;
   white-space: nowrap;
   color: #f1f5f8;
@@ -8096,6 +8106,59 @@ body:not(.lite) #portada .pbt {
 body.porton #start {
   visibility: hidden;
 }
+#portada .pmus {
+  position: absolute;
+  z-index: 2;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: 10px;
+  width: 46px;
+  height: 46px;
+  padding: 9px;
+  border-radius: 50%;
+  border: 3px solid #0d1115;
+  background:
+    linear-gradient(
+      #8593a0,
+      #4a5661 48%,
+      #2c353d 52%,
+      #3d4852);
+  box-shadow:
+    0 4px 0 #0d1115,
+    0 7px 12px rgba(0, 0, 0, .667),
+    inset 0 2px 0 rgba(255, 255, 255, .333);
+}
+#portada .pmus svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#portada .pmus:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0d1115, 0 4px 8px rgba(0, 0, 0, .667);
+}
+.pmus .px {
+  display: none;
+}
+.pmus.off .px {
+  display: inline;
+}
+.pmus.off {
+  opacity: .8;
+}
+#mmus {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #e4dfb8;
+  background: rgba(0, 0, 0, .3);
+  border: 1.5px solid #9c987880;
+  border-radius: 99px;
+  padding: 5px 15px;
+  white-space: nowrap;
+}
+#mmus.off {
+  color: #9c9878;
+}
 body.porton #verl {
   z-index: 19;
 }
@@ -8128,7 +8191,8 @@ body.porton #verl {
 }
 #pcreds h2 {
   margin: 0 0 8px;
-  font-size: 26px;
+  font-size: calc(26px*var(--pck,1));
+  white-space: nowrap;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: #ffd55a;
@@ -8165,11 +8229,11 @@ body.porton #verl {
 }
 @media (max-height:620px) {
   #portada .pbj {
-    font-size: 26px;
+    font-size: calc(26px*var(--pfk,1));
     padding: 10px 0;
   }
   #portada .pbs {
-    font-size: 16px;
+    font-size: calc(16px*var(--pfk,1));
     padding: 9px 4px;
   }
   #portada .pbt {
@@ -8192,11 +8256,12 @@ body.porton #verl {
   <canvas id="c"></canvas>
   <div id="portada">
     <div class="pbg"></div><div class="psh"></div>
+    <button id="pmus" class="pmus" aria-label="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2.2v11.8" fill="none" stroke="#f1f5f8" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="3" ry="2.4" fill="#f1f5f8"/><ellipse cx="16.6" cy="15.3" rx="3" ry="2.4" fill="#f1f5f8"/><path class="px" d="M3 3l18 18" stroke="#ff5a4a" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="plg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" class="plogo" role="img" aria-label="Bastión de Acero" focusable="false"><defs><linearGradient id="plA" gradientUnits="userSpaceOnUse" x1="0" y1="151" x2="0" y2="320"><stop offset="0" stop-color="#fffbe0"/><stop offset=".22" stop-color="#ffe27a"/><stop offset=".48" stop-color="#f6b02e"/><stop offset=".56" stop-color="#d9831c"/><stop offset=".8" stop-color="#f2a93a"/><stop offset="1" stop-color="#ffd870"/></linearGradient><linearGradient id="plB" gradientUnits="userSpaceOnUse" x1="0" y1="151" x2="0" y2="320"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#b9791c"/><stop offset="1" stop-color="#5a3206"/></linearGradient><linearGradient id="plC" gradientUnits="userSpaceOnUse" x1="0" y1="377" x2="0" y2="425"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d4dde4"/><stop offset=".55" stop-color="#8e9ba6"/><stop offset="1" stop-color="#e6edf2"/></linearGradient><linearGradient id="plD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6a74"/><stop offset=".5" stop-color="#2f3840"/><stop offset="1" stop-color="#1a2026"/></linearGradient><radialGradient id="plE" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#6b7780"/></radialGradient><linearGradient id="plF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="plK"><path d="M37.9 289.1H46.7V209.9H37.9V181.1H118.7Q140.7 181.1 153 190Q165.3 199 165.3 215.7Q165.3 226.1 160.4 233.3Q155.5 240.4 148.9 244Q142.3 247.6 136.1 248.8V250.6Q148.6 251.8 158.6 258.5Q168.7 265.2 168.7 282.4Q168.7 300.9 154.8 309.5Q140.8 318 118.7 318H37.9ZM105.5 238.8Q110.6 238.8 113.1 236.1Q115.7 233.3 115.7 227.5V221.2Q115.7 215.4 113.1 212.7Q110.6 209.9 105.5 209.9H96V238.8ZM106.7 289.1Q111.8 289.1 114.4 286.4Q116.9 283.7 116.9 277.9V270.1Q116.9 264.3 114.4 261.6Q111.8 258.9 106.7 258.9H96V289.1ZM306.5 289.1H313.5V318H244.5V289.1H255.1L252.3 275.1H228.3L225.5 289.1H236.1V318H175.9V289.1H182.9L212.7 181.1H276.7ZM232.2 256.4H248.4L241.2 221.4H239.4ZM321.6 311V276.1H360.3Q360.3 281.6 362.8 284Q365.3 286.5 371.8 286.5Q377.2 286.5 379.6 284.8Q382 283.2 382 279.8Q382 277 379.7 275Q377.4 272.9 371.8 270.8L356.6 265.6Q337.1 258.2 328.6 248.1Q320 238.1 320 221Q320 200.3 333.7 189.4Q347.3 178.6 379.2 178.6Q394.5 178.6 407.9 181.7Q421.4 184.8 429.7 189.9V221.4H394.5Q394.5 212.6 383.6 212.6Q378.3 212.6 376.1 213.9Q373.9 215.2 373.9 218.6Q373.9 221.6 376.4 223.3Q379 225.1 384.8 227L400.1 232.3Q418.8 238.6 427.3 248.7Q435.8 258.9 435.8 275.2Q435.8 297.6 420.8 309Q405.7 320.5 376.7 320.5Q359.8 320.5 344.8 317.6Q329.7 314.7 321.6 311ZM575.1 223.7H544.8V209.9H533.5V289.1H545.8V318H471.9V289.1H484.2V209.9H473V223.7H442.7V181.1H575.1ZM584 318V289.1H592.8V209.9H584V181.1H650.9V209.9H642.1V289.1H650.9V318ZM659.9 249.5Q659.9 212.4 677.4 195.5Q694.9 178.6 727.1 178.6Q759.4 178.6 776.9 195.5Q794.4 212.4 794.4 249.5Q794.4 286.7 776.9 303.6Q759.4 320.5 727.1 320.5Q694.9 320.5 677.4 303.6Q659.9 286.7 659.9 249.5ZM739.1 276.1V223Q739.1 216.3 736.1 213.1Q733.1 209.9 727.1 209.9Q721.2 209.9 718.2 213.1Q715.2 216.3 715.2 223V276.1Q715.2 283 718.2 286.1Q721.2 289.1 727.1 289.1Q733.1 289.1 736.1 286Q739.1 282.8 739.1 276.1ZM704.3 170.5V167.9L723.4 151H767.6V155.6L738.9 170.5ZM904.7 181.1H962.5V209.9H953.7V318H904.2L852.6 238.6V289.1H861.1V318H803.4V289.1H812.2V209.9H803.4V181.1H866.9L913.2 251.6V209.9H904.7Z"/></clipPath></defs><g transform="translate(362.3,33.0) scale(2.55)"><g transform="translate(54,54) scale(1.32) translate(-54,-54)"><path fill="#d9dde0" d="M34.9,80.8 L76.9,34.8 L77.7,30.0 L73.1,31.2 L31.1,77.2z" stroke="#5a6066" stroke-width="0.8"/><path fill="#c8901a" d="M45.8,78.3 L42.9,81.5 L29.6,69.4 L32.6,66.1z" stroke="#6a4a10" stroke-width="0.8"/><path fill="#6b3f1f" d="M34.8,80.6 L31.2,77.4 L27.2,81.8 L30.7,85.0z"/><path fill="#f2c14e" d="M24.4,84.9 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0z"/><path fill="#d9dde0" d="M73.1,80.8 L31.1,34.8 L30.3,30.0 L34.9,31.2 L76.9,77.2z" stroke="#5a6066" stroke-width="0.8"/><path fill="#c8901a" d="M62.2,78.3 L65.1,81.5 L78.4,69.4 L75.4,66.1z" stroke="#6a4a10" stroke-width="0.8"/><path fill="#6b3f1f" d="M73.2,80.6 L76.8,77.4 L80.8,81.8 L77.3,85.0z"/><path fill="#f2c14e" d="M77.2,84.9 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0z"/><g transform="translate(54,56) scale(.84) translate(-54,-56)"><path fill="#1a2210" opacity=".55" transform="translate(0,2.5)" d="M54,27 L75,34.5 V53 C75,67.5 65.5,76.5 54,82 C42.5,76.5 33,67.5 33,53 V34.5 z"/><path fill="#f2c14e" d="M54,27 L75,34.5 V53 C75,67.5 65.5,76.5 54,82 C42.5,76.5 33,67.5 33,53 V34.5 z"/><path fill="#4b5e28" d="M54,31.5 L71,37.6 V53 C71,65 63,72.6 54,77.4 C45,72.6 37,65 37,53 V37.6 z"/><path fill="#ffffff" d="M54.0,40.5 L56.8,48.1 L64.9,48.4 L58.6,53.5 L60.8,61.3 L54.0,56.8 L47.2,61.3 L49.4,53.5 L43.1,48.4 L51.2,48.1z"/><path fill="#f2c14e" d="M43,66 L54,71 L65,66 L65,70 L54,75 L43,70z"/></g></g></g><path d="M247.31,353.14 H754.01 L794.01,399.9 L754.01,446.66 H247.31 L207.31,399.9 Z" fill="#0c0f12" transform="translate(0,7)" opacity=".75"/><path d="M247.31,353.14 H754.01 L794.01,399.9 L754.01,446.66 H247.31 L207.31,399.9 Z" fill="url(#plD)" stroke="#aab6bf" stroke-width="3"/><path d="M247.31,353.14 H754.01 L794.01,399.9 L754.01,446.66 H247.31 L207.31,399.9 Z" fill="none" stroke="#11161a" stroke-width="2" transform="translate(0,0) scale(1)" opacity=".6"/><circle cx="239" cy="400" r="7" fill="url(#plE)" stroke="#1b2127" stroke-width="2"/><circle cx="762" cy="400" r="7" fill="url(#plE)" stroke="#1b2127" stroke-width="2"/><path d="M321.1 377.8Q328.5 377.8 332.4 381.7Q336.2 385.5 336.2 393V408.8Q336.2 416.3 332.4 420.1Q328.5 424 321.1 424H295.3V377.8ZM324.4 393Q324.4 387 318.4 387H307.2V414.8H318.4Q324.4 414.8 324.4 408.8ZM391.5 424H354.8V377.8H391.5V387H366.7V395.9H386.2V405.2H366.7V414.8H391.5ZM448.8 424H435.9L453.4 377.8H466.6L484.1 424H471.2L468.3 415.8H451.8ZM454.7 407.2H465.3L460 391.7ZM533.7 423.3Q519 424.7 509.3 424.7Q502.8 424.7 499.8 421.6Q496.8 418.6 496.8 412.1V391Q496.8 384.1 499.9 380.9Q503 377.8 510 377.8H533.7V387H512.6Q508.6 387 508.6 391V412.1Q508.6 413.6 509.5 414.5Q510.4 415.4 511.8 415.4Q513.2 415.4 514.8 415.4Q516.5 415.4 518.3 415.3Q520.1 415.2 521.9 415.2Q523.7 415.1 526.6 414.9Q529.4 414.7 533.7 414.4ZM587.6 424H551V377.8H587.6V387H562.9V395.9H582.3V405.2H562.9V414.8H587.6ZM604.9 377.8H632.6Q639.6 377.8 642.7 380.9Q645.8 384.1 645.8 391V396.9Q645.8 402.4 644 405.5Q642.2 408.5 638.2 409.5L646.5 424H633.6L626 410.1H616.8V424H604.9ZM634 391Q634 387 630 387H616.8V400.9H630Q634 400.9 634 396.9ZM694.1 390.3Q694.1 386.4 690.2 386.4H679Q675 386.4 675 390.3V411.5Q675 415.4 679 415.4H690.2Q694.1 415.4 694.1 411.5ZM706 411.5Q706 418.4 702.9 421.5Q699.7 424.7 692.8 424.7H676.3Q669.4 424.7 666.2 421.5Q663.1 418.4 663.1 411.5V390.3Q663.1 383.4 666.2 380.3Q669.4 377.1 676.3 377.1H692.8Q699.7 377.1 702.9 380.3Q706 383.4 706 390.3Z" fill="none" stroke="#0d1115" stroke-width="12" stroke-linejoin="round"/><path d="M321.1 377.8Q328.5 377.8 332.4 381.7Q336.2 385.5 336.2 393V408.8Q336.2 416.3 332.4 420.1Q328.5 424 321.1 424H295.3V377.8ZM324.4 393Q324.4 387 318.4 387H307.2V414.8H318.4Q324.4 414.8 324.4 408.8ZM391.5 424H354.8V377.8H391.5V387H366.7V395.9H386.2V405.2H366.7V414.8H391.5ZM448.8 424H435.9L453.4 377.8H466.6L484.1 424H471.2L468.3 415.8H451.8ZM454.7 407.2H465.3L460 391.7ZM533.7 423.3Q519 424.7 509.3 424.7Q502.8 424.7 499.8 421.6Q496.8 418.6 496.8 412.1V391Q496.8 384.1 499.9 380.9Q503 377.8 510 377.8H533.7V387H512.6Q508.6 387 508.6 391V412.1Q508.6 413.6 509.5 414.5Q510.4 415.4 511.8 415.4Q513.2 415.4 514.8 415.4Q516.5 415.4 518.3 415.3Q520.1 415.2 521.9 415.2Q523.7 415.1 526.6 414.9Q529.4 414.7 533.7 414.4ZM587.6 424H551V377.8H587.6V387H562.9V395.9H582.3V405.2H562.9V414.8H587.6ZM604.9 377.8H632.6Q639.6 377.8 642.7 380.9Q645.8 384.1 645.8 391V396.9Q645.8 402.4 644 405.5Q642.2 408.5 638.2 409.5L646.5 424H633.6L626 410.1H616.8V424H604.9ZM634 391Q634 387 630 387H616.8V400.9H630Q634 400.9 634 396.9ZM694.1 390.3Q694.1 386.4 690.2 386.4H679Q675 386.4 675 390.3V411.5Q675 415.4 679 415.4H690.2Q694.1 415.4 694.1 411.5ZM706 411.5Q706 418.4 702.9 421.5Q699.7 424.7 692.8 424.7H676.3Q669.4 424.7 666.2 421.5Q663.1 418.4 663.1 411.5V390.3Q663.1 383.4 666.2 380.3Q669.4 377.1 676.3 377.1H692.8Q699.7 377.1 702.9 380.3Q706 383.4 706 390.3Z" fill="url(#plC)"/><path d="M37.9 289.1H46.7V209.9H37.9V181.1H118.7Q140.7 181.1 153 190Q165.3 199 165.3 215.7Q165.3 226.1 160.4 233.3Q155.5 240.4 148.9 244Q142.3 247.6 136.1 248.8V250.6Q148.6 251.8 158.6 258.5Q168.7 265.2 168.7 282.4Q168.7 300.9 154.8 309.5Q140.8 318 118.7 318H37.9ZM105.5 238.8Q110.6 238.8 113.1 236.1Q115.7 233.3 115.7 227.5V221.2Q115.7 215.4 113.1 212.7Q110.6 209.9 105.5 209.9H96V238.8ZM106.7 289.1Q111.8 289.1 114.4 286.4Q116.9 283.7 116.9 277.9V270.1Q116.9 264.3 114.4 261.6Q111.8 258.9 106.7 258.9H96V289.1ZM306.5 289.1H313.5V318H244.5V289.1H255.1L252.3 275.1H228.3L225.5 289.1H236.1V318H175.9V289.1H182.9L212.7 181.1H276.7ZM232.2 256.4H248.4L241.2 221.4H239.4ZM321.6 311V276.1H360.3Q360.3 281.6 362.8 284Q365.3 286.5 371.8 286.5Q377.2 286.5 379.6 284.8Q382 283.2 382 279.8Q382 277 379.7 275Q377.4 272.9 371.8 270.8L356.6 265.6Q337.1 258.2 328.6 248.1Q320 238.1 320 221Q320 200.3 333.7 189.4Q347.3 178.6 379.2 178.6Q394.5 178.6 407.9 181.7Q421.4 184.8 429.7 189.9V221.4H394.5Q394.5 212.6 383.6 212.6Q378.3 212.6 376.1 213.9Q373.9 215.2 373.9 218.6Q373.9 221.6 376.4 223.3Q379 225.1 384.8 227L400.1 232.3Q418.8 238.6 427.3 248.7Q435.8 258.9 435.8 275.2Q435.8 297.6 420.8 309Q405.7 320.5 376.7 320.5Q359.8 320.5 344.8 317.6Q329.7 314.7 321.6 311ZM575.1 223.7H544.8V209.9H533.5V289.1H545.8V318H471.9V289.1H484.2V209.9H473V223.7H442.7V181.1H575.1ZM584 318V289.1H592.8V209.9H584V181.1H650.9V209.9H642.1V289.1H650.9V318ZM659.9 249.5Q659.9 212.4 677.4 195.5Q694.9 178.6 727.1 178.6Q759.4 178.6 776.9 195.5Q794.4 212.4 794.4 249.5Q794.4 286.7 776.9 303.6Q759.4 320.5 727.1 320.5Q694.9 320.5 677.4 303.6Q659.9 286.7 659.9 249.5ZM739.1 276.1V223Q739.1 216.3 736.1 213.1Q733.1 209.9 727.1 209.9Q721.2 209.9 718.2 213.1Q715.2 216.3 715.2 223V276.1Q715.2 283 718.2 286.1Q721.2 289.1 727.1 289.1Q733.1 289.1 736.1 286Q739.1 282.8 739.1 276.1ZM704.3 170.5V167.9L723.4 151H767.6V155.6L738.9 170.5ZM904.7 181.1H962.5V209.9H953.7V318H904.2L852.6 238.6V289.1H861.1V318H803.4V289.1H812.2V209.9H803.4V181.1H866.9L913.2 251.6V209.9H904.7Z" fill="#1a0c02" stroke="#1a0c02" stroke-width="30" stroke-linejoin="round" transform="translate(0,12)"/><path d="M37.9 289.1H46.7V209.9H37.9V181.1H118.7Q140.7 181.1 153 190Q165.3 199 165.3 215.7Q165.3 226.1 160.4 233.3Q155.5 240.4 148.9 244Q142.3 247.6 136.1 248.8V250.6Q148.6 251.8 158.6 258.5Q168.7 265.2 168.7 282.4Q168.7 300.9 154.8 309.5Q140.8 318 118.7 318H37.9ZM105.5 238.8Q110.6 238.8 113.1 236.1Q115.7 233.3 115.7 227.5V221.2Q115.7 215.4 113.1 212.7Q110.6 209.9 105.5 209.9H96V238.8ZM106.7 289.1Q111.8 289.1 114.4 286.4Q116.9 283.7 116.9 277.9V270.1Q116.9 264.3 114.4 261.6Q111.8 258.9 106.7 258.9H96V289.1ZM306.5 289.1H313.5V318H244.5V289.1H255.1L252.3 275.1H228.3L225.5 289.1H236.1V318H175.9V289.1H182.9L212.7 181.1H276.7ZM232.2 256.4H248.4L241.2 221.4H239.4ZM321.6 311V276.1H360.3Q360.3 281.6 362.8 284Q365.3 286.5 371.8 286.5Q377.2 286.5 379.6 284.8Q382 283.2 382 279.8Q382 277 379.7 275Q377.4 272.9 371.8 270.8L356.6 265.6Q337.1 258.2 328.6 248.1Q320 238.1 320 221Q320 200.3 333.7 189.4Q347.3 178.6 379.2 178.6Q394.5 178.6 407.9 181.7Q421.4 184.8 429.7 189.9V221.4H394.5Q394.5 212.6 383.6 212.6Q378.3 212.6 376.1 213.9Q373.9 215.2 373.9 218.6Q373.9 221.6 376.4 223.3Q379 225.1 384.8 227L400.1 232.3Q418.8 238.6 427.3 248.7Q435.8 258.9 435.8 275.2Q435.8 297.6 420.8 309Q405.7 320.5 376.7 320.5Q359.8 320.5 344.8 317.6Q329.7 314.7 321.6 311ZM575.1 223.7H544.8V209.9H533.5V289.1H545.8V318H471.9V289.1H484.2V209.9H473V223.7H442.7V181.1H575.1ZM584 318V289.1H592.8V209.9H584V181.1H650.9V209.9H642.1V289.1H650.9V318ZM659.9 249.5Q659.9 212.4 677.4 195.5Q694.9 178.6 727.1 178.6Q759.4 178.6 776.9 195.5Q794.4 212.4 794.4 249.5Q794.4 286.7 776.9 303.6Q759.4 320.5 727.1 320.5Q694.9 320.5 677.4 303.6Q659.9 286.7 659.9 249.5ZM739.1 276.1V223Q739.1 216.3 736.1 213.1Q733.1 209.9 727.1 209.9Q721.2 209.9 718.2 213.1Q715.2 216.3 715.2 223V276.1Q715.2 283 718.2 286.1Q721.2 289.1 727.1 289.1Q733.1 289.1 736.1 286Q739.1 282.8 739.1 276.1ZM704.3 170.5V167.9L723.4 151H767.6V155.6L738.9 170.5ZM904.7 181.1H962.5V209.9H953.7V318H904.2L852.6 238.6V289.1H861.1V318H803.4V289.1H812.2V209.9H803.4V181.1H866.9L913.2 251.6V209.9H904.7Z" fill="#3a1f06" stroke="#3a1f06" stroke-width="22" stroke-linejoin="round"/><path d="M37.9 289.1H46.7V209.9H37.9V181.1H118.7Q140.7 181.1 153 190Q165.3 199 165.3 215.7Q165.3 226.1 160.4 233.3Q155.5 240.4 148.9 244Q142.3 247.6 136.1 248.8V250.6Q148.6 251.8 158.6 258.5Q168.7 265.2 168.7 282.4Q168.7 300.9 154.8 309.5Q140.8 318 118.7 318H37.9ZM105.5 238.8Q110.6 238.8 113.1 236.1Q115.7 233.3 115.7 227.5V221.2Q115.7 215.4 113.1 212.7Q110.6 209.9 105.5 209.9H96V238.8ZM106.7 289.1Q111.8 289.1 114.4 286.4Q116.9 283.7 116.9 277.9V270.1Q116.9 264.3 114.4 261.6Q111.8 258.9 106.7 258.9H96V289.1ZM306.5 289.1H313.5V318H244.5V289.1H255.1L252.3 275.1H228.3L225.5 289.1H236.1V318H175.9V289.1H182.9L212.7 181.1H276.7ZM232.2 256.4H248.4L241.2 221.4H239.4ZM321.6 311V276.1H360.3Q360.3 281.6 362.8 284Q365.3 286.5 371.8 286.5Q377.2 286.5 379.6 284.8Q382 283.2 382 279.8Q382 277 379.7 275Q377.4 272.9 371.8 270.8L356.6 265.6Q337.1 258.2 328.6 248.1Q320 238.1 320 221Q320 200.3 333.7 189.4Q347.3 178.6 379.2 178.6Q394.5 178.6 407.9 181.7Q421.4 184.8 429.7 189.9V221.4H394.5Q394.5 212.6 383.6 212.6Q378.3 212.6 376.1 213.9Q373.9 215.2 373.9 218.6Q373.9 221.6 376.4 223.3Q379 225.1 384.8 227L400.1 232.3Q418.8 238.6 427.3 248.7Q435.8 258.9 435.8 275.2Q435.8 297.6 420.8 309Q405.7 320.5 376.7 320.5Q359.8 320.5 344.8 317.6Q329.7 314.7 321.6 311ZM575.1 223.7H544.8V209.9H533.5V289.1H545.8V318H471.9V289.1H484.2V209.9H473V223.7H442.7V181.1H575.1ZM584 318V289.1H592.8V209.9H584V181.1H650.9V209.9H642.1V289.1H650.9V318ZM659.9 249.5Q659.9 212.4 677.4 195.5Q694.9 178.6 727.1 178.6Q759.4 178.6 776.9 195.5Q794.4 212.4 794.4 249.5Q794.4 286.7 776.9 303.6Q759.4 320.5 727.1 320.5Q694.9 320.5 677.4 303.6Q659.9 286.7 659.9 249.5ZM739.1 276.1V223Q739.1 216.3 736.1 213.1Q733.1 209.9 727.1 209.9Q721.2 209.9 718.2 213.1Q715.2 216.3 715.2 223V276.1Q715.2 283 718.2 286.1Q721.2 289.1 727.1 289.1Q733.1 289.1 736.1 286Q739.1 282.8 739.1 276.1ZM704.3 170.5V167.9L723.4 151H767.6V155.6L738.9 170.5ZM904.7 181.1H962.5V209.9H953.7V318H904.2L852.6 238.6V289.1H861.1V318H803.4V289.1H812.2V209.9H803.4V181.1H866.9L913.2 251.6V209.9H904.7Z" fill="none" stroke="url(#plB)" stroke-width="9" stroke-linejoin="round"/><path d="M37.9 289.1H46.7V209.9H37.9V181.1H118.7Q140.7 181.1 153 190Q165.3 199 165.3 215.7Q165.3 226.1 160.4 233.3Q155.5 240.4 148.9 244Q142.3 247.6 136.1 248.8V250.6Q148.6 251.8 158.6 258.5Q168.7 265.2 168.7 282.4Q168.7 300.9 154.8 309.5Q140.8 318 118.7 318H37.9ZM105.5 238.8Q110.6 238.8 113.1 236.1Q115.7 233.3 115.7 227.5V221.2Q115.7 215.4 113.1 212.7Q110.6 209.9 105.5 209.9H96V238.8ZM106.7 289.1Q111.8 289.1 114.4 286.4Q116.9 283.7 116.9 277.9V270.1Q116.9 264.3 114.4 261.6Q111.8 258.9 106.7 258.9H96V289.1ZM306.5 289.1H313.5V318H244.5V289.1H255.1L252.3 275.1H228.3L225.5 289.1H236.1V318H175.9V289.1H182.9L212.7 181.1H276.7ZM232.2 256.4H248.4L241.2 221.4H239.4ZM321.6 311V276.1H360.3Q360.3 281.6 362.8 284Q365.3 286.5 371.8 286.5Q377.2 286.5 379.6 284.8Q382 283.2 382 279.8Q382 277 379.7 275Q377.4 272.9 371.8 270.8L356.6 265.6Q337.1 258.2 328.6 248.1Q320 238.1 320 221Q320 200.3 333.7 189.4Q347.3 178.6 379.2 178.6Q394.5 178.6 407.9 181.7Q421.4 184.8 429.7 189.9V221.4H394.5Q394.5 212.6 383.6 212.6Q378.3 212.6 376.1 213.9Q373.9 215.2 373.9 218.6Q373.9 221.6 376.4 223.3Q379 225.1 384.8 227L400.1 232.3Q418.8 238.6 427.3 248.7Q435.8 258.9 435.8 275.2Q435.8 297.6 420.8 309Q405.7 320.5 376.7 320.5Q359.8 320.5 344.8 317.6Q329.7 314.7 321.6 311ZM575.1 223.7H544.8V209.9H533.5V289.1H545.8V318H471.9V289.1H484.2V209.9H473V223.7H442.7V181.1H575.1ZM584 318V289.1H592.8V209.9H584V181.1H650.9V209.9H642.1V289.1H650.9V318ZM659.9 249.5Q659.9 212.4 677.4 195.5Q694.9 178.6 727.1 178.6Q759.4 178.6 776.9 195.5Q794.4 212.4 794.4 249.5Q794.4 286.7 776.9 303.6Q759.4 320.5 727.1 320.5Q694.9 320.5 677.4 303.6Q659.9 286.7 659.9 249.5ZM739.1 276.1V223Q739.1 216.3 736.1 213.1Q733.1 209.9 727.1 209.9Q721.2 209.9 718.2 213.1Q715.2 216.3 715.2 223V276.1Q715.2 283 718.2 286.1Q721.2 289.1 727.1 289.1Q733.1 289.1 736.1 286Q739.1 282.8 739.1 276.1ZM704.3 170.5V167.9L723.4 151H767.6V155.6L738.9 170.5ZM904.7 181.1H962.5V209.9H953.7V318H904.2L852.6 238.6V289.1H861.1V318H803.4V289.1H812.2V209.9H803.4V181.1H866.9L913.2 251.6V209.9H904.7Z" fill="url(#plA)"/><g clip-path="url(#plK)"><path d="M-2,151 H1002 V209 Q500,236 -2,209 Z" fill="#ffffff" opacity=".28"/><rect class="pshine" x="-262" y="131" width="180" height="209" fill="url(#plF)" transform="skewX(-20)"/></g></svg></div>
     <div class="pesp"></div>
     <div class="pbt">
-      <button class="btn pbj" id="pjugar">▶ Jugar</button>
-      <div class="pfila"><button class="pbs" id="ptienda">🛒 Tienda</button><button class="pbs" id="pcred">📜 Créditos</button></div>
+      <button class="btn pbj" id="pjugar"><span class="pbl">▶ Jugar</span></button>
+      <div class="pfila"><button class="pbs" id="pcred"><span class="pbl">📜 Créditos</span></button></div>
     </div>
     <div id="pcreds" hidden><div class="pcc" role="dialog" aria-label="Créditos">
       <h2>Créditos</h2>
@@ -8227,6 +8292,7 @@ body.porton #verl {
     <div id="ptsrow"><div id="ptsm"></div><button class="btn2" id="dgb" hidden aria-label="Regalo diario">🎁</button><button class="btn2" id="shopb">🛒 Tienda</button><button class="btn2" id="passb">🎖️ Pase</button><button class="btn2" id="misb">📋 Misiones</button></div>
     <div id="rec"></div>
     <div class="sprow"><button class="apst" id="apoyos"><span>💛</span> Apoya el juego</button><button class="invb" id="invb">📤 Invitar a un amigo</button></div>
+    <button id="mmus">🎵 Música: sí</button>
     <div id="cred">Gráficos: Kenney.nl (CC0)</div>
   </div>
   <div class="ov" id="shop" hidden>
@@ -8272,7 +8338,7 @@ body.porton #verl {
   <div class="ov" id="tut" hidden><div class="rwbox"><h2>¡Bienvenido, comandante!</h2>
     <div class="tstep"><span>👆</span><p><b>Arrastra una carta</b> de abajo a tu mitad del campo (la de abajo) para desplegar tropas.</p></div>
     <div class="tstep"><span>📦</span><p>Cada carta cuesta <b>suministros</b>: la barra amarilla de abajo se rellena sola.</p></div>
-    <div class="tstep"><span>🏰</span><p><b>Derriba las torres rivales.</b> Si destruyes su cuartel general (la torre grande), ganas al instante.</p></div>
+    <div class="tstep"><span><svg class="tcu" viewBox="0 0 64 56" aria-hidden="true"><path d="M30 4v22" stroke="#4a4a40" stroke-width="2"/><path d="M31 5h16l-3 4.5 3 4.5H31z" fill="#c8302c"/><path d="M38 7.2l.9 1.9 2 .2-1.5 1.3.5 2-1.9-1-1.8 1 .4-2-1.5-1.3 2.1-.2z" fill="#ffd55a"/><path d="M4 30l28-9 28 9v3H4z" fill="#56602e" stroke="#262b10" stroke-width="1.6" stroke-linejoin="round"/><rect x="7" y="32" width="50" height="18" fill="#7d8a44" stroke="#262b10" stroke-width="1.6"/><path d="M7 38h50M7 44h50" stroke="#6a763a" stroke-width="1"/><rect x="26" y="37" width="12" height="13" fill="#3a2a18" stroke="#262b10" stroke-width="1.4"/><path d="M32 37v13" stroke="#262b10"/><rect x="11" y="36" width="9" height="6" fill="#ffe9a0" stroke="#262b10" stroke-width="1.3"/><rect x="44" y="36" width="9" height="6" fill="#ffe9a0" stroke="#262b10" stroke-width="1.3"/><circle cx="32" cy="29" r="3.2" fill="#ffd55a" stroke="#7a5a10" stroke-width="1"/><g fill="#c9b27a" stroke="#6a5530" stroke-width="1.1"><rect x="1" y="47" width="9" height="5" rx="2.5"/><rect x="5" y="42.5" width="9" height="5" rx="2.5"/><rect x="50" y="47" width="9" height="5" rx="2.5"/><rect x="54" y="42.5" width="9" height="5" rx="2.5"/><rect x="12" y="50" width="9" height="5" rx="2.5"/><rect x="43" y="50" width="9" height="5" rx="2.5"/></g></svg></span><p><b>Derriba las torres rivales.</b> Si destruyes su cuartel general (la torre grande), ganas al instante.</p></div>
     <button class="btn" id="tutgo">▶ ¡A jugar!</button><button class="btn2" id="tutno">Ya sé jugar</button></div></div>
   <div id="toast"></div>
   <div class="ov" id="tor" hidden>
@@ -11896,10 +11962,10 @@ var _a, _b, _c, _d, _e;
     rv = rv != null ? rv : rkp;
     const i = rkI(rv), nx = RANGOS[i + 1], f = nx ? (rv - RANGOS[i][1]) / (nx[1] - RANGOS[i][1]) : 1, xs = xp;
     xp = x;
-    const L = plv(), M = rwM();
+    const L = plv(), M2 = rwM();
     xp = xs;
     const lf = L >= LVM ? 1 : (x - lvNeed(L)) / (lvNeed(L + 1) - lvNeed(L));
-    return `<div class="lvb"><small>NV</small>${L}${apIc2() ? '<i class="donh">' + apIc2() + "</i>" : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}${RKSAFE.includes(i) && i ? ' <i class="rksf" title="Rango protegido">\u{1F6E1}\uFE0F</i>' : ""}<span class="rkb"><u style="width:${Math.round(f * 100)}%"></u></span></div><div class="rs"><span class="rm">premios \xD7${M.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
+    return `<div class="lvb"><small>NV</small>${L}${apIc2() ? '<i class="donh">' + apIc2() + "</i>" : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}${RKSAFE.includes(i) && i ? ' <i class="rksf" title="Rango protegido">\u{1F6E1}\uFE0F</i>' : ""}<span class="rkb"><u style="width:${Math.round(f * 100)}%"></u></span></div><div class="rs"><span class="rm">premios \xD7${M2.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
   }, cat2 = function(k) {
     const d = C[k];
     return d.cap ? "cap" : d.spell ? "spell" : d.static || d.mine ? "def" : d.air ? "air" : /^(tanque|jeep|artilleria|antiaereo|blindado|cohetes|pesado|aerodeslizador)$/.test(k) ? "veh" : "inf";
@@ -12110,9 +12176,12 @@ var _a, _b, _c, _d, _e;
         lp.connect(fb);
         fb.connect(A.dl);
         lp.connect(A.fx);
+        A.mg = A.ctx.createGain();
+        A.mg.gain.value = A.mon ? 1 : 0;
+        A.mg.connect(A.out);
         A.mu = A.ctx.createGain();
         A.mu.gain.value = 0.22;
-        A.mu.connect(A.out);
+        A.mu.connect(A.mg);
         const n = A.ctx.sampleRate, b = A.ctx.createBuffer(1, n, n), d = b.getChannelData(0);
         for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
         A.nz = b;
@@ -13127,6 +13196,585 @@ var _a, _b, _c, _d, _e;
     } catch (e) {
     }
     if (audio2()) A.out.gain.setTargetAtTime(on ? 0.8 : 0, A.ctx.currentTime, 0.05);
+    musUI2();
+    setTimeout(marSync2, 0);
+  }, marchaMk2 = function(c, dest, lite) {
+    const TR = -2, SPB = 60 / 116, hz2 = (m) => 440 * Math.pow(2, (m + TR - 69) / 12);
+    const NN = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+    const N = (s) => {
+      const r = /^([A-G])([#b]?)(\d)$/.exec(s);
+      return 12 * (+r[3] + 1) + NN[r[1]] + (r[2] === "#" ? 1 : r[2] === "b" ? -1 : 0);
+    };
+    const P = (s) => s.trim().split(/\s+/).map((x) => {
+      const a = x.split(":");
+      return [+a[0], +a[1], N(a[2])];
+    });
+    const jit = (a) => (Math.random() * 2 - 1) * a;
+    const out = c.createGain();
+    out.gain.value = 0;
+    const cmp = c.createDynamicsCompressor();
+    cmp.threshold.value = -12;
+    cmp.knee.value = 10;
+    cmp.ratio.value = 3;
+    cmp.attack.value = 0.01;
+    cmp.release.value = 0.3;
+    out.connect(cmp);
+    cmp.connect(dest);
+    const mix3 = c.createGain();
+    mix3.gain.value = 1;
+    mix3.connect(out);
+    function ir(sec) {
+      const sr = c.sampleRate, n = Math.floor(sr * sec), b = c.createBuffer(2, n, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = b.getChannelData(ch);
+        let l = 0;
+        for (let i = 0; i < n; i++) {
+          const x = i / sr, k = 0.1 + 0.85 * Math.min(1, x / sec);
+          l += (Math.random() * 2 - 1 - l) * (1 - k);
+          d[i] = x < 0.016 ? 0 : l * Math.exp(-x / (sec * 0.26));
+        }
+      }
+      return b;
+    }
+    const rv = c.createConvolver();
+    rv.buffer = ir(lite ? 1.3 : 2.2);
+    const rvg = c.createGain();
+    rvg.gain.value = lite ? 0.55 : 0.7;
+    rv.connect(rvg);
+    rvg.connect(mix3);
+    const SP = !!c.createStereoPanner;
+    const LF = [];
+    const bgrp = (v, pan, send, fb, fd, n, det, bA, bS, atk, cho) => {
+      const g = c.createGain();
+      g.gain.value = v;
+      const lb = c.createBiquadFilter();
+      lb.type = "lowpass";
+      lb.frequency.value = fb;
+      lb.Q.value = 0.9;
+      lb.connect(g);
+      const ld = c.createBiquadFilter();
+      ld.type = "lowpass";
+      ld.frequency.value = fd;
+      ld.Q.value = 0.7;
+      ld.connect(g);
+      let o = g;
+      if (cho && !lite) {
+        const dl = c.createDelay(0.05);
+        dl.delayTime.value = 0.016;
+        const lfo = c.createOscillator(), lg = c.createGain();
+        lfo.frequency.value = cho;
+        lg.gain.value = 3e-3;
+        lfo.connect(lg);
+        lg.connect(dl.delayTime);
+        lfo.start();
+        LF.push(lfo);
+        const sm = c.createGain(), dg = c.createGain();
+        dg.gain.value = 0.75;
+        g.connect(sm);
+        g.connect(dl);
+        dl.connect(dg);
+        dg.connect(sm);
+        o = sm;
+      }
+      const h = c.createGain();
+      o.connect(h);
+      route(h, pan, send);
+      return { b: lb, d: ld, n: lite ? 1 : n, det, bA, bS, atk };
+    };
+    const route = (h, pan, send) => {
+      let n = h;
+      if (SP && pan) {
+        const p = c.createStereoPanner();
+        p.pan.value = pan;
+        h.connect(p);
+        n = p;
+      }
+      n.connect(mix3);
+      const s = c.createGain();
+      s.gain.value = send;
+      n.connect(s);
+      s.connect(rv);
+    };
+    const grp = (v, pan, send, f) => {
+      const g = c.createGain();
+      g.gain.value = v;
+      let n = g;
+      if (f) {
+        n = f(g);
+      }
+      route(n, pan, send);
+      return g;
+    };
+    const filt = (type, fr, q, gn) => {
+      const b = c.createBiquadFilter();
+      b.type = type;
+      b.frequency.value = fr;
+      if (q != null) b.Q.value = q;
+      if (gn != null) b.gain.value = gn;
+      return b;
+    };
+    const chain = (...fs) => (g) => {
+      let n = g;
+      fs.forEach((f) => {
+        n.connect(f);
+        n = f;
+      });
+      return n;
+    };
+    const GT1 = bgrp(0.5, 0.1, 0.22, 5200, 1700, 2, 7, 1.15, 0.42, 0.02, 0), GT2 = bgrp(0.2, 0.3, 0.26, 4200, 1500, 1, 0, 1, 0.38, 0.022, 0.9), GH = bgrp(0.42, -0.34, 0.3, 2300, 950, 1, 0, 0.9, 0.25, 0.045, 0.7), GB = bgrp(0.34, -0.16, 0.24, 3e3, 1100, 1, 0, 1, 0.3, 0.03, 0.8), GU = grp(0.62, 0, 0.1, chain(filt("lowpass", 900, 0.8))), GS = grp(0.4, 0.08, 0.16, chain(filt("highpass", 1e3, 0.7), filt("peaking", 3600, 0.9, 5))), GK = grp(0.75, 0, 0.08), GC = grp(0.3, 0.22, 0.2, chain(filt("highpass", 3800, 0.7), filt("peaking", 7500, 0.7, 6))), GP = grp(0.55, -0.24, 0.2), GG = grp(0.16, 0.42, 0.34);
+    const NZ = (() => {
+      const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    })();
+    function brass(G2, t, d, m, v, o) {
+      o = o || {};
+      const f = hz2(m), atk = o.atk || G2.atk, gB = c.createGain(), gD = c.createGain(), a = v * 0.62 / G2.n, bA = G2.bA * (0.55 + 0.6 * v);
+      for (let i = 0; i < G2.n; i++) {
+        const s = c.createOscillator();
+        s.type = "sawtooth";
+        s.frequency.value = f;
+        if (i) s.detune.value = G2.det;
+        s.connect(gB);
+        s.connect(gD);
+        s.start(t);
+        s.stop(t + d + 0.3);
+      }
+      gB.gain.setValueAtTime(0, t);
+      gD.gain.setValueAtTime(0, t);
+      if (o.sw) {
+        gD.gain.linearRampToValueAtTime(a * 0.15, t + atk);
+        gD.gain.linearRampToValueAtTime(a, t + d * 0.9);
+        gB.gain.linearRampToValueAtTime(a * G2.bS * 0.5, t + d * 0.5);
+        gB.gain.linearRampToValueAtTime(a * bA * 0.8, t + d * 0.92);
+      } else {
+        gB.gain.linearRampToValueAtTime(a * bA, t + atk);
+        gB.gain.setTargetAtTime(a * G2.bS, t + atk, 0.07);
+        gD.gain.linearRampToValueAtTime(a, t + atk * 1.6);
+        gD.gain.setTargetAtTime(a * 0.8, t + atk * 1.6, 0.12);
+      }
+      gB.gain.setTargetAtTime(0, t + d, 0.04);
+      gD.gain.setTargetAtTime(0, t + d, 0.06);
+      gB.connect(G2.b);
+      gD.connect(G2.d);
+    }
+    function tuba(t, d, m, v) {
+      const f = hz2(m), g = c.createGain(), s = c.createOscillator(), s2 = c.createOscillator(), g2 = c.createGain();
+      s.type = "sawtooth";
+      s.frequency.value = f;
+      s2.type = "sine";
+      s2.frequency.value = f;
+      g2.gain.value = 0.45;
+      s.connect(g);
+      s2.connect(g2);
+      g2.connect(g);
+      s.start(t);
+      s.stop(t + d + 0.3);
+      s2.start(t);
+      s2.stop(t + d + 0.3);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(v * 0.5, t + 0.03);
+      g.gain.setTargetAtTime(v * 0.36, t + 0.04, 0.12);
+      g.gain.setTargetAtTime(0, t + d, 0.07);
+      g.connect(GU);
+    }
+    function snare(t, v) {
+      const o = c.createOscillator(), og = c.createGain();
+      o.type = "triangle";
+      o.frequency.value = 200;
+      og.gain.setValueAtTime(v * 0.5, t);
+      og.gain.exponentialRampToValueAtTime(1e-3, t + 0.06);
+      o.connect(og);
+      og.connect(GS);
+      o.start(t);
+      o.stop(t + 0.07);
+      const s = c.createBufferSource();
+      s.buffer = NZ;
+      s.playbackRate.value = 0.8 + 0.25 * v;
+      const g = c.createGain(), dk = 0.07 + 0.11 * v;
+      g.gain.setValueAtTime(v, t);
+      g.gain.exponentialRampToValueAtTime(1e-3, t + dk);
+      s.connect(g);
+      g.connect(GS);
+      s.start(t, Math.random() * 1.5);
+      s.stop(t + dk + 0.02);
+    }
+    function kick(t, v) {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(100, t);
+      o.frequency.exponentialRampToValueAtTime(50, t + 0.2);
+      g.gain.setValueAtTime(v * 0.6, t);
+      g.gain.exponentialRampToValueAtTime(1e-3, t + 0.7);
+      o.connect(g);
+      g.connect(GK);
+      o.start(t);
+      o.stop(t + 0.72);
+      const o2 = c.createOscillator(), g2 = c.createGain();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(210, t);
+      o2.frequency.exponentialRampToValueAtTime(115, t + 0.1);
+      g2.gain.setValueAtTime(v * 0.32, t);
+      g2.gain.exponentialRampToValueAtTime(1e-3, t + 0.2);
+      o2.connect(g2);
+      g2.connect(GK);
+      o2.start(t);
+      o2.stop(t + 0.22);
+    }
+    function cym(t, v, d) {
+      const s = c.createBufferSource();
+      s.buffer = NZ;
+      s.loop = true;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(v * 0.8, t + 4e-3);
+      g.gain.exponentialRampToValueAtTime(v * 0.25, t + Math.min(0.25, d * 0.3));
+      g.gain.exponentialRampToValueAtTime(1e-3, t + d);
+      s.connect(g);
+      g.connect(GC);
+      s.start(t, Math.random());
+      s.stop(t + d + 0.05);
+    }
+    function swell(t, d, v) {
+      const s = c.createBufferSource();
+      s.buffer = NZ;
+      s.loop = true;
+      const g = c.createGain();
+      g.gain.setValueAtTime(1e-4, t);
+      g.gain.exponentialRampToValueAtTime(v, t + d);
+      g.gain.setTargetAtTime(0, t + d, 0.08);
+      s.connect(g);
+      g.connect(GC);
+      s.start(t, Math.random());
+      s.stop(t + d + 0.6);
+    }
+    function timp(t, m, v, d, roll) {
+      const f = hz2(m);
+      (roll ? [[1, 1, 1], [1.5, 0.42, 0.6]] : [[1, 0.9, 1], [1.5, 0.42, 0.6], [1.98, 0.22, 0.45], [2.44, 0.14, 0.35], [2.9, 0.07, 0.3]]).forEach(([r, a, q]) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(f * r * 1.015, t);
+        o.frequency.exponentialRampToValueAtTime(f * r, t + 0.08);
+        g.gain.setValueAtTime(v * a, t);
+        g.gain.exponentialRampToValueAtTime(1e-3, t + d * q);
+        o.connect(g);
+        g.connect(GP);
+        o.start(t);
+        o.stop(t + d * q + 0.05);
+      });
+    }
+    function glock(t, m, v) {
+      const f = hz2(m);
+      [[1, 1, 1.2], [2.76, 0.22, 0.28]].forEach(([r, a, d]) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = "sine";
+        o.frequency.value = f * r;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(v * a, t + 2e-3);
+        g.gain.exponentialRampToValueAtTime(1e-3, t + d);
+        o.connect(g);
+        g.connect(GG);
+        o.start(t);
+        o.stop(t + d + 0.02);
+      });
+    }
+    const EV = {
+      T1: (t, d, m, v, o) => brass(GT1, t, d, m, v, o),
+      T2: (t, d, m, v, o) => brass(GT2, t, d, m, v, o),
+      H: (t, d, m, v, o) => brass(GH, t, d, m, v, o),
+      B: (t, d, m, v, o) => brass(GB, t, d, m, v, o),
+      U: tuba,
+      S: (t, v) => snare(t, v),
+      F: (t, v) => {
+        snare(t - 0.022, v * 0.4);
+        snare(t, v);
+      },
+      K: kick,
+      C: (t, v) => cym(t, v, 2.4),
+      Hc: (t, v) => cym(t, v * 0.8, 0.5),
+      W: swell,
+      P: timp,
+      G: glock
+    };
+    const CHD = { C: [0, 4, 7], G: [7, 11, 2], G7: [7, 11, 2, 5], F: [5, 9, 0], Am: [9, 0, 4], Dm: [2, 5, 9], "C/G": [0, 4, 7] }, RT2 = { C: 0, G: 7, G7: 7, F: 5, Am: 9, Dm: 2, "C/G": 7 };
+    const up = (pc, lo) => lo + ((pc - lo) % 12 + 12) % 12;
+    const voic = (ch, lo, n) => {
+      let v = CHD[ch].map((pc) => up(pc, lo)).sort((a, b) => a - b);
+      if (v.length > n) v = v.slice(v.length - n);
+      return v;
+    };
+    const harm = (m, ch) => {
+      const pc = CHD[ch] || [];
+      for (const d of [3, 4, 5]) {
+        const h = m - d;
+        if (pc.indexOf((h % 12 + 12) % 12) >= 0) return h;
+      }
+      const sc = [0, 2, 4, 5, 7, 9, 11];
+      for (const d of [3, 4]) {
+        const h = m - d;
+        if (sc.indexOf((h % 12 + 12) % 12) >= 0) return h;
+      }
+      return m - 3;
+    };
+    const chAt = (CH, b) => {
+      let r = null;
+      for (const x of CH) if (x[0] <= b) r = x[1];
+      return r;
+    };
+    const I = [], L = [];
+    const pat = (E, b0, s, k) => {
+      s.trim().split(/\s+/).forEach((x, i) => {
+        if (x === ".") return;
+        const b = b0 + i / 4;
+        if (x[0] === "r") {
+          const mm = /^r([\d.]+)-([\d.]+)\/(\d+)$/.exec(x), v0 = +mm[1], v1 = +mm[2], n = 2 * mm[3];
+          for (let j = 0; j < n; j++) E.push([b + j / 8, "S", (v0 + (v1 - v0) * j / Math.max(1, n - 1)) * k]);
+          return;
+        }
+        if (x[0] === "f") {
+          E.push([b, "F", +x.slice(1) * k]);
+          return;
+        }
+        E.push([b, "S", +(x[0] === "a" ? x.slice(1) : x) * k]);
+      });
+    };
+    const mel = (E, off, s, k, art, o) => {
+      o = o || {};
+      P(s).forEach(([b, d, m]) => {
+        const v = (b % 1 === 0 ? 0.92 : 0.8) * (d <= 0.25 ? 0.86 : 1) * k, dd = d * SPB * (d <= 0.34 ? 0.8 : art);
+        E.push([off + b, "T1", dd, m, v]);
+        if (o.CH && b >= (o.t2 || 0)) {
+          const ch = chAt(o.CH, off + b);
+          if (ch) E.push([off + b, "T2", dd, harm(m, ch), v * 0.78]);
+        }
+        if (o.gl && d >= 0.25) E.push([off + b, "G", m + 12, 0.55 * k]);
+      });
+    };
+    const MA = "0:.75:C5 .75:.25:C5 1:1:E5 2:1:G5 3:1:E5 4:.75:B4 4.75:.25:B4 5:1:D5 6:1:G5 7:1:F5 8:.75:E5 8.75:.25:E5 9:1:G5 10:1.5:C6 11.5:.5:B5 12:1:A5 13:1:F5 14:1.5:D5 15.5:.5:G4 16:.75:C5 16.75:.25:C5 17:1:E5 18:1:G5 19:1:E5 20:.75:F5 20.75:.25:F5 21:1:A5 22:1:C6 23:1:A5 24:1:G5 25:1:E5 26:.75:D5 26.75:.25:E5 27:.5:D5 27.5:.5:B4 28:1.5:C5";
+    const MB = "0:1.5:E5 1.5:.5:E5 2:2:A5 4:.75:F5 4.75:.25:E5 5:1:F5 6:1:A5 7:1:C6 8:2:G5 10:1:E5 11:1:C5 12:3:D5 16:1.5:E5 17.5:.5:E5 18:1:A5 19:1:B5 20:1.5:C6 21.5:.5:B5 22:1:A5 23:1:F5 24:1:A5 25:1:F5 26:1:G5 27:1:B5 28:2.5:D6 31.5:.5:G4";
+    const CA = [[0, "C"], [4, "G7"], [8, "C"], [12, "F"], [14, "G"], [16, "C"], [20, "F"], [24, "C/G"], [26, "G7"], [28, "C"], [30, null]];
+    const CB = [[0, "Am"], [4, "F"], [8, "C"], [12, "G"], [16, "Am"], [20, "F"], [24, "Dm"], [26, "G"], [28, "G7"]];
+    const sh = (CH, o) => CH.map((x) => [x[0] + o, x[1]]);
+    const PA = "f1 . .32 .38 a.78 . .32 .36 f.95 . .32 .38 r.35-.55/3 . . a.82", PEND = "f1 . . . .6 . .5 . a.8 .4 a.85 .45 a.9 .5 a.9 .6", PB = "a.55 . . . .25 . .22 . .45 . . . .25 . .22 .", PB11 = "a.55 . . . .25 . . . r.25-.6/8 . . . . . . .", PB2 = "a.65 . .25 . .35 . .3 . a.55 . .25 . .35 . .3 .3", PB15 = "r.12-.9/16 . . . . . . . . . . . . . . .", PI1 = "f1 .28 .34 a.7 .28 .34 a.75 .3 f.95 .3 a.7 .3 r.35-.5/2 . a.8 .35", PI2 = "a.9 . a.7 .3 a.85 . a.7 .3 r.3-.95/8 . . . . . . .";
+    const oom = (E, CH, b0, b1, k, pah, lo) => {
+      let prev = null;
+      for (let b = b0; b < b1; b++) {
+        const ch = chAt(CH, b);
+        if (!ch) {
+          prev = null;
+          continue;
+        }
+        if (b % 2 === 0) {
+          const r = up(RT2[ch], 34), m = ch === prev ? r + 7 < 48 ? r + 7 : r - 5 : r;
+          E.push([b, "U", 0.72 * SPB, m, 0.7 * k]);
+          prev = ch;
+        } else voic(ch, lo, 3).forEach((m) => E.push([b, pah, 0.42 * SPB, m, 0.4 * k]));
+      }
+    };
+    const pads = (E, CH, b0, b1, ins, lo, v, atk) => {
+      for (let i = 0; i < CH.length; i++) {
+        const [b, ch] = CH[i];
+        if (!ch || b < b0 || b >= b1) continue;
+        const e = Math.min(b1, i + 1 < CH.length ? CH[i + 1][0] : b1);
+        voic(ch, lo, 3).forEach((m) => E.push([b, ins, (e - b) * SPB * 0.95, m, v, { atk }]));
+      }
+    };
+    for (let i = 0; i < 32; i++) {
+      const x = i / 31;
+      I.push([i / 8, "S", 0.06 + 0.55 * x * x]);
+    }
+    for (let i = 0; i < 16; i++) I.push([i / 4, "P", N("G2"), 0.12 + 0.5 * i / 15, 0.5, 1]);
+    I.push([0, "U", 3.9 * SPB, N("G2"), 0.55], [0, "H", 3.9 * SPB, N("G3"), 0.42, { sw: 1 }], [0, "H", 3.9 * SPB, N("D4"), 0.36, { sw: 1 }]);
+    I.push(
+      [4, "C", 0.8],
+      [4, "K", 0.9],
+      [4, "P", N("C3"), 0.85, 1.6],
+      [4, "F", 1],
+      [4.333, "S", 0.45],
+      [4.667, "S", 0.5],
+      [6, "S", 0.3],
+      [6.5, "S", 0.22],
+      [7, "S", 0.34],
+      [7.5, "S", 0.24],
+      [8, "F", 0.9],
+      [8.333, "S", 0.45],
+      [8.667, "S", 0.5],
+      [10, "S", 0.7],
+      [10, "P", N("G2"), 0.7, 1.1]
+    );
+    for (let i = 0; i < 8; i++) I.push([11 + i / 8, "S", 0.3 + 0.4 * i / 7]);
+    for (let i = 0; i < 4; i++) I.push([11 + i / 4, "P", N("G2"), 0.3 + 0.4 * i / 3, 0.45, 1]);
+    mel(I, 0, "4:.333:G4 4.333:.333:G4 4.667:.333:G4 5:1:C5 6:.75:E5 6.75:.25:C5 7:1:G5 8:.333:G5 8.333:.333:G5 8.667:.333:G5 9:1.5:C6 10.5:.5:B5 11:.5:A5 11.5:.5:B5 12:2:C6 15.5:.5:G4", 1, 0.9);
+    P("4:.333:G4 4.333:.333:G4 4.667:.333:G4 5:1:C5 6:.75:E5 6.75:.25:C5 7:1:G5 8:.333:G5 8.333:.333:G5 8.667:.333:G5 9:1.5:C6 10.5:.5:B5 11:.5:A5 11.5:.5:B5").forEach(([b, d, m]) => I.push([b, "H", d * SPB * 0.85, m - 12, 0.5]));
+    pads(I, [[5, "C"], [8, "F"], [10, "G"], [12, null]], 5, 12, "H", 55, 0.34, 0.06);
+    I.push([4, "U", 1.6 * SPB, N("C2"), 0.7], [6, "U", 1.6 * SPB, N("G2"), 0.6], [8, "U", 1.6 * SPB, N("F2"), 0.65], [10, "U", 1.6 * SPB, N("G2"), 0.65]);
+    I.push([12, "C", 1], [12, "K", 1], [12, "P", N("C3"), 1, 2], [12, "U", 1.5 * SPB, N("C2"), 0.85], [12, "U", 1.5 * SPB, N("C3"), 0.4]);
+    voic("C", 55, 3).forEach((m) => I.push([12, "H", 1.5 * SPB, m, 0.6]));
+    voic("C", 48, 3).forEach((m) => I.push([12, "B", 1.5 * SPB, m, 0.5]));
+    I.push([14, "S", 0.8], [14.25, "S", 0.35], [14.5, "S", 0.7], [14.75, "S", 0.35], [15, "S", 0.85], [15.25, "S", 0.4], [15.5, "S", 0.5], [15.75, "S", 0.9], [14, "K", 0.7], [15, "K", 0.8]);
+    const kA = 0.88;
+    mel(L, 0, MA, kA, 0.88);
+    oom(L, CA, 0, 28, kA, "H", 55);
+    L.push([28, "U", 1.2 * SPB, N("C2"), 0.8 * kA]);
+    voic("C", 55, 3).forEach((m) => L.push([28, "H", SPB, m, 0.55 * kA]));
+    for (let br = 0; br < 7; br++) {
+      pat(L, br * 4, PA, kA);
+      L.push([br * 4, "K", 0.85 * kA], [br * 4 + 2, "K", 0.62 * kA]);
+    }
+    pat(L, 28, PEND, kA);
+    L.push([28, "K", 1 * kA], [30, "K", 0.7 * kA], [31, "K", 0.8 * kA], [0, "C", 0.75], [28, "C", 0.7], [0, "P", N("C3"), 0.6, 1.4], [28, "P", N("C3"), 0.8, 1.6], [31, "P", N("G2"), 0.6, 0.8]);
+    const kB = 0.8;
+    mel(L, 32, MB, kB, 0.97, { CH: sh(CB, 32), t2: 16 });
+    for (let i = 0; i < CB.length; i++) {
+      const [b, ch] = CB[i], e = i + 1 < CB.length ? CB[i + 1][0] : 32, seg = e - b, r = up(RT2[ch], 34);
+      L.push([32 + b, "U", Math.min(seg, 2) * SPB * 0.95, r, 0.6 * kB]);
+      if (seg === 4) L.push([32 + b + 2, "U", 1.9 * SPB, r + 7 < 48 ? r + 7 : r - 5, 0.55 * kB]);
+    }
+    pads(L, sh(CB, 32), 32, 64, "H", 55, 0.32 * kB, 0.08);
+    if (!lite) pads(L, sh(CB, 32), 48, 64, "B", 48, 0.25 * kB, 0.06);
+    for (let br = 8; br < 11; br++) {
+      pat(L, br * 4, PB, kB);
+      L.push([br * 4, "K", 0.6 * kB]);
+    }
+    pat(L, 44, PB11, kB);
+    L.push([44, "K", 0.6 * kB]);
+    for (let br = 12; br < 15; br++) {
+      pat(L, br * 4, PB2, kB);
+      L.push([br * 4, "K", 0.62 * kB]);
+    }
+    pat(L, 60, PB15, kB);
+    L.push([60, "K", 0.6 * kB], [62, "K", 0.55 * kB], [63, "K", 0.65 * kB], [32, "C", 0.45], [44, "P", N("G2"), 0.5, 1.2], [62, "W", 2 * SPB, 0.35]);
+    for (let i = 0; i < 16; i++) L.push([60 + i / 4, "P", N("G2"), 0.2 + 0.6 * i / 15, 0.45, 1]);
+    const CA2 = sh(CA, 64);
+    mel(L, 64, MA, 1, 0.88, { CH: CA2, gl: !lite });
+    oom(L, CA2, 64, 92, 1, "B", 48);
+    if (!lite) pads(L, CA2, 64, 92, "H", 55, 0.24, 0.07);
+    for (let b = 64; b < 92; b += 2) L.push([b, "U", 0.72 * SPB, up(RT2[chAt(CA2, b)], 34) + 12, 0.26]);
+    L.push([92, "U", 1.2 * SPB, N("C2"), 0.85], [92, "U", 1.2 * SPB, N("C3"), 0.4]);
+    voic("C", 55, 3).forEach((m) => L.push([92, "H", 1.2 * SPB, m, 0.6]));
+    voic("C", 48, 3).forEach((m) => L.push([92, "B", 1.2 * SPB, m, 0.5]));
+    for (let br = 16; br < 23; br++) {
+      pat(L, br * 4, PA, 1.05);
+      L.push([br * 4, "K", 0.88], [br * 4 + 2, "K", 0.64], [br * 4 + 1, "Hc", 0.34], [br * 4 + 3, "Hc", 0.34]);
+    }
+    pat(L, 92, PEND, 1);
+    L.push([92, "K", 1], [94, "K", 0.7], [95, "K", 0.8], [64, "C", 1], [80, "C", 0.7], [92, "C", 1], [64, "P", N("C3"), 0.9, 1.5], [92, "P", N("C3"), 1, 2], [94, "P", N("G2"), 0.6, 0.8], [95, "P", N("G2"), 0.7, 0.8]);
+    pat(L, 96, PI1, 0.92);
+    pat(L, 100, PI2, 0.92);
+    L.push([96, "K", 0.85], [98, "K", 0.65], [100, "K", 0.85], [101, "K", 0.65], [102, "K", 0.8], [103, "K", 0.9], [96, "Hc", 0.38]);
+    mel(L, 96, "7.5:.5:G4", 0.9, 0.9);
+    const split = (E, nb) => {
+      const B = [];
+      for (let i = 0; i < nb; i++) B.push([]);
+      E.forEach((e) => {
+        const i = Math.min(nb - 1, Math.floor(e[0] / 4 + 1e-6));
+        B[i].push([e[0] - i * 4].concat(e.slice(1)));
+      });
+      return B;
+    };
+    const BI = split(I, 4), BL = split(L, 26);
+    function bar(i, t) {
+      const E = i < 4 ? BI[i] : BL[(i - 4) % 26];
+      for (const e of E) {
+        const f = EV[e[1]];
+        if (!f) continue;
+        const drum = "SFKCHcWP".indexOf(e[1]) >= 0 && e[1] !== "H";
+        const tt = Math.max(c.currentTime, t + e[0] * SPB + jit(drum ? 3e-3 : 6e-3));
+        const a = e.slice(2);
+        if (e[1] === "S" || e[1] === "F" || e[1] === "K" || e[1] === "C" || e[1] === "Hc") f(tt, a[0] * (1 + jit(0.06)));
+        else if (e[1] === "P") f(tt, a[0], a[1] * (1 + jit(0.05)), a[2], a[3]);
+        else if (e[1] === "W") f(tt, a[0], a[1]);
+        else if (e[1] === "G") f(tt, a[0], a[1]);
+        else f(tt, a[0], a[1], a[2] * (1 + jit(0.05)), a[3]);
+      }
+    }
+    return { bar, out, NI: 4, NL: 26, SPB, BAR: 4 * SPB, G: { GT1, GT2, GH, GB, GU, GS, GK, GC, GP, GG }, dispose() {
+      LF.forEach((o) => {
+        try {
+          o.stop();
+        } catch (e) {
+        }
+      });
+      try {
+        out.disconnect();
+      } catch (e) {
+      }
+    } };
+  }, marLv2 = function() {
+    return PORTON ? 0.58 : document.body.classList.contains("chon") ? 0.12 : 0.4;
+  }, marWant2 = function() {
+    return A.on && A.mon && MUSOK && !document.hidden && (PORTON || !(G && G.run && !G.over || ENDON));
+  }, marTick2 = function() {
+    const c = A.ctx;
+    if (!M.e || !c) return;
+    if (c.state !== "running") {
+      M.tb = 0;
+      return;
+    }
+    if (!M.tb || M.tb < c.currentTime) M.tb = c.currentTime + 0.08;
+    const ah = EMERG ? 1.2 : 0.5;
+    while (M.tb < c.currentTime + ah) {
+      try {
+        M.e.bar(M.i, M.tb);
+      } catch (x) {
+      }
+      M.i++;
+      M.tb += M.e.BAR;
+    }
+  }, marSync2 = function() {
+    const w = marWant2();
+    if (w) {
+      if (!audio2()) return;
+      const c = A.ctx;
+      if (!M.e) {
+        M.e = marchaMk2(c, A.mg, LITE);
+        M.i = M.n++ ? 28 : 0;
+        M.tb = 0;
+        M.lv = -1;
+        clearInterval(M.tid);
+        M.tid = setInterval(marTick2, EMERG ? 150 : 60);
+        marTick2();
+      }
+      const lv = marLv2();
+      if (lv !== M.lv) {
+        const g = M.e.out.gain, t = c.currentTime;
+        pHold(g, t);
+        g.setTargetAtTime(lv, t, M.lv < 0 ? 0.04 : 0.5);
+        M.lv = lv;
+      }
+    } else if (M.e) {
+      const e = M.e, c = A.ctx;
+      M.e = null;
+      clearInterval(M.tid);
+      const g = e.out.gain, t = c.currentTime;
+      pHold(g, t);
+      g.setTargetAtTime(0, t, 0.35);
+      setTimeout(() => e.dispose(), 3500);
+    }
+  }, musUI2 = function() {
+    const on = A.on && A.mon;
+    const p = $("pmus"), m = $("mmus");
+    if (p) {
+      p.classList.toggle("off", !on);
+      p.setAttribute("aria-label", on ? "Quitar la m\xFAsica" : "Poner la m\xFAsica");
+    }
+    if (m) {
+      m.classList.toggle("off", !on);
+      m.textContent = on ? "\u{1F3B5} M\xFAsica: s\xED" : "\u{1F507} M\xFAsica: no";
+    }
+  }, setMus2 = function(on) {
+    A.mon = on;
+    try {
+      localStorage.setItem("asedio-mus", on ? "1" : "0");
+    } catch (e) {
+    }
+    if (on && !A.on) {
+      setSnd2(true);
+      return;
+    }
+    if (A.ctx) A.mg.gain.setTargetAtTime(on ? 1 : 0, A.ctx.currentTime, 0.08);
+    musUI2();
+    marSync2();
   }, tower2 = function(team, x, y, king) {
     const hp = king ? 2400 : 1400;
     return { id: ++id, tw: 1, king, team, x, y, hp, max: hp, rad: king ? 1.4 : 1.1, r: 7, d: king ? 60 : 50, as: 0.8, cd: 0, act: !king };
@@ -14516,7 +15164,7 @@ var _a, _b, _c, _d, _e;
     }
     return p + "Z";
   }, chestSVG2 = function(t, open) {
-    const P = CHP2[t] || CHP2.n, u = "cg" + ++IGN, K = "#1c1207", M = `url(#${u}m)`, N = `url(#${u}n)`;
+    const P = CHP2[t] || CHP2.n, u = "cg" + ++IGN, K = "#1c1207", M2 = `url(#${u}m)`, N = `url(#${u}n)`;
     const lg = (id2, c, v) => `<linearGradient id="${u + id2}" x1="0" y1="0" x2="${v ? 1 : 0}" y2="${v ? 0 : 1}"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
     let d = `<defs>${lg("b", P.b)}${lg("l", P.l)}${lg("n", P.m)}<linearGradient id="${u}m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${P.m[2]}"/><stop offset=".3" stop-color="${P.m[0]}"/><stop offset=".62" stop-color="${P.m[1]}"/><stop offset="1" stop-color="${P.m[2]}"/></linearGradient>`;
     if (P.g) d += `<radialGradient id="${u}g" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="${P.g[0]}"/><stop offset="1" stop-color="${P.g[1]}"/></radialGradient>`;
@@ -14525,7 +15173,7 @@ var _a, _b, _c, _d, _e;
     d += "</defs>";
     let s = `<svg viewBox="0 0 100 90">${d}<ellipse cx="50" cy="84.6" rx="43" ry="5" fill="#000" opacity=".42"/>`;
     if (open) {
-      s += `<path d="${CHLIDO}" fill="url(#${u}l)" stroke="${K}" stroke-width="2.4"/><g clip-path="url(#${u}cl)"><rect x="19" y="0" width="9" height="47" fill="${M}"/><rect x="72" y="0" width="9" height="47" fill="${M}"/></g>
+      s += `<path d="${CHLIDO}" fill="url(#${u}l)" stroke="${K}" stroke-width="2.4"/><g clip-path="url(#${u}cl)"><rect x="19" y="0" width="9" height="47" fill="${M2}"/><rect x="72" y="0" width="9" height="47" fill="${M2}"/></g>
     <path d="M15 44L19 12Q50 6 81 12L85 44Z" fill="#120903" opacity=".82"/>
     <g opacity=".9"><path d="M50 47L20 0H33Z M50 47L43.5 0H56.5Z M50 47L67 0H80Z" fill="url(#${u}r)"/></g>
     <g stroke="#1c1207" stroke-width="1.1"><g transform="rotate(-18 40 47)"><rect x="32" y="25" width="15" height="20" rx="2.2" fill="#f7efd6"/><rect x="34" y="27" width="11" height="12" rx="1.2" fill="#7fb24a" stroke="none"/></g><g transform="rotate(16 60 47)"><rect x="53" y="25" width="15" height="20" rx="2.2" fill="#f7efd6"/><rect x="55" y="27" width="11" height="12" rx="1.2" fill="#9b5de5" stroke="none"/></g><rect x="42.5" y="21" width="15" height="20" rx="2.2" fill="#fff6d8"/><rect x="44.5" y="23" width="11" height="12" rx="1.2" fill="#f0b43a" stroke="none"/></g>
@@ -14541,7 +15189,7 @@ var _a, _b, _c, _d, _e;
     else if (t === "m") s += `<path d="M9 63.5H91" stroke="#0a0e12" stroke-width="1.3" opacity=".8"/><path d="M9 64.6H91" stroke="#fff" stroke-width=".7" opacity=".25"/><g fill="#d7dee4" stroke="${K}" stroke-width=".6"><circle cx="33" cy="52" r="1.3"/><circle cx="67" cy="52" r="1.3"/><circle cx="33" cy="70" r="1.3"/><circle cx="67" cy="70" r="1.3"/></g>`;
     else if (t === "g") s += `<path d="M9 45L30 82H9Z" fill="#fff" opacity=".22"/><path d="M30 45L45 82H30L20 60Z" fill="#fff" opacity=".12"/><path d="M60 45L80 82H91V60Z" fill="#fff" opacity=".18"/><path d="M40 45L55 60L48 82Z" fill="#0c4a6a" opacity=".18"/>`;
     s += `<rect x="9" y="47" width="82" height="3.5" fill="#fff" opacity=".2"/><rect x="9" y="71" width="82" height="11" fill="#000" opacity=".16"/></g>`;
-    s += `<rect x="19" y="45" width="9" height="35" fill="${M}" stroke="${K}" stroke-width="1.2"/><rect x="72" y="45" width="9" height="35" fill="${M}" stroke="${K}" stroke-width="1.2"/>`;
+    s += `<rect x="19" y="45" width="9" height="35" fill="${M2}" stroke="${K}" stroke-width="1.2"/><rect x="72" y="45" width="9" height="35" fill="${M2}" stroke="${K}" stroke-width="1.2"/>`;
     if (t === "m") s += `<rect x="8" y="76.5" width="84" height="7" rx="3" fill="#ffd84a" stroke="${K}" stroke-width="1.6"/><g clip-path="url(#${u}cb)"><path d="M12 84L18 76H23L17 84ZM24 84L30 76H35L29 84ZM36 84L42 76H47L41 84ZM48 84L54 76H59L53 84ZM60 84L66 76H71L65 84ZM72 84L78 76H83L77 84ZM84 84L90 76H95L89 84Z" fill="#1c1c1c"/></g><rect x="8" y="76.5" width="84" height="7" rx="3" fill="none" stroke="${K}" stroke-width="1.6"/>`;
     else s += `<rect x="8" y="76.5" width="84" height="7" rx="3" fill="${N}" stroke="${K}" stroke-width="1.6"/>`;
     s += `<path d="M8 70v9.5a4 4 0 0 0 4 4h8v-5H13v-8.5z M92 70v9.5a4 4 0 0 1-4 4h-8v-5h7v-8.5z" fill="${N}" stroke="${K}" stroke-width="1.3"/>`;
@@ -14552,7 +15200,7 @@ var _a, _b, _c, _d, _e;
       else if (t === "p") s += `<path d="M8 24H92M8 28H92M8 32H92M8 36H92M8 40H92" stroke="#fff" stroke-width=".7" opacity=".25"/>`;
       else if (t === "g") s += `<path d="M8 47L30 15H44L24 47Z" fill="#fff" opacity=".25"/><path d="M58 15L76 47H92L70 15Z" fill="#fff" opacity=".15"/><path d="M44 15L50 30L58 15Z" fill="#0c4a6a" opacity=".15"/>`;
       else if (t === "m") s += `<path d="M8 32H92" stroke="#0a0e12" stroke-width="1.2" opacity=".7"/>`;
-      s += `<rect x="19" y="0" width="9" height="47" fill="${M}" stroke="${K}" stroke-width="1.2"/><rect x="72" y="0" width="9" height="47" fill="${M}" stroke="${K}" stroke-width="1.2"/><circle cx="23.5" cy="30" r="1.6" fill="${P.m[0]}" stroke="${K}" stroke-width=".8"/><circle cx="76.5" cy="30" r="1.6" fill="${P.m[0]}" stroke="${K}" stroke-width=".8"/></g>`;
+      s += `<rect x="19" y="0" width="9" height="47" fill="${M2}" stroke="${K}" stroke-width="1.2"/><rect x="72" y="0" width="9" height="47" fill="${M2}" stroke="${K}" stroke-width="1.2"/><circle cx="23.5" cy="30" r="1.6" fill="${P.m[0]}" stroke="${K}" stroke-width=".8"/><circle cx="76.5" cy="30" r="1.6" fill="${P.m[0]}" stroke="${K}" stroke-width=".8"/></g>`;
       s += `<path d="M14.5 40Q15.5 24.5 40 19.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/><circle cx="46" cy="18.8" r="1.3" fill="#fff" opacity=".6"/>`;
       if (t === "n") s += `<path d="${chStar2(50, 30, 7, 2.9)}" fill="#e8c34a" opacity=".8"/><circle cx="50" cy="30" r="9.5" fill="none" stroke="#e8c34a" stroke-width="1.3" opacity=".65"/>`;
       else if (t === "p") s += `<path d="M50 23l5 6-5 6-5-6z" fill="url(#${u}g)" stroke="${K}" stroke-width="1.2"/>`;
@@ -14637,7 +15285,7 @@ var _a, _b, _c, _d, _e;
     st2().chest = (st2().chest || 0) + 1;
     const T = CHT[c.t];
     TI.ch[i] = null;
-    const M = rwM(), it = [], p = Math.round((T.pts[0] + Math.random() * (T.pts[1] - T.pts[0])) * M);
+    const M2 = rwM(), it = [], p = Math.round((T.pts[0] + Math.random() * (T.pts[1] - T.pts[0])) * M2);
     pts += p;
     it.push({ ic: "\u2B50", tx: p + " puntos" });
     const sh = (a) => a.sort(() => Math.random() - 0.5), EL = [], pk = (r) => {
@@ -14696,7 +15344,7 @@ var _a, _b, _c, _d, _e;
     if (pit) it.push({ ic: "\u{1F340}", r: "x", tx: pit === "l" ? "\xA1Suerte garantizada: legendaria!" : "\xA1Suerte garantizada: \xE9pica!" });
     const pool = sh(EL).sort((a, b) => "lerc".indexOf(rar(a)) - "lerc".indexOf(rar(b)));
     TI.own = TI.own || [];
-    const tot = Math.round(T.cards * Math.min(M, 2)), sw = pool.reduce((a, k) => a + CPW[rar(k)], 0);
+    const tot = Math.round(T.cards * Math.min(M2, 2)), sw = pool.reduce((a, k) => a + CPW[rar(k)], 0);
     TI.cp = TI.cp || {};
     pool.forEach((k, j) => {
       const r = rar(k);
@@ -14732,7 +15380,7 @@ var _a, _b, _c, _d, _e;
           TI.tskins.push(sk);
           it.push({ ic: "\u{1F3F0}", r: "x", tx: "\xA1Torres exclusivas: " + TSK[sk].n + "!" });
         } else {
-          const b = Math.round(3e3 * M);
+          const b = Math.round(3e3 * M2);
           pts += b;
           it.push({ ic: "\u2B50", r: "x", tx: b + " puntos extra (ya tienes todas las torres exclusivas)" });
         }
@@ -14747,7 +15395,7 @@ var _a, _b, _c, _d, _e;
           TI.tskins.push("altomando");
           it.push({ ic: "\u{1F3F0}", r: "x", tx: "\xA1Torres exclusivas: " + TSK.altomando.n + "!" });
         } else {
-          const b = Math.round(1e3 * M);
+          const b = Math.round(1e3 * M2);
           pts += b;
           it.push({ ic: "\u2B50", r: "x", tx: b + " puntos extra (ya tienes las torres exclusivas)" });
         }
@@ -15246,15 +15894,15 @@ var _a, _b, _c, _d, _e;
     }
     d._hb = setTimeout(() => chBeat2(d), Math.max(360, 1050 - 640 * f));
   }, pfTap2 = function(d, ci, n, f, t) {
-    const cv2 = d.querySelector(".cv"), [x, y, b] = pfXY2(cv2), RC = (RTCOL[t] || RTCOL.n).map(pfH), m = CHMAT[t] || "w", M = PFM[m], nd = 6 + n * 3;
+    const cv2 = d.querySelector(".cv"), [x, y, b] = pfXY2(cv2), RC = (RTCOL[t] || RTCOL.n).map(pfH), m = CHMAT[t] || "w", M2 = PFM[m], nd = 6 + n * 3;
     pfRing2(x, y + b.height * 0.05, RC[0], b.width * 0.2, b.width * (0.7 + f * 0.5), 0.5, 5 + f * 5);
     if (f >= 0.5) pfRing2(x, y, "#ffffff", b.width * 0.15, b.width * (0.5 + f * 0.4), 0.4, 3);
-    if (m === "w") pfBurst2(x, y + b.height * 0.1, { n: nd, k: "sh", c: M, v0: 120, v1: 320, g: 620, dr: 0.6, l0: 0.6, l1: 1.1, s0: 3, s1: 6, a0: -Math.PI / 2, sp: 1.3, r: b.width * 0.3 });
+    if (m === "w") pfBurst2(x, y + b.height * 0.1, { n: nd, k: "sh", c: M2, v0: 120, v1: 320, g: 620, dr: 0.6, l0: 0.6, l1: 1.1, s0: 3, s1: 6, a0: -Math.PI / 2, sp: 1.3, r: b.width * 0.3 });
     else if (m === "m") pfBurst2(x, y, { n: nd + 4, k: "k", c: ["#fff6c0", "#ffd84a", "#ffb02e", "#ffffff"], v0: 200, v1: 480, g: 520, dr: 1.2, l0: 0.3, l1: 0.7, s0: 1.2, s1: 2.4, r: b.width * 0.3 });
     else if (m === "g") {
-      pfBurst2(x, y, { n: nd, k: "k", c: M, v0: 160, v1: 420, g: 420, dr: 1.4, s0: 1.4, s1: 2.6, r: b.width * 0.3 });
+      pfBurst2(x, y, { n: nd, k: "k", c: M2, v0: 160, v1: 420, g: 420, dr: 1.4, s0: 1.4, s1: 2.6, r: b.width * 0.3 });
       pfCoins2(x, y - b.height * 0.1, n > 2 ? 2 : 1);
-    } else pfBurst2(x, y, { n: nd, k: "sh", lt: 1, c: M, v0: 140, v1: 380, g: 380, dr: 0.9, l0: 0.6, l1: 1.1, s0: 3, s1: 6.5, r: b.width * 0.3 });
+    } else pfBurst2(x, y, { n: nd, k: "sh", lt: 1, c: M2, v0: 140, v1: 380, g: 380, dr: 0.9, l0: 0.6, l1: 1.1, s0: 3, s1: 6.5, r: b.width * 0.3 });
     pfBurst2(x, y, { n: 4 + n * 2, k: "g", c: RC, v0: 40, v1: 140, g: -20, dr: 1.5, l0: 0.5, l1: 1, s0: 6, s1: 13, r: b.width * 0.35 });
     pfBurst2(x, y - b.height * 0.1, { n: 2 + n, k: "st", c: RC, v0: 40, v1: 160, g: 0, dr: 1.8, l0: 0.5, l1: 0.9, s0: 5, s1: 9, r: b.width * 0.4 });
     ci.querySelectorAll(".ck path").forEach((p, i) => {
@@ -17100,9 +17748,9 @@ var _a, _b, _c, _d, _e;
     requestAnimationFrame(dkPickFx2);
     requestAnimationFrame(() => rbFit2($("deckov")));
   }, dkMini2 = function() {
-    const M = $("dkmini");
-    if (!M) return;
-    const d = myDeck2(), S2 = DKSW, R0 = M.querySelector(".mr");
+    const M2 = $("dkmini");
+    if (!M2) return;
+    const d = myDeck2(), S2 = DKSW, R0 = M2.querySelector(".mr");
     R0.innerHTML = "";
     d.forEach((k, i) => {
       const t = document.createElement("div");
@@ -17114,13 +17762,13 @@ var _a, _b, _c, _d, _e;
       if (icons[k]) x.drawImage(icons[k], 0, 0);
       R0.appendChild(t);
     });
-    M.classList.toggle("sw", !!S2);
-    M.querySelector(".mh").innerHTML = !S2 ? "<span>Tu baraja \xB7 \u26A1 " + dkAvg2(d) + ' \xB7 toca una carta para cambiarla</span><button class="dkib" data-a="up">\u25B2 Arriba</button>' : `<span>${S2.i < 0 ? "Toca la carta que sale por <b>" + C[S2.k].n + "</b>" : "Elige abajo la carta que entra por <b>" + C[S2.k].n + "</b>"}</span><button class="dkib" data-a="inf">\u2139\uFE0F</button><button class="dkib" data-a="x">\u2716</button>`;
+    M2.classList.toggle("sw", !!S2);
+    M2.querySelector(".mh").innerHTML = !S2 ? "<span>Tu baraja \xB7 \u26A1 " + dkAvg2(d) + ' \xB7 toca una carta para cambiarla</span><button class="dkib" data-a="up">\u25B2 Arriba</button>' : `<span>${S2.i < 0 ? "Toca la carta que sale por <b>" + C[S2.k].n + "</b>" : "Elige abajo la carta que entra por <b>" + C[S2.k].n + "</b>"}</span><button class="dkib" data-a="inf">\u2139\uFE0F</button><button class="dkib" data-a="x">\u2716</button>`;
   }, dkMiniPos2 = function() {
-    const M = $("dkmini"), o = $("deckov");
-    if (!M || o.hidden) return;
+    const M2 = $("dkmini"), o = $("deckov");
+    if (!M2 || o.hidden) return;
     const g = $("dkgrid").getBoundingClientRect();
-    M.classList.toggle("on", g.bottom < (M.offsetHeight || 90) * 0.55);
+    M2.classList.toggle("on", g.bottom < (M2.offsetHeight || 90) * 0.55);
   }, dkHint2 = function() {
     dkMini2();
     requestAnimationFrame(dkMiniPos2);
@@ -17237,9 +17885,9 @@ var _a, _b, _c, _d, _e;
     setTimeout(() => {
       dkLand2(eIn);
       if (j >= 0) dkLand2(eOut);
-      const M = $("dkmini");
-      if (M && M.classList.contains("on")) {
-        const m = M.querySelector(`.mc[data-i="${i}"]`);
+      const M2 = $("dkmini");
+      if (M2 && M2.classList.contains("on")) {
+        const m = M2.querySelector(`.mc[data-i="${i}"]`);
         if (m) {
           const b = m.getBoundingClientRect();
           dkSpark2(b.left + b.width / 2, b.top + b.height / 2, 8, DKRC[rar(k)], 34);
@@ -19792,6 +20440,7 @@ var _a, _b, _c, _d, _e;
     }
   }, start2 = function() {
     FASE("empieza una batalla");
+    setTimeout(marSync2, 0);
     if (PORTON) {
       PORTON = 0;
       document.body.classList.remove("porton");
@@ -20223,19 +20872,30 @@ var _a, _b, _c, _d, _e;
       PORTUT = 0;
       setTimeout(tutShow2, 450);
     }
+    marSync2();
+  }, fitK2 = function(root, vr3, els) {
+    if (!root || root.hidden) return;
+    let k = 1;
+    root.style.setProperty(vr3, "1");
+    for (let it = 0; it < 7; it++) {
+      let w = 1;
+      for (const e of els) {
+        const l = e.querySelector(".pbl") || e;
+        const cs = getComputedStyle(e), av = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2, tw = l === e ? e.scrollWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : l.offsetWidth;
+        if (av > 0 && tw > av) w = Math.min(w, av / tw);
+      }
+      if (w >= 1) break;
+      k = Math.max(0.35, k * w * 0.97);
+      root.style.setProperty(vr3, k.toFixed(3));
+    }
   }, portFit2 = function() {
     const p = $("portada");
     if (!p || p.hidden) return;
-    for (const e of p.querySelectorAll(".pbs,.pbj")) {
-      e.style.fontSize = "";
-      for (let i = 0; i < 3; i++) {
-        const sw = e.scrollWidth, cw = e.clientWidth;
-        if (!cw || sw <= cw + 1) break;
-        e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * cw / sw * 0.96).toFixed(1) + "px";
-      }
-    }
+    fitK2(p, "--pfk", p.querySelectorAll(".pbj,.pbs"));
+    const c = $("pcreds");
+    if (!c.hidden) fitK2(c, "--pck", c.querySelectorAll("h2"));
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, iconHi = iconHi2, icPut = icPut2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, ncPlay = ncPlay2, ncShield = ncShield2, ncZap = ncZap2, ncCryo = ncCryo2, ncVfx = ncVfx2, ncDie = ncDie2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, rbFit = rbFit2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, denB = denB2, dqSet = dqSet2, dqPerf = dqPerf2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apL = apL2, apN = apN2, apT = apT2, apIc = apIc2, apSube = apSube2, apBar = apBar2, chYa = chYa2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2, portSale = portSale2, portFit = portFit2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, iconHi = iconHi2, icPut = icPut2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, marchaMk = marchaMk2, marLv = marLv2, marWant = marWant2, marTick = marTick2, marSync = marSync2, musUI = musUI2, setMus = setMus2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, ncPlay = ncPlay2, ncShield = ncShield2, ncZap = ncZap2, ncCryo = ncCryo2, ncVfx = ncVfx2, ncDie = ncDie2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, rbFit = rbFit2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, denB = denB2, dqSet = dqSet2, dqPerf = dqPerf2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apL = apL2, apN = apN2, apT = apT2, apIc = apIc2, apSube = apSube2, apBar = apBar2, chYa = chYa2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2, portSale = portSale2, fitK = fitK2, portFit = portFit2;
   const FASE = (t) => {
     try {
       if (window.Nativo && Nativo.fase) Nativo.fase(String(t));
@@ -20614,6 +21274,11 @@ var _a, _b, _c, _d, _e;
     A.on = localStorage.getItem("asedio-snd") !== "0";
   } catch (e) {
   }
+  A.mon = true;
+  try {
+    A.mon = localStorage.getItem("asedio-mus") !== "0";
+  } catch (e) {
+  }
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
   const THR = { shieldclang: 0.1, hoverloop: 0.5, teslazap: 0.07, freeze: 0.3, iceshatter: 0.3, cryo: 0.3, fortshot: 0.12, hqdrum: 0.5, empstorm: 0.5, inferno: 0.5, jetpass: 0.8, salvo: 0.25, cardspin: 0.08, cardslam: 0.2, cardswipe: 0.08, copyin: 0.03, chland: 0.3, chbeat: 0.25, chnote: 0.05, chswell: 0.3, chboom: 0.3, chshatter: 0.3, coinrain: 0.35, chchoir: 0.6, fwlaunch: 0.1, fwpop: 0.07, cardc: 0.05, sparkle: 0.09, barfill: 0.25, cntdone: 0.1, sumtick: 0.03, btnpop: 0.2, chclose: 0.2, bolt: 0.07, chtap: 0.05, cntup: 0.03, vpop: 0.05, cardflip: 0.05, cardout: 0.05, cardaway: 0.05, zap: 0.06, mechstep1: 0.12, rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
   const MEL = [
@@ -20623,9 +21288,43 @@ var _a, _b, _c, _d, _e;
     [74, -1, 71, -1, 67, -1, 71, -1, 74, -1, -1, -1, 72, -1, 71, -1]
   ];
   const BAS = [45, 41, 48, 43], ARP = [[57, 60, 64], [53, 57, 60], [55, 60, 64], [55, 59, 62]];
+  const MUSOK = !navigator.webdriver || !!window.__MUSICA;
+  const M = { e: null, i: 0, tb: 0, tid: 0, lv: -1, n: 0 };
+  const pHold = (p, t) => {
+    if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t);
+    else {
+      const v = p.value;
+      p.cancelScheduledValues(t);
+      p.setValueAtTime(v, t);
+    }
+  };
+  $("pmus").addEventListener("click", () => {
+    audio2();
+    const on = !(A.on && A.mon);
+    setMus2(on);
+    if (on) sfx2("click", 0.5);
+  });
+  $("mmus").addEventListener("click", () => {
+    audio2();
+    const on = !(A.on && A.mon);
+    setMus2(on);
+    if (on) sfx2("click", 0.5);
+  });
+  musUI2();
+  for (const ev of ["pointerdown", "touchend", "keydown"]) addEventListener(ev, () => {
+    if (MUSOK && A.on && A.mon && (!A.ctx || A.ctx.state !== "running")) {
+      audio2();
+      setTimeout(marSync2, 0);
+    }
+  }, { capture: true, passive: true });
+  setTimeout(() => {
+    marSync2();
+    setInterval(marSync2, 700);
+  }, 300);
   $("snd").classList.toggle("off", !A.on);
   $("snd").addEventListener("click", () => setSnd2(!A.on));
   document.addEventListener("visibilitychange", () => {
+    setTimeout(marSync2, 0);
     if (!A.ctx) return;
     if (document.hidden) A.ctx.suspend();
     else A.ctx.resume();
@@ -21778,10 +22477,7 @@ var _a, _b, _c, _d, _e;
   $("shopb2").onclick = () => openShop("end");
   $("sclose").onclick = () => {
     $("shop").hidden = true;
-    if (shFrom === "portada") {
-      $("portada").hidden = false;
-      requestAnimationFrame(portFit2);
-    } else if (shFrom === "end") {
+    if (shFrom === "end") {
       $("end").hidden = false;
       $("rec2").textContent = recTxt();
     } else {
@@ -21794,16 +22490,11 @@ var _a, _b, _c, _d, _e;
     sfx2("btnpop");
     portSale2();
   };
-  $("ptienda").onclick = () => {
-    audio2();
-    sfx2("click", 0.6);
-    if (PLAY) shTab = "oro";
-    openShop("portada");
-  };
   $("pcred").onclick = () => {
     audio2();
     sfx2("click", 0.6);
     $("pcreds").hidden = false;
+    portFit2();
   };
   $("pcrx").onclick = () => {
     sfx2("click", 0.5);
@@ -21815,6 +22506,11 @@ var _a, _b, _c, _d, _e;
   addEventListener("resize", () => requestAnimationFrame(portFit2));
   requestAnimationFrame(portFit2);
   setTimeout(portFit2, 400);
+  setTimeout(portFit2, 1500);
+  try {
+    document.fonts && document.fonts.ready.then(portFit2);
+  } catch (e) {
+  }
   $("play").onclick = () => {
     campExit2();
     desExit2();
@@ -21828,6 +22524,7 @@ var _a, _b, _c, _d, _e;
     $("end").hidden = true;
     renderDifs2();
     $("start").hidden = false;
+    setTimeout(marSync2, 50);
   };
   FASE("preparando la portada");
   newGame2(1);
