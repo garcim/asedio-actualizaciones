@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='11.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='11.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -11613,7 +11613,7 @@ var _a, _b, _c, _d, _e;
     return `<div class="lvb"><small>NV</small>${L}${apIc2() ? '<i class="donh">' + apIc2() + "</i>" : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}${RKSAFE.includes(i) && i ? ' <i class="rksf" title="Rango protegido">\u{1F6E1}\uFE0F</i>' : ""}<span class="rkb"><u style="width:${Math.round(f * 100)}%"></u></span></div><div class="rs"><span class="rm">premios \xD7${M.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
   }, cat2 = function(k) {
     const d = C[k];
-    return d.cap ? "cap" : d.spell ? "spell" : d.static || d.mine ? "def" : d.air ? "air" : /^(tanque|jeep|artilleria|antiaereo|blindado|cohetes|pesado)$/.test(k) ? "veh" : "inf";
+    return d.cap ? "cap" : d.spell ? "spell" : d.static || d.mine ? "def" : d.air ? "air" : /^(tanque|jeep|artilleria|antiaereo|blindado|cohetes|pesado|aerodeslizador)$/.test(k) ? "veh" : "inf";
   }, cardBg2 = function(g, k) {
     const ty = cat2(k), P = { inf: ["#7fb24a", "#2f5a1e"], veh: ["#9fb3b6", "#3d4c50"], air: ["#8fd3f5", "#2a6fb5"], spell: ["#9b5de5", "#2a1140"], cap: ["#5fd6c8", "#123d44"], def: ["#e2c48a", "#7a5a2e"] }[ty];
     const gr = g.createLinearGradient(0, 0, 0, IH);
@@ -11857,6 +11857,73 @@ var _a, _b, _c, _d, _e;
     const E = (d, vo, f) => noise2(d, vo * v, f, "lowpass", now, A.ech);
     const TP = (f, d, ty, vo, dl, sl) => tone2(f, d, ty, vo * v, now + (dl || 0), D, sl);
     switch (k) {
+      case "shieldup":
+        N(0.06, 0.3, 2500, "bandpass", 0, 3);
+        T(880, 0.25, "triangle", 0.12, 0.02, 0.98);
+        T(1320, 0.3, "sine", 0.08, 0.05);
+        N(0.2, 0.12, 5e3, "highpass", 0.05, 0, 0.6);
+        break;
+      case "shieldclang":
+        T(1900, 0.18, "square", 0.05, 0, 0.7);
+        T(2850, 0.14, "sine", 0.07, 0, 0.9);
+        N(0.04, 0.22, 4200, "bandpass", 0, 5);
+        break;
+      case "hover":
+        N(1.1, 0.35, 600, "bandpass", 0, 1.5, 2.2);
+        T(95, 1, "sawtooth", 0.08, 0, 1.6);
+        N(0.6, 0.15, 3e3, "highpass", 0.2, 0, 0.5);
+        break;
+      case "hoverloop":
+        N(0.9, 0.12, 700, "bandpass", 0, 1.5, 1.1);
+        T(110, 0.8, "sawtooth", 0.03, 0, 1.05);
+        break;
+      case "cryofly":
+        N(0.8, 0.2, 5e3, "highpass", 0, 0, 0.4);
+        T(1500, 0.7, "sine", 0.06, 0, 0.5);
+        break;
+      case "cryo":
+        N(0.12, 0.5, 1800, "bandpass", 0, 1);
+        N(0.7, 0.35, 7e3, "highpass", 0.02, 0, 0.3);
+        for (let i = 0; i < 6; i++) TP(2400 + i * 530, 0.35, "sine", 0.06, 0.03 + i * 0.05, 1.02);
+        T(140, 0.5, "sine", 0.3, 0, 0.4);
+        break;
+      case "freeze":
+        for (let i = 0; i < 9; i++) N(0.03, 0.12, 5e3 + i * 300, "bandpass", i * 0.045, 6);
+        TP(3520, 0.6, "sine", 0.04, 0.1);
+        break;
+      case "iceshatter":
+        for (let i = 0; i < 7; i++) {
+          N(0.05, 0.15, 4500 + i * 400, "bandpass", i * 0.03, 5);
+          TP(2200 + i * 380, 0.2, "triangle", 0.04, i * 0.03);
+        }
+        break;
+      case "teslahum":
+        T(60, 1.2, "sawtooth", 0.12, 0, 2);
+        T(120, 1.2, "square", 0.04, 0, 2);
+        N(1.2, 0.1, 3e3, "bandpass", 0, 4, 2);
+        break;
+      case "teslazap":
+        N(0.09, 0.4, 4200, "bandpass", 0, 2.5, 0.5);
+        T(1800, 0.06, "square", 0.06, 0, 0.3);
+        N(0.2, 0.18, 900, "lowpass", 0.02, 1);
+        T(70, 0.15, "sawtooth", 0.1, 0, 0.6);
+        break;
+      case "zeppelin":
+        T(70, 1.6, "sawtooth", 0.12, 0, 1.02);
+        T(105, 1.6, "triangle", 0.08, 0.05, 1.02);
+        N(1.6, 0.2, 400, "lowpass", 0, 0.7);
+        [55, 58, 62].forEach((m, i) => TP(hz(m), 0.6, "triangle", 0.08, 0.6 + i * 0.2));
+        break;
+      case "jetpack":
+        N(0.9, 0.45, 1200, "bandpass", 0, 0.9, 2.5);
+        N(0.5, 0.3, 300, "lowpass", 0, 0.7);
+        T(200, 0.8, "sawtooth", 0.06, 0, 2.2);
+        break;
+      case "valkyrie":
+        [67, 72, 76, 79].forEach((m, i) => T(hz(m), 0.3, "square", 0.06, i * 0.11));
+        T(hz(84), 0.7, "triangle", 0.12, 0.44);
+        T(hz(79), 0.7, "sine", 0.08, 0.44);
+        break;
       case "rtflag":
         N(0.09, 0.18, 1800, "bandpass", 0, 2);
         N(0.09, 0.16, 1500, "bandpass", 0.1, 2);
@@ -12831,6 +12898,7 @@ var _a, _b, _c, _d, _e;
     }
     rarFx2(k, team, x, y);
     lg7Cast2(k, team, x, y);
+    ncPlay2(k, team, x, y);
     {
       const ds = cd.cap ? "capfly" : { perro: "bark", granadero: "pin", pesado: "tracks", cohetes: "engine", furtivo: "jet", transporte: "rotor", bunker: "concrete", hospital: "tent", bombardeo: "siren", napalm: "napfly", kamikaze: "kamibuzz", cuartel: "build", blindado: "engine", antiaereo: "engine" }[cd.base || k];
       if (ds) sfx2(ds, team ? 0.5 : 0.9, x);
@@ -12898,6 +12966,10 @@ var _a, _b, _c, _d, _e;
   }, hurt2 = function(e, d) {
     var _a2, _b2;
     if (e.hp <= 0) return;
+    if (!e.tw && C[e.k] && C[e.k].arm) {
+      d *= C[e.k].arm;
+      ncShield2(e);
+    }
     if (e.bD > 0) {
       d *= 0.5;
       G.fx.push({ x: e.x, y: e.y - (e.air ? 0.55 : 0), t: 0, dur: 0.35, k: "hexhit", r: vr2(e) * 1.25 });
@@ -12911,6 +12983,10 @@ var _a, _b, _c, _d, _e;
       burst2(e.x, e.y, 12, "spark", { v: 3, dur: 0.6, sz: 0.08, col: "#c77dff" });
       burst2(e.x, e.y, 6, "ember", { v: 1.6, vz: 3, dur: 1, sz: 0.07, col: "#e2c2ff" });
       light2(e.x, e.y, 2.2, "#b46bff", 0.4, 0.9);
+    }
+    if (e.hp <= 0 && !e.tw && !e.nd && NCK[e.k]) {
+      e.nd = 1;
+      ncDie2(e);
     }
     if (e.hp <= 0 && !e.tw && !e.dfx && (e.k === "goliat" || e.k === "mecha" || e.k === "railgun" || e.k === "nodriza" || e.k === "fortin" || e.k === "cuartelg" || e.k === "halcon" || e.k === "tempestad")) {
       e.dfx = 1;
@@ -13330,7 +13406,7 @@ var _a, _b, _c, _d, _e;
     }
     return best;
   }, waypoint2 = function(u, tx, ty) {
-    if (u.air) return [tx, ty];
+    if (u.air || C[u.k].hov) return [tx, ty];
     const su = u.y < 16, st3 = ty < 16;
     if (su === st3) return [tx, ty];
     let bx = BR[0], bd = 1e9;
@@ -13407,7 +13483,7 @@ var _a, _b, _c, _d, _e;
         continue;
       }
       vfx2(u, dt);
-      const cd = C[u.k], sl = u.slow > 0 ? 0.4 : 1;
+      const cd = C[u.k], sl = u.slow > 0 ? u.frz > 0 ? 0.25 : 0.4 : 1;
       u.slow = Math.max(0, (u.slow || 0) - dt);
       u.cd -= dt * sl;
       u.rt -= dt;
@@ -13563,7 +13639,11 @@ var _a, _b, _c, _d, _e;
         turn2(u, Math.atan2(tg.y - u.y, tg.x - u.x), dt);
         if (u.cd <= 0) {
           u.cd = cd.as;
-          if (cd.r > 1.5) {
+          if (cd.chain) {
+            u.rk = 0.12;
+            u.la = G.t;
+            ncZap2(u, tg, cd);
+          } else if (cd.r > 1.5) {
             shotSfx2(u);
             {
               const fa = Math.atan2(tg.y - u.y, tg.x - u.x);
@@ -13646,7 +13726,7 @@ var _a, _b, _c, _d, _e;
             a.y = t.y + (a.y - t.y) / d * m;
           }
         }
-        if (a.y > RT && a.y < RB && !BR.some((b) => Math.abs(a.x - b) < 0.8)) {
+        if (a.y > RT && a.y < RB && !C[a.k].hov && !BR.some((b) => Math.abs(a.x - b) < 0.8)) {
           a.y = a.y < 16 ? RT : RB;
         }
       }
@@ -13658,6 +13738,10 @@ var _a, _b, _c, _d, _e;
         p.t += dt;
         if ((C[p.spell].base || p.spell) === "misil") G.fx.push({ x: p.x, y: p.y, t: 0, dur: p.spell === "nuclear" ? 1.2 : 0.6, k: "smk" });
         if (p.spell === "tormentaemp") burst2(p.x, p.y, 2, "spark", { v: 1, dur: 0.3, sz: 0.08, col: "#9fefff" });
+        if (p.spell === "criogenico") {
+          burst2(p.x, p.y, 2, "spark", { v: 0.6, dur: 0.5, sz: 0.07, col: "#dff8ff" });
+          if (Math.random() < 0.5) G.fx.push({ x: p.x, y: p.y, t: 0, dur: 0.5, k: "smk" });
+        }
         if ((C[p.spell].base || p.spell) === "napalm") {
           burst2(p.x, p.y, 1, "fire", { v: 0.6, dur: 0.35, sz: 0.25 });
           if (Math.random() < 0.5) G.fx.push({ x: p.x, y: p.y, t: 0, dur: 0.7, k: "smk" });
@@ -13733,6 +13817,7 @@ var _a, _b, _c, _d, _e;
           p.done = 1;
           const cd = C[p.spell];
           if (p.spell === "tormentaemp") lg7Hit2(p, cd);
+          if (p.spell === "criogenico") ncCryo2(p, cd);
           if (p.spell === "orbital") {
             shake2(8);
             burst2(p.tx, p.ty, 14, "fire", { v: 3, dur: 0.5, sz: 0.3, col: "#aaf8ff" });
@@ -13778,8 +13863,8 @@ var _a, _b, _c, _d, _e;
             burst2(p.tx, p.ty, 18, "smoke2", { v: 2, dur: 2.5, sz: 0.8 });
             light2(p.tx, p.ty, 6, "#ffd080", 0.3, 1.5);
           }
-          G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: cd.slow ? 1 : 0.6, k: cd.slow ? "web" : "boom", r: cd.rad });
-          sfx2(cd.slow ? "web" : "boomL", 1, p.tx);
+          G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: cd.slow ? 1 : 0.6, k: cd.frz ? "ring" : cd.slow ? "web" : "boom", r: cd.rad, c: "#bff4ff" });
+          sfx2(cd.frz ? "freeze" : cd.slow ? "web" : "boomL", 1, p.tx);
           if (cd.carpet) {
             setTimeout(() => sfx2("crack", 0.6, p.tx), 70);
             G.fx.push({ x: p.tx, y: p.ty, t: 0, dur: 0.5, k: "shock", r: cd.rad * 2.2 });
@@ -13795,7 +13880,10 @@ var _a, _b, _c, _d, _e;
           }
           for (const e of G.ents) if (e.hp > 0 && e.team !== p.team && d2(e, { x: p.tx, y: p.ty }) < cd.rad + e.rad * 0.5) {
             hurt2(e, (e.tw ? cd.td : cd.d) * (p.pw || 1));
-            if (cd.slow && !e.tw) e.slow = cd.slow;
+            if (cd.slow && !e.tw) {
+              e.slow = cd.slow;
+              if (cd.frz) e.frz = cd.slow;
+            }
           }
         }
         continue;
@@ -16039,6 +16127,7 @@ var _a, _b, _c, _d, _e;
   }, vfx2 = function(u, dt) {
     var _a2, _b2;
     const r = Math.random, az = u.air ? 0.55 : 0;
+    if (u.frz > 0 || NCK[u.k]) ncVfx2(u, dt);
     if (u.k === "goliat") {
       const b = (u.ang || 0) + Math.PI;
       for (const sd of [-0.35, 0.35]) if (r() < dt * (u.mv ? 7 : 3)) burst2(u.x + Math.cos(b + sd) * 1.15, u.y + Math.sin(b + sd) * 1.15, 1, "smoke2", { a: b, sp: 0.5, v: 0.9, vz: 1.6, dur: 1.6, sz: 0.36 });
@@ -16189,7 +16278,7 @@ var _a, _b, _c, _d, _e;
         const b = (u.ang || 0) + Math.PI;
         burst2(u.x + Math.cos(b) * 1, u.y + Math.sin(b) * 1, 1, "smoke2", { a: b, sp: 0.5, v: 0.6, dur: 1, sz: 0.2 });
       }
-    } else if ((u.bk || u.k) === "furtivo") {
+    } else if ((u.bk || u.k) === "furtivo" && u.k !== "valquiria") {
       const b = (u.ang || 0) + Math.PI, ex = u.x + Math.cos(b) * 0.75, ey = u.y - az + Math.sin(b) * 0.75;
       if (r() < dt * 30) burst2(ex, ey, 1, "fire", { a: b, sp: 0.25, v: 3, dur: 0.16, sz: 0.13 });
       if (r() < dt * 10) burst2(ex, ey, 1, "smoke2", { a: b, sp: 0.3, v: 1, dur: 0.8, sz: 0.14 });
@@ -16387,6 +16476,207 @@ var _a, _b, _c, _d, _e;
     sfx2(L ? "legend" : "epic", team ? 0.45 : 0.9, x);
     const ex = { heroe: "bugle", titan: "heavy", fantasma: "cloak", enjambre: "kamibuzz", leviatan: "rotor", fortaleza: "jet", especiales: "whoosh", incendiario: "flame", asalto: "rotor", elite: "click", tormenta: "thunder", goliat: "goliat", mecha: "mechstep", railgun: "railcharge", orbital: "orbcharge", nodriza: "carrier", fortin: "build", cuartelg: "bugle", tormentaemp: "thunder", infierno: "flame", halcon: "jet", tempestad: "railcharge" }[k];
     if (ex) setTimeout(() => sfx2(ex, team ? 0.4 : 0.8, x), L ? 380 : 220);
+  }, ncPlay2 = function(k, team, x, y) {
+    const v = team ? 0.45 : 0.9, g0 = G;
+    if (k === "escudero") {
+      sfx2("shieldup", v, x);
+      setTimeout(() => {
+        if (G === g0) {
+          for (const e of G.ents) if (e.k === "escudero" && e.dep && d2(e, { x, y }) < 1.5) G.fx.push({ x: e.x, y: e.y, t: 0, dur: 0.55, k: "hexhit", r: vr2(e) * 1.2 });
+        }
+      }, 200);
+      burst2(x, y, 8, "spark", { v: 2.5, dur: 0.35, sz: 0.07, col: "#ffe08a" });
+    } else if (k === "aerodeslizador") {
+      sfx2("hover", v, x);
+      G.fx.push({ x, y, t: 0, dur: 0.8, k: "ring", r: 1.8, c: "#e8f8ff" });
+      burst2(x, y, 12, inRiver2(x, y) ? "drop" : "dust", { v: 3, vz: 3, dur: 0.8, sz: 0.2 });
+    } else if (k === "criogenico") {
+      sfx2("cryofly", v, x);
+      G.fx.push({ x, y, t: 0, dur: 1, k: "tgt", r: C[k].rad });
+      light2(x, y, C[k].rad, "#7fd8ff", 0.25, 0.9);
+    } else if (k === "tesla") {
+      sfx2("teslahum", v, x);
+      for (let i = 0; i < 5; i++) setTimeout(() => {
+        if (G !== g0) return;
+        const a = Math.random() * 6.283;
+        G.fx.push({ x, y: y - 1.15, ex: x + Math.cos(a) * 1.7, ey: y + Math.sin(a) * 1.1, t: 0, dur: 0.25, k: "arc", c: "#7ff4ff", sd: Math.random() * 99 });
+        light2(x, y - 1, 1.6, "#7ff4ff", 0.15, 0.8);
+        if (i % 2 === 0) sfx2("teslazap", v * 0.6, x);
+      }, 300 + i * 130);
+    } else if (k === "zeppelin") {
+      sfx2("zeppelin", v, x);
+      G.fx.push({ x, y, t: 0, dur: 1.2, k: "ring", r: 3, c: "#ffffff" });
+      burst2(x, y, 10, "smoke2", { v: 1.2, dur: 1.6, sz: 0.5, col: "#e8ece8" });
+    } else if (k === "valquiria") {
+      sfx2("jetpack", v, x);
+      G.fx.push({ x, y, t: 0, dur: 0.7, k: "shock", r: 2.8 });
+      burst2(x, y, 14, "dust", { v: 3.5, dur: 0.8, sz: 0.3 });
+      burst2(x, y, 10, "fire", { v: 2, dur: 0.35, sz: 0.2 });
+      setTimeout(() => {
+        if (G === g0) sfx2("valkyrie", v, x);
+      }, 460);
+    }
+  }, ncShield2 = function(e) {
+    var _a2;
+    if (G.t - (e.shh || -9) < 0.22) return;
+    e.shh = G.t;
+    const a = (_a2 = e.ang) != null ? _a2 : 0, sx = e.x + Math.cos(a) * e.rad * 0.9, sy = e.y + Math.sin(a) * e.rad * 0.9;
+    burst2(sx, sy, 4, "spark", { a, sp: 1.6, v: 3, dur: 0.25, sz: 0.06, col: "#ffe9a0" });
+    light2(sx, sy, 0.9, "#ffe08a", 0.08, 0.7);
+    sfx2("shieldclang", e.team ? 0.25 : 0.45, e.x);
+  }, ncZap2 = function(u, tg, cd) {
+    const oy = u.y - 1.15;
+    let sx = u.x, sy = oy, cur = tg, dm = cd.d * (u.pw || 1) * (u.bA > 0 ? 1.6 : 1);
+    const hit = /* @__PURE__ */ new Set();
+    sfx2("teslazap", u.team ? 0.45 : 0.8, u.x);
+    light2(u.x, oy, 2.2, "#7ff4ff", 0.15, 1);
+    burst2(u.x, oy, 6, "spark", { v: 2.5, dur: 0.25, sz: 0.06, col: "#cff8ff" });
+    for (let n = 0; n < cd.chain && cur; n++) {
+      hit.add(cur);
+      const ty = cur.y - (cur.air ? 0.55 : 0) - (cur.tw ? cur.rad * 0.5 : 0);
+      G.fx.push({ x: sx, y: sy, ex: cur.x, ey: ty, t: 0, dur: 0.32, k: "arc", c: n ? "#9fd8ff" : "#7ff4ff", sd: Math.random() * 99, w: n ? 0.7 : 1 });
+      burst2(cur.x, ty, 5, "spark", { v: 3, dur: 0.3, sz: 0.06, col: "#dffcff" });
+      light2(cur.x, ty, 1.3, "#7ff4ff", 0.12, 0.8);
+      hurt2(cur, dm);
+      if (!cur.tw && cur.hp > 0) cur.slow = Math.max(cur.slow || 0, 0.35);
+      sx = cur.x;
+      sy = ty;
+      dm *= 0.65;
+      let nx = null, bd = 2.8;
+      for (const e of G.ents) {
+        if (hit.has(e) || e.tw || !canHit2(u, e)) continue;
+        const d = d2(e, cur);
+        if (d < bd) {
+          bd = d;
+          nx = e;
+        }
+      }
+      cur = nx;
+    }
+  }, ncCryo2 = function(p, cd) {
+    const x = p.tx, y = p.ty, g0 = G;
+    sfx2("cryo", 1, x);
+    G.flash = Math.max(G.flash || 0, 0.12);
+    shake2(2.5);
+    G.fx.push({ x, y, t: 0, dur: 2.4, k: "ice", r: cd.rad, sd: Math.random() * 99 });
+    G.fx.push({ x, y, t: 0, dur: 0.6, k: "ring", r: cd.rad * 1.25, c: "#ffffff" });
+    for (let i = 0; i < 3; i++) setTimeout(() => {
+      if (G === g0) G.fx.push({ x, y, t: 0, dur: 0.8, k: "ring", r: cd.rad * (0.5 + i * 0.4), c: i === 1 ? "#ffffff" : "#8fe8ff" });
+    }, i * 90);
+    burst2(x, y, 24, "spark", { v: 4.5, dur: 0.6, sz: 0.08, col: "#dff8ff" });
+    burst2(x, y, 14, "debris", { v: 3.5, vz: 7, dur: 1, sz: 0.1, col: "#bfefff" });
+    burst2(x, y, 6, "smoke2", { v: 1.4, dur: 1.8, sz: 0.5, col: "#e8f8ff" });
+    light2(x, y, cd.rad * 1.8, "#7fd8ff", 0.6, 1);
+    setTimeout(() => {
+      if (G !== g0) return;
+      burst2(x, y, 10, "spark", { v: 2, dur: 0.5, sz: 0.06, col: "#ffffff" });
+      sfx2("iceshatter", 0.6, x);
+    }, 2e3);
+  }, ncVfx2 = function(u, dt) {
+    const r = Math.random;
+    if (u.frz > 0) {
+      u.frz = Math.max(0, u.frz - dt);
+      if (r() < dt * 7) burst2(u.x + (r() - 0.5) * u.rad * 1.6, u.y - (u.air ? 0.55 : 0) + (r() - 0.5) * u.rad, 1, "spark", { v: 0.3, dur: 0.9, sz: 0.06, col: "#dff6ff" });
+      u.fzt = (u.fzt || 0) - dt;
+      if (u.fzt <= 0) {
+        u.fzt = 0.7;
+        G.fx.push({ x: u.x, y: u.y, t: 0, dur: 0.7, k: "ring", r: vr2(u) * 1.1, c: "#9fefff" });
+      }
+    }
+    const k = u.k;
+    if (!NCK[k]) return;
+    if (k === "aerodeslizador") {
+      if (u.mv) {
+        const b = (u.ang || 0) + Math.PI;
+        if (inRiver2(u.x, u.y)) {
+          if (r() < dt * 16) burst2(u.x + Math.cos(b) * 0.8 + (r() - 0.5) * 0.6, u.y + Math.sin(b) * 0.8, 2, "drop", { v: 1.6, vz: 3, dur: 0.6, sz: 0.06 });
+          u.wk = (u.wk || 0) - dt;
+          if (u.wk <= 0) {
+            u.wk = 0.3;
+            G.fx.push({ x: u.x, y: u.y, t: 0, dur: 1, k: "ripple", r: 1.1, c: "#effcff" });
+          }
+        } else if (r() < dt * 10) burst2(u.x + Math.cos(b) * 0.9, u.y + Math.sin(b) * 0.9, 1, "dust", { a: b, sp: 1.2, v: 1.5, dur: 0.7, sz: 0.28 });
+        u.hs = (u.hs || 0) - dt;
+        if (u.hs <= 0) {
+          u.hs = 1.1;
+          sfx2("hoverloop", u.team ? 0.1 : 0.18, u.x);
+        }
+      }
+    } else if (k === "tesla") {
+      u.tl = (u.tl || 0) - dt;
+      if (u.tl <= 0) {
+        u.tl = 0.45 + r() * 0.5;
+        const a = r() * 6.283;
+        G.fx.push({ x: u.x, y: u.y - 1.15, ex: u.x + Math.cos(a) * 0.7, ey: u.y - 1.15 + Math.sin(a) * 0.5, t: 0, dur: 0.12, k: "arc", c: "#9ff8ff", sd: r() * 99, w: 0.5 });
+        light2(u.x, u.y - 1.15, 1, "#7ff4ff", 0.12, 0.5);
+      }
+    } else if (k === "zeppelin") {
+      if (r() < dt * 3) burst2(u.x + (r() - 0.5) * 0.8, u.y - 0.25, 1, "smoke2", { v: 0.3, dur: 1.6, sz: 0.3, col: "#d8dcd8" });
+      u.zl = (u.zl || 0) - dt;
+      if (u.zl <= 0) {
+        u.zl = 1.2;
+        light2(u.x, u.y - 0.3, 1.2, "#ff3a3a", 0.2, 0.6);
+      }
+    } else if (k === "valquiria") {
+      const b = (u.ang || 0) + Math.PI;
+      for (const sd of [-1, 1]) {
+        const ex = u.x + Math.cos(b) * 0.2 - Math.sin(b) * sd * 0.18, ey = u.y - 0.35 + Math.sin(b) * 0.2 + Math.cos(b) * sd * 0.18;
+        if (r() < dt * 24) burst2(ex, ey, 1, "fire", { a: Math.PI / 2, sp: 0.4, v: 1.2, dur: 0.18, sz: 0.13 });
+      }
+      if (r() < dt * 6) burst2(u.x, u.y, 1, "dust", { v: 0.8, dur: 0.6, sz: 0.2 });
+      u.vl = (u.vl || 0) - dt;
+      if (u.vl <= 0) {
+        u.vl = 0.35;
+        light2(u.x, u.y - 0.3, 1.1, "#ffb347", 0.2, 0.5);
+      }
+      if (r() < dt * 4) burst2(u.x, u.y - 0.5, 1, "spark", { v: 0.6, dur: 0.5, sz: 0.05, col: "#ffe08a" });
+    }
+  }, ncDie2 = function(e) {
+    const x = e.x, y = e.y, g0 = G, k = e.k;
+    if (k === "escudero") {
+      burst2(x, y, 6, "debris", { v: 2.5, vz: 5, dur: 0.9, sz: 0.12, col: "#3a3f42" });
+      sfx2("shieldclang", 0.5, x);
+    } else if (k === "aerodeslizador") {
+      sfx2("boomS", 0.8, x);
+      G.fx.push({ x, y, t: 0, dur: 0.6, k: "boom", r: 1.5 });
+      if (inRiver2(x, y)) splash2(x, y, 1.2);
+      else {
+        burst2(x, y, 10, "debris", { v: 4, vz: 6, dur: 1.1, sz: 0.13 });
+        scar2("scorch", x, y, 1.1);
+      }
+      burst2(x, y, 4, "smoke2", { v: 0.8, dur: 2, sz: 0.45 });
+    } else if (k === "tesla") {
+      sfx2("teslazap", 1, x);
+      sfx2("emp", 0.6, x);
+      G.flash = Math.max(G.flash || 0, 0.18);
+      for (let i = 0; i < 6; i++) setTimeout(() => {
+        if (G !== g0) return;
+        const a = Math.random() * 6.283;
+        G.fx.push({ x, y: y - 1, ex: x + Math.cos(a) * 2.4, ey: y + Math.sin(a) * 1.8, t: 0, dur: 0.22, k: "arc", c: "#9ff8ff", sd: Math.random() * 99 });
+        if (i % 2) sfx2("teslazap", 0.5, x);
+      }, i * 90);
+      G.fx.push({ x, y, t: 0, dur: 0.7, k: "ring", r: 2.2, c: "#7ff4ff" });
+      burst2(x, y, 16, "spark", { v: 4, dur: 0.5, sz: 0.08, col: "#cff8ff" });
+      burst2(x, y, 10, "debris", { v: 3, vz: 6, dur: 1, sz: 0.12 });
+    } else if (k === "zeppelin") {
+      sfx2("boomL", 0.9, x);
+      shake2(4);
+      G.fx.push({ x, y: y - 0.55, t: 0, dur: 0.9, k: "boom", r: 2.4 });
+      burst2(x, y - 0.55, 18, "fire", { v: 3, dur: 0.7, sz: 0.4 });
+      burst2(x, y - 0.55, 8, "smoke2", { v: 1, dur: 2.6, sz: 0.6 });
+      for (let i = 0; i < 3; i++) setTimeout(() => {
+        if (G === g0) {
+          const ox = x + (Math.random() - 0.5) * 1.8, oy = y - 0.55 + (Math.random() - 0.5) * 1.2;
+          G.fx.push({ x: ox, y: oy, t: 0, dur: 0.5, k: "boom", r: 1.1 });
+          sfx2("boomS", 0.6, ox);
+        }
+      }, 200 + i * 170);
+    } else if (k === "valquiria") {
+      sfx2("boomS", 0.8, x);
+      G.fx.push({ x, y, t: 0, dur: 0.8, k: "beam", c: "#ffd84a" });
+      burst2(x, y - 0.55, 12, "fire", { v: 2.5, dur: 0.4, sz: 0.22 });
+      burst2(x, y - 0.55, 10, "spark", { v: 3, dur: 0.5, sz: 0.07, col: "#ffe08a" });
+    }
   }, deckFix2 = function(d) {
     const out = [];
     for (const k of d || []) if (C[k] && owned2(k) && !out.includes(k)) out.push(k);
@@ -16629,7 +16919,7 @@ var _a, _b, _c, _d, _e;
     P.querySelector("h2").textContent = d.n;
     const rc = { c: "#cfd6d9", r: "#ff9a2e", e: "#c77dff", l: "#ffd84a" }[r];
     P.querySelector(".dkr").innerHTML = `<span style="color:${rc}">${RARN[r]}${RBON[r] > 1 ? " \xB7 +" + Math.round((RBON[r] - 1) * 100) + " %" : ""}</span> \xB7 Nivel ${TI.lv[k] || 1}`;
-    const tg = d.cap ? "Potencia tus tropas" : d.spell ? "Hechizo de zona" : d.mine ? "Trampa" : d.static ? "Defensa" : d.bld ? "Ataca edificios" : d.heal ? "Cura aliados" : d.ha || d.air ? "Tierra y aire" : "Tierra";
+    const tg = d.cap ? "Potencia tus tropas" : d.frz ? "Congela la zona" : d.spell ? "Hechizo de zona" : d.mine ? "Trampa" : d.chain ? "Rayo en cadena" : d.hov ? "Cruza el r\xEDo" : d.arm ? "Escudo (\u221240 % da\xF1o)" : d.static ? "Defensa" : d.bld ? "Ataca edificios" : d.heal ? "Cura aliados" : d.ha || d.air ? "Tierra y aire" : "Tierra";
     P.querySelector(".dkst").innerHTML = `<span>\u26A1 Coste ${d.c}</span><span>\u{1F3AF} ${tg}</span>${d.hp > 1 ? `<span>\u2764 Vida ${Math.round(d.hp * m)}${d.cnt > 1 ? " \xD7" + d.cnt : ""}</span>` : ""}${d.d ? `<span>\u2694 Da\xF1o ${Math.round(d.d * m)}</span>` : ""}${d.heal ? `<span>\u2795 Cura ${Math.round(d.heal * m)}</span>` : ""}${d.dur ? `<span>\u23F1 ${d.dur} s</span>` : ""}${d.air ? "<span>\u2708\uFE0F Vuela</span>" : ""}${d.spl ? "<span>\u{1F4A5} Da\xF1o en \xE1rea</span>" : ""}`;
     const B = P.querySelector(".dkbt");
     B.innerHTML = "";
@@ -18385,6 +18675,73 @@ var _a, _b, _c, _d, _e;
           const gz = s * 1.6;
           c.drawImage(glowC2(f.c), fx - gz, fy - gz * 0.6, gz * 2, gz * 1.2);
           c.restore();
+        } else if (f.k === "arc") {
+          const ex = f.ex * s, ey = f.ey * s, sd = f.sd + Math.floor(f.t * 40), hs = (n) => {
+            const q = Math.sin(n * 127.1 + sd * 311.7) * 43758.5453;
+            return q - Math.floor(q);
+          }, dx = ex - fx, dy = ey - fy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, N = Math.max(4, Math.min(10, Math.round(L / s * 2.2))), pts2 = [];
+          for (let i = 0; i <= N; i++) {
+            const q = i / N, j = i && i < N ? (hs(i) - 0.5) * Math.min(L * 0.35, s * 0.9) : 0;
+            pts2.push([fx + dx * q + nx * j, fy + dy * q + ny * j]);
+          }
+          c.save();
+          c.globalCompositeOperation = "lighter";
+          c.lineJoin = "round";
+          const w = f.w || 1;
+          for (const [lw, col, al] of [[s * 0.2 * w, f.c, 0.35], [s * 0.08 * w, f.c, 0.9], [s * 0.03 * w, "#ffffff", 1]]) {
+            c.globalAlpha = al * (1 - k);
+            c.strokeStyle = col;
+            c.lineWidth = Math.max(1, lw);
+            c.beginPath();
+            pts2.forEach(([x2, y2], i) => i ? c.lineTo(x2, y2) : c.moveTo(x2, y2));
+            c.stroke();
+          }
+          c.restore();
+        } else if (f.k === "ice") {
+          const g = Math.min(1, k / 0.1), fd = k > 0.72 ? 1 - (k - 0.72) / 0.28 : 1, R = f.r * s, hs = (n) => {
+            const q = Math.sin(n * 91.7 + f.sd * 57.3) * 43758.5453;
+            return q - Math.floor(q);
+          };
+          c.save();
+          c.globalAlpha = 0.35 * fd;
+          const gg = c.createRadialGradient(fx, fy, 0, fx, fy, R);
+          gg.addColorStop(0, "#e8fbff");
+          gg.addColorStop(0.6, "#8fe0ff88");
+          gg.addColorStop(1, "#8fe0ff00");
+          c.fillStyle = gg;
+          c.beginPath();
+          c.ellipse(fx, fy, R, R * 0.62, 0, 0, 7);
+          c.fill();
+          const sp = [];
+          for (let i = 0; i < 15; i++) {
+            const a = hs(i) * 6.283, d = (0.15 + hs(i + 20) * 0.8) * R;
+            sp.push([fx + Math.cos(a) * d, fy + Math.sin(a) * d * 0.62, (0.35 + hs(i + 40) * 0.55) * s * (1.25 - d / R * 0.5), (0.08 + hs(i + 60) * 0.07) * s]);
+          }
+          sp.sort((a, b) => a[1] - b[1]);
+          for (const [x2, y2, h, w2] of sp) {
+            const hh = h * g;
+            c.globalAlpha = 0.92 * fd;
+            const lg = c.createLinearGradient(x2, y2 - hh, x2, y2);
+            lg.addColorStop(0, "#ffffff");
+            lg.addColorStop(0.5, "#aeeaff");
+            lg.addColorStop(1, "#3aa6e8");
+            c.fillStyle = lg;
+            c.strokeStyle = "#1a5a8a";
+            c.lineWidth = Math.max(1, s * 0.025);
+            c.beginPath();
+            c.moveTo(x2 - w2, y2);
+            c.lineTo(x2 - w2 * 0.6, y2 - hh * 0.75);
+            c.lineTo(x2, y2 - hh);
+            c.lineTo(x2 + w2 * 0.6, y2 - hh * 0.75);
+            c.lineTo(x2 + w2, y2);
+            c.closePath();
+            c.fill();
+            c.stroke();
+            c.globalAlpha = 0.7 * fd;
+            c.fillStyle = "#ffffff";
+            c.fillRect(x2 - w2 * 0.35, y2 - hh * 0.7, Math.max(1, w2 * 0.2), hh * 0.5);
+          }
+          c.restore();
         } else if (f.k === "link") {
           c.save();
           c.globalCompositeOperation = "lighter";
@@ -18956,7 +19313,7 @@ var _a, _b, _c, _d, _e;
       if (k) {
         const d = C[k], m = lvM(k), r = rar(k);
         ci.style.setProperty("--rc", { c: "#cfd6d9", r: "#ff9a2e", e: "#c77dff", l: "#ffd84a" }[r]);
-        const tg = d.cap ? "Potencia tus tropas" : d.spell ? "Hechizo de zona" : d.mine ? "Trampa" : d.static ? "Defensa" : d.bld ? "Ataca edificios" : d.heal ? "Cura aliados" : d.ha || d.air ? "Tierra y aire" : "Tierra";
+        const tg = d.cap ? "Potencia tus tropas" : d.frz ? "Congela la zona" : d.spell ? "Hechizo de zona" : d.mine ? "Trampa" : d.chain ? "Rayo en cadena" : d.hov ? "Cruza el r\xEDo" : d.arm ? "Escudo (\u221240 % da\xF1o)" : d.static ? "Defensa" : d.bld ? "Ataca edificios" : d.heal ? "Cura aliados" : d.ha || d.air ? "Tierra y aire" : "Tierra";
         ci.innerHTML = `<b>${d.n}</b><span class="rt">${RARN[r]}${RBON[r] > 1 ? " +" + Math.round((RBON[r] - 1) * 100) + "%" : ""}</span><span class="st">${d.hp ? `<span>\u2764 ${Math.round(d.hp * m)}${d.cnt > 1 ? "\xD7" + d.cnt : ""}</span>` : ""}${d.d ? `<span>\u2694 ${Math.round(d.d * m)}</span>` : ""}<span>\u{1F3AF} ${tg}</span></span>`;
         ci.classList.add("on");
       } else ci.classList.remove("on");
@@ -19474,7 +19831,7 @@ var _a, _b, _c, _d, _e;
       it(P.ic, P.n, "+ " + P.oro + " \u{1FA99} de regalo", `<button data-buy="pp:${id2}">${pr(id2)}</button>`);
     }
   };
-  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apL = apL2, apN = apN2, apT = apT2, apIc = apIc2, apSube = apSube2, apBar = apBar2, chYa = chYa2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
+  var skImg = skImg2, setSkin = setSkin2, saveTI = saveTI2, mix = mix2, rrect = rrect2, el = el2, im = im2, spr = spr2, spr0 = spr02, fireB = fireB2, shdC = shdC2, exFrames = exFrames2, glowC = glowC2, blob = blob2, emergFx = emergFx2, liteAnims = liteAnims2, gbInit = gbInit2, GL = GL2, coneC = coneC2, cauC = cauC2, cauP = cauP2, inRiver = inRiver2, bglMake = bglMake2, scar = scar2, stamp = stamp2, splash = splash2, lavaGlow = lavaGlow2, auroraGL = auroraGL2, post = post2, perf = perf2, light = light2, crater = crater2, oct = oct2, lin = lin2, towerBase = towerBase2, drawTower = drawTower2, makeBg = makeBg2, art3Load = art3Load2, c3Get = c3Get2, c3Sz = c3Sz2, c3Pre = c3Pre2, c3Tint = c3Tint2, c3Dir = c3Dir2, c3Cell = c3Cell2, c3Sil = c3Sil2, c3Pick = c3Pick2, c3Shadow = c3Shadow2, c3Draw = c3Draw2, insig = insig2, rwList = rwList2, rwClaim = rwClaim2, rwShow = rwShow2, rwBadge = rwBadge2, rankHTML = rankHTML2, cat = cat2, cardBg = cardBg2, buildIcons = buildIcons2, drawIcon = drawIcon2, audio = audio2, tone = tone2, noise = noise2, sfx = sfx2, sched = sched2, music = music2, setSnd = setSnd2, tower = tower2, shuffle = shuffle2, turn = turn2, applyVent = applyVent2, newGame = newGame2, canPlace = canPlace2, play = play2, hurt = hurt2, burst = burst2, lg7Cast = lg7Cast2, lg7Hit = lg7Hit2, lg7Fire = lg7Fire2, spawnUnit = spawnUnit2, dl0 = dl02, shotNew = shotNew2, shotSfx = shotSfx2, shake = shake2, vr = vr2, canHit = canHit2, pickTarget = pickTarget2, waypoint = waypoint2, step = step2, ai = ai2, chSpark = chSpark2, chStar = chStar2, chestSVG = chestSVG2, chGive = chGive2, renderChests = renderChests2, chTap = chTap2, chOpen = chOpen2, pfXY = pfXY2, pfRun = pfRun2, pfAdd = pfAdd2, pfEmit = pfEmit2, pfInit = pfInit2, pfFree = pfFree2, pfFrame = pfFrame2, pfUpd = pfUpd2, pfDraw = pfDraw2, pfBeam = pfBeam2, pfLights = pfLights2, pfAmb = pfAmb2, pfAmb1 = pfAmb12, pfRing = pfRing2, pfBurst = pfBurst2, pfCoins = pfCoins2, pfSuck = pfSuck2, pfTrail = pfTrail2, pfFw = pfFw2, pfBoom = pfBoom2, pfBolts = pfBolts2, pfConf = pfConf2, pfShake = pfShake2, pfLand = pfLand2, chBeat = chBeat2, pfTap = pfTap2, pfOpenPre = pfOpenPre2, pfOpen = pfOpen2, pfOut = pfOut2, pfSus = pfSus2, pfFlip = pfFlip2, pfRR = pfRR2, chGlints = chGlints2, chTilt = chTilt2, pfSlam = pfSlam2, pfCopies = pfCopies2, pfAway = pfAway2, pfTick = pfTick2, pfPop = pfPop2, pfBarGo = pfBarGo2, pfNew = pfNew2, pfMed = pfMed2, pfTile = pfTile2, pfSumFx = pfSumFx2, chT = chT2, chClr = chClr2, chFF = chFF2, chFlash = chFlash2, chConf = chConf2, chShow = chShow2, chReveal = chReveal2, chKnock = chKnock2, chSteps = chSteps2, chCards = chCards2, chLeftN = chLeftN2, chNext = chNext2, chDy = chDy2, chRoll = chRoll2, chCard = chCard2, chMed = chMed2, chVent = chVent2, chSum = chSum2, chArt = chArt2, cardFace = cardFace2, cardBack = cardBack2, coinSVG = coinSVG2, bpInfo = bpInfo2, bpIco = bpIco2, cpAdd = cpAdd2, cpReady = cpReady2, cpUp = cpUp2, cpReadyN = cpReadyN2, bpGive = bpGive2, bpCan = bpCan2, bpPend = bpPend2, bpClaim = bpClaim2, popShow = popShow2, chOpenT = chOpenT2, bpNext = bpNext2, renderPass = renderPass2, openPass = openPass2, msNew = msNew2, ms = ms2, msEv = msEv2, msToast = msToast2, mkNow = mkNow2, mkUpd = mkUpd2, msClaim = msClaim2, renderMis = renderMis2, openMis = openMis2, st = st2, lgClaim = lgClaim2, renderLg = renderLg2, cupSVG = cupSVG2, torOpp = torOpp2, torPrize = torPrize2, renderTor = renderTor2, torJoin = torJoin2, torFight = torFight2, torResult = torResult2, torClaim = torClaim2, openTor = openTor2, lvClaim = lvClaim2, vfx = vfx2, gqCycle = gqCycle2, apOpen = apOpen2, campNiv = campNiv2, campPlay0 = campPlay02, campExit = campExit2, renderCamp = renderCamp2, openCamp = openCamp2, tutShow = tutShow2, confetti2 = confetti22, pityInit = pityInit2, chP = chP2, rarFx = rarFx2, ncPlay = ncPlay2, ncShield = ncShield2, ncZap = ncZap2, ncCryo = ncCryo2, ncVfx = ncVfx2, ncDie = ncDie2, deckFix = deckFix2, myDeck = myDeck2, rivalDeck = rivalDeck2, bossBan = bossBan2, dkAvg = dkAvg2, dkTile = dkTile2, renderDeck = renderDeck2, dkMini = dkMini2, dkMiniPos = dkMiniPos2, dkHint = dkHint2, dkFly = dkFly2, dkSpark = dkSpark2, dkLand = dkLand2, dkPickFx = dkPickFx2, dkAvgFx = dkAvgFx2, dkSwap = dkSwap2, dkInfo = dkInfo2, openDeck = openDeck2, dkBadge = dkBadge2, dkDeal = dkDeal2, dkTapDeck = dkTapDeck2, rtNeed = rtNeed2, rt = rt2, rtAdd = rtAdd2, rtFly = rtFly2, rtFlags = rtFlags2, rtBurst = rtBurst2, rtClaim = rtClaim2, infoShow = infoShow2, campPlay = campPlay2, desExit = desExit2, desPlay = desPlay2, desOpen = desOpen2, desStrip = desStrip2, bonPlay = bonPlay2, bonOpen = bonOpen2, bonStrip = bonStrip2, bonWheel = bonWheel2, dgState = dgState2, dgTxt = dgTxt2, dgOpen = dgOpen2, dgClaim = dgClaim2, dgHome = dgHome2, wbStrip = wbStrip2, rtStrip = rtStrip2, renderRoute = renderRoute2, rtNeedIdx = rtNeedIdx2, rtAmbient = rtAmbient2, rtShimmer = rtShimmer2, openRoute = openRoute2, pctS = pctS2, owned = owned2, rivalCan = rivalCan2, confetti = confetti3, end = end2, renderDifs = renderDifs2, draw = draw2, hud = hud2, renderCrowns = renderCrowns2, renderHand = renderHand2, toField = toField2, fixPos = fixPos2, dragShow = dragShow2, dragPt = dragPt2, fit = fit2, loop = loop2, start = start2, renderShop = renderShop2, apL = apL2, apN = apN2, apT = apT2, apIc = apIc2, apSube = apSube2, apBar = apBar2, chYa = chYa2, apGo = apGo2, oroGive = oroGive2, oroOdds = oroOdds2, oroClick = oroClick2, oroRender = oroRender2;
   const FASE = (t) => {
     try {
       if (window.Nativo && Nativo.fase) Nativo.fase(String(t));
@@ -19586,7 +19943,14 @@ var _a, _b, _c, _d, _e;
     tormentaemp: { n: "Tormenta EMP", c: 6, spell: 1, d: 260, td: 110, rad: 3.4, slow: 5, base: "emp" },
     infierno: { n: "Mar de llamas", c: 6, spell: 1, d: 0, td: 160, rad: 3.2, burn: 6, dps: 165, base: "napalm" },
     halcon: { n: "Escuadrilla Halc\xF3n", c: 6, hp: 520, d: 120, r: 2.6, s: 2.2, as: 1, cnt: 3, sz: 0.42, air: 1, ha: 1, pj: "rocket", psp: 12, base: "cazas" },
-    tempestad: { n: "Bater\xEDa Tempestad", c: 7, hp: 1050, d: 90, r: 7, s: 0.6, as: 3, cnt: 1, sz: 0.75, spl: 1.3, pj: "rocket", psp: 9, salvo: 10, base: "cohetes" }
+    tempestad: { n: "Bater\xEDa Tempestad", c: 7, hp: 1050, d: 90, r: 7, s: 0.6, as: 3, cnt: 1, sz: 0.75, spl: 1.3, pj: "rocket", psp: 9, salvo: 10, base: "cohetes" },
+    /* cartas nuevas (v11.9): arte y figura 3D propios (arte3d/kit3.js); efectos en el bloque NC */
+    escudero: { n: "Guardias de escudo", c: 3, hp: 430, d: 58, r: 0.8, s: 1, as: 1.2, cnt: 2, sz: 0.5, arm: 0.6, base: "recluta" },
+    aerodeslizador: { n: "Aerodeslizador", c: 4, hp: 760, d: 92, r: 3, s: 2.3, as: 0.9, cnt: 1, sz: 0.62, pj: "#ffd75a", hov: 1, base: "jeep" },
+    criogenico: { n: "Bomba criog\xE9nica", c: 3, spell: 1, d: 135, td: 50, rad: 2.6, slow: 5, frz: 1, base: "emp" },
+    tesla: { n: "Torre Tesla", c: 5, hp: 950, d: 95, r: 5.2, s: 0, as: 1.15, cnt: 1, sz: 0.62, ha: 1, static: 1, life: 32, pj: "#8ff4ff", chain: 3, base: "torreta" },
+    zeppelin: { n: "Dirigible de asalto", c: 6, hp: 1650, d: 185, r: 1.6, s: 0.55, as: 2, cnt: 1, sz: 0.95, air: 1, bld: 1, spl: 1.7, pj: "#333", drop: 2, dropk: "paraca", base: "bombardero" },
+    valquiria: { n: "Valquiria", c: 6, hp: 1e3, d: 140, r: 3, s: 1.7, as: 1.1, cnt: 1, sz: 0.6, air: 1, ha: 1, spl: 1, pj: "rocket", psp: 13, base: "furtivo" }
   };
   const DECK = Object.keys(C);
   const cv = document.getElementById("c"), cx = cv.getContext("2d"), $ = (i) => document.getElementById(i);
@@ -19745,8 +20109,8 @@ var _a, _b, _c, _d, _e;
   let A3T = 0;
   let A3F = 0;
   setTimeout(art3Load2, 0);
-  const C3M = { "antiaereo": { "cw": 156, "ch": 151, "ax": 77.9, "ay": 99.7, "ppw": 33.22, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "antitanque": { "cw": 153, "ch": 140, "ax": 77.9, "ay": 80.3, "ppw": 27.053, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "artilleria": { "cw": 153, "ch": 158, "ax": 77.9, "ay": 98.8, "ppw": 27.315, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "artpesada": { "cw": 167, "ch": 183, "ax": 85.5, "ay": 119.6, "ppw": 27.526, "rg": 82.5, "rows": 1, "fr": 1, "tipo": "veh" }, "asalto": { "cw": 176, "ch": 156, "ax": 88, "ay": 102.6, "ppw": 26.355, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "barricada": { "cw": 153, "ch": 131, "ax": 77.6, "ay": 76.9, "ppw": 32.701, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "bazuca": { "cw": 105, "ch": 124, "ax": 25.8, "ay": 104.6, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "blindado": { "cw": 152, "ch": 143, "ax": 77.4, "ay": 88.9, "ppw": 31.176, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "bombardero": { "cw": 202, "ch": 162, "ax": 99.4, "ay": 105.5, "ppw": 30.808, "rg": 100, "rows": 1, "fr": 1, "tipo": "air" }, "bunker": { "cw": 156, "ch": 138, "ax": 77.8, "ay": 78.7, "ppw": 36.765, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "cazas": { "cw": 176, "ch": 137, "ax": 88, "ay": 77.7, "ppw": 33.73, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "cohetes": { "cw": 156, "ch": 151, "ax": 77.9, "ay": 99.7, "ppw": 33.22, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "comando": { "cw": 70, "ch": 92, "ax": 25.8, "ay": 72.8, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "cuartel": { "cw": 159, "ch": 174, "ax": 81.5, "ay": 115, "ppw": 29.403, "rg": 80, "rows": 1, "fr": 1, "tipo": "est" }, "cuartelg": { "cw": 171, "ch": 182, "ax": 86.6, "ay": 118.2, "ppw": 29.065, "rg": 85, "rows": 1, "fr": 1, "tipo": "est" }, "drones": { "cw": 116, "ch": 91, "ax": 58, "ay": 66.7, "ppw": 48.246, "rg": 55, "rows": 1, "fr": 1, "tipo": "air" }, "dronmedico": { "cw": 121, "ch": 95, "ax": 60.5, "ay": 71.4, "ppw": 50.439, "rg": 57.5, "rows": 1, "fr": 1, "tipo": "air" }, "elite": { "cw": 98, "ch": 117, "ax": 25.8, "ay": 91.4, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "enjambre": { "cw": 106, "ch": 93, "ax": 57.1, "ay": 56.9, "ppw": 39.674, "rg": 55, "rows": 1, "fr": 1, "tipo": "air" }, "especiales": { "cw": 70, "ch": 94, "ax": 25.8, "ay": 74.5, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "fantasma": { "cw": 167, "ch": 137, "ax": 87.5, "ay": 74.7, "ppw": 34.813, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "fortaleza": { "cw": 211, "ch": 179, "ax": 102.7, "ay": 104.7, "ppw": 28.243, "rg": 105, "rows": 1, "fr": 1, "tipo": "air" }, "fortin": { "cw": 156, "ch": 142, "ax": 77.6, "ay": 83.3, "ppw": 33.442, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "franco": { "cw": 98, "ch": 117, "ax": 25.6, "ay": 91.4, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "furtivo": { "cw": 167, "ch": 137, "ax": 87.5, "ay": 74.7, "ppw": 34.813, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "furtivob": { "cw": 202, "ch": 165, "ax": 102.6, "ay": 85.3, "ppw": 26.194, "rg": 100, "rows": 1, "fr": 1, "tipo": "air" }, "fusileros": { "cw": 79, "ch": 95, "ax": 25.8, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "goliat": { "cw": 225, "ch": 207, "ax": 93.8, "ay": 136.4, "ppw": 35.339, "rg": 92.5, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -11.4] }, "granadero": { "cw": 61, "ch": 89, "ax": 30.2, "ay": 69.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "halcon": { "cw": 176, "ch": 137, "ax": 88, "ay": 77.9, "ppw": 33.73, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "helicoptero": { "cw": 176, "ch": 149, "ax": 88, "ay": 102.6, "ppw": 26.355, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "heroe": { "cw": 75, "ch": 101, "ax": 27.7, "ay": 80.2, "ppw": 46.957, "rg": 54, "rows": 3, "fr": 3, "tipo": "inf" }, "hospital": { "cw": 155, "ch": 160, "ax": 76.1, "ay": 102.3, "ppw": 27.472, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "incendiario": { "cw": 198, "ch": 193, "ax": 76.7, "ay": 131.1, "ppw": 37.133, "rg": 75, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -10.6] }, "ingeniero": { "cw": 72, "ch": 93, "ax": 30.2, "ay": 73.6, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "jeep": { "cw": 149, "ch": 146, "ax": 71.7, "ay": 92.1, "ppw": 43.777, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "kamikaze": { "cw": 106, "ch": 93, "ax": 57.1, "ay": 56.9, "ppw": 39.674, "rg": 55, "rows": 1, "fr": 1, "tipo": "air" }, "lanzallamas": { "cw": 86, "ch": 99, "ax": 26.4, "ay": 79.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "leviatan": { "cw": 211, "ch": 168, "ax": 105.5, "ay": 113.6, "ppw": 20.353, "rg": 102.5, "rows": 1, "fr": 1, "tipo": "air" }, "mecha": { "cw": 147, "ch": 192, "ax": 69, "ay": 154.2, "ppw": 45.82, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "medico": { "cw": 62, "ch": 94, "ax": 30.2, "ay": 74.5, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "minas": { "cw": 116, "ch": 91, "ax": 58, "ay": 45.1, "ppw": 22.917, "rg": 55, "rows": 1, "fr": 1, "tipo": "est" }, "misilmovil": { "cw": 156, "ch": 143, "ax": 77.7, "ay": 92.5, "ppw": 28.687, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "mortero": { "cw": 78, "ch": 100, "ax": 43.1, "ay": 80.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "motoristas": { "cw": 126, "ch": 124, "ax": 62.8, "ay": 83.4, "ppw": 49.377, "rg": 60, "rows": 1, "fr": 1, "tipo": "veh" }, "nodriza": { "cw": 213, "ch": 178, "ax": 106.1, "ay": 109, "ppw": 35.052, "rg": 105, "rows": 1, "fr": 1, "tipo": "air" }, "paraca": { "cw": 81, "ch": 95, "ax": 28.1, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "peloton": { "cw": 79, "ch": 95, "ax": 25.8, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "perro": { "cw": 85, "ch": 84, "ax": 39.6, "ay": 63.1, "ppw": 32.685, "rg": 42, "rows": 1, "fr": 1, "tipo": "inf" }, "pesado": { "cw": 217, "ch": 207, "ax": 86.5, "ay": 136.4, "ppw": 35.333, "rg": 85, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -10.9] }, "railgun": { "cw": 146, "ch": 152, "ax": 67.8, "ay": 98.7, "ppw": 27.919, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "recluta": { "cw": 79, "ch": 95, "ax": 25.8, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "tanque": { "cw": 198, "ch": 193, "ax": 76.7, "ay": 131.1, "ppw": 37.133, "rg": 75, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -10.6] }, "tempestad": { "cw": 186, "ch": 171, "ax": 92.6, "ay": 110.4, "ppw": 34.424, "rg": 90, "rows": 1, "fr": 1, "tipo": "veh" }, "titan": { "cw": 224, "ch": 212, "ax": 91.4, "ay": 139, "ppw": 35.834, "rg": 90, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -11.3] }, "torreta": { "cw": 155, "ch": 157, "ax": 77.4, "ay": 98.9, "ppw": 50.812, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "transporte": { "cw": 206, "ch": 164, "ax": 103, "ay": 113.1, "ppw": 21.277, "rg": 100, "rows": 1, "fr": 1, "tipo": "air" } };
-  const C3 = {}, C3SE = Math.sin(50 * Math.PI / 180), C3CE = Math.cos(50 * Math.PI / 180), C3DT = { inf: 3, veh: 3.3, air: 3.7, est: 2.8 }, C3D = {}, C3FIX = { hospital: 7, cuartel: 7, cuartelg: 7, barricada: 8, minas: 8 };
+  const C3M = { "aerodeslizador": { "cw": 166, "ch": 150, "ax": 83, "ay": 91, "ppw": 33.557, "rg": 80, "rows": 1, "fr": 1, "tipo": "veh" }, "antiaereo": { "cw": 156, "ch": 151, "ax": 77.9, "ay": 99.7, "ppw": 33.22, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "antitanque": { "cw": 153, "ch": 140, "ax": 77.9, "ay": 80.3, "ppw": 27.053, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "artilleria": { "cw": 153, "ch": 158, "ax": 77.9, "ay": 98.8, "ppw": 27.315, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "artpesada": { "cw": 167, "ch": 183, "ax": 85.5, "ay": 119.6, "ppw": 27.526, "rg": 82.5, "rows": 1, "fr": 1, "tipo": "veh" }, "asalto": { "cw": 176, "ch": 156, "ax": 88, "ay": 102.6, "ppw": 26.355, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "barricada": { "cw": 153, "ch": 131, "ax": 77.6, "ay": 76.9, "ppw": 32.701, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "bazuca": { "cw": 105, "ch": 124, "ax": 25.8, "ay": 104.6, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "blindado": { "cw": 152, "ch": 143, "ax": 77.4, "ay": 88.9, "ppw": 31.176, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "bombardero": { "cw": 202, "ch": 162, "ax": 99.4, "ay": 105.5, "ppw": 30.808, "rg": 100, "rows": 1, "fr": 1, "tipo": "air" }, "bunker": { "cw": 156, "ch": 138, "ax": 77.8, "ay": 78.7, "ppw": 36.765, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "cazas": { "cw": 176, "ch": 137, "ax": 88, "ay": 77.7, "ppw": 33.73, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "cohetes": { "cw": 156, "ch": 151, "ax": 77.9, "ay": 99.7, "ppw": 33.22, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "comando": { "cw": 70, "ch": 92, "ax": 25.8, "ay": 72.8, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "cuartel": { "cw": 159, "ch": 174, "ax": 81.5, "ay": 115, "ppw": 29.403, "rg": 80, "rows": 1, "fr": 1, "tipo": "est" }, "cuartelg": { "cw": 171, "ch": 182, "ax": 86.6, "ay": 118.2, "ppw": 29.065, "rg": 85, "rows": 1, "fr": 1, "tipo": "est" }, "drones": { "cw": 116, "ch": 91, "ax": 58, "ay": 66.7, "ppw": 48.246, "rg": 55, "rows": 1, "fr": 1, "tipo": "air" }, "dronmedico": { "cw": 121, "ch": 95, "ax": 60.5, "ay": 71.4, "ppw": 50.439, "rg": 57.5, "rows": 1, "fr": 1, "tipo": "air" }, "elite": { "cw": 98, "ch": 117, "ax": 25.8, "ay": 91.4, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "enjambre": { "cw": 106, "ch": 93, "ax": 57.1, "ay": 56.9, "ppw": 39.674, "rg": 55, "rows": 1, "fr": 1, "tipo": "air" }, "escudero": { "cw": 82, "ch": 100, "ax": 35.3, "ay": 74.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "especiales": { "cw": 70, "ch": 94, "ax": 25.8, "ay": 74.5, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "fantasma": { "cw": 167, "ch": 137, "ax": 87.5, "ay": 74.7, "ppw": 34.813, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "fortaleza": { "cw": 211, "ch": 179, "ax": 102.7, "ay": 104.7, "ppw": 28.243, "rg": 105, "rows": 1, "fr": 1, "tipo": "air" }, "fortin": { "cw": 156, "ch": 142, "ax": 77.6, "ay": 83.3, "ppw": 33.442, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "franco": { "cw": 98, "ch": 117, "ax": 25.6, "ay": 91.4, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "furtivo": { "cw": 167, "ch": 137, "ax": 87.5, "ay": 74.7, "ppw": 34.813, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "furtivob": { "cw": 202, "ch": 165, "ax": 102.6, "ay": 85.3, "ppw": 26.194, "rg": 100, "rows": 1, "fr": 1, "tipo": "air" }, "fusileros": { "cw": 79, "ch": 95, "ax": 25.8, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "goliat": { "cw": 225, "ch": 207, "ax": 93.8, "ay": 136.4, "ppw": 35.339, "rg": 92.5, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -11.4] }, "granadero": { "cw": 61, "ch": 89, "ax": 30.2, "ay": 69.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "halcon": { "cw": 176, "ch": 137, "ax": 88, "ay": 77.9, "ppw": 33.73, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "helicoptero": { "cw": 176, "ch": 149, "ax": 88, "ay": 102.6, "ppw": 26.355, "rg": 85, "rows": 1, "fr": 1, "tipo": "air" }, "heroe": { "cw": 75, "ch": 101, "ax": 27.7, "ay": 80.2, "ppw": 46.957, "rg": 54, "rows": 3, "fr": 3, "tipo": "inf" }, "hospital": { "cw": 155, "ch": 160, "ax": 76.1, "ay": 102.3, "ppw": 27.472, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "incendiario": { "cw": 198, "ch": 193, "ax": 76.7, "ay": 131.1, "ppw": 37.133, "rg": 75, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -10.6] }, "ingeniero": { "cw": 72, "ch": 93, "ax": 30.2, "ay": 73.6, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "jeep": { "cw": 149, "ch": 146, "ax": 71.7, "ay": 92.1, "ppw": 43.777, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "kamikaze": { "cw": 106, "ch": 93, "ax": 57.1, "ay": 56.9, "ppw": 39.674, "rg": 55, "rows": 1, "fr": 1, "tipo": "air" }, "lanzallamas": { "cw": 86, "ch": 99, "ax": 26.4, "ay": 79.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "leviatan": { "cw": 211, "ch": 168, "ax": 105.5, "ay": 113.6, "ppw": 20.353, "rg": 102.5, "rows": 1, "fr": 1, "tipo": "air" }, "mecha": { "cw": 147, "ch": 192, "ax": 69, "ay": 154.2, "ppw": 45.82, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "medico": { "cw": 62, "ch": 94, "ax": 30.2, "ay": 74.5, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "minas": { "cw": 116, "ch": 91, "ax": 58, "ay": 45.1, "ppw": 22.917, "rg": 55, "rows": 1, "fr": 1, "tipo": "est" }, "misilmovil": { "cw": 156, "ch": 143, "ax": 77.7, "ay": 92.5, "ppw": 28.687, "rg": 75, "rows": 1, "fr": 1, "tipo": "veh" }, "mortero": { "cw": 78, "ch": 100, "ax": 43.1, "ay": 80.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "motoristas": { "cw": 126, "ch": 124, "ax": 62.8, "ay": 83.4, "ppw": 49.377, "rg": 60, "rows": 1, "fr": 1, "tipo": "veh" }, "nodriza": { "cw": 213, "ch": 178, "ax": 106.1, "ay": 109, "ppw": 35.052, "rg": 105, "rows": 1, "fr": 1, "tipo": "air" }, "paraca": { "cw": 81, "ch": 95, "ax": 28.1, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "peloton": { "cw": 79, "ch": 95, "ax": 25.8, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "perro": { "cw": 85, "ch": 84, "ax": 39.6, "ay": 63.1, "ppw": 32.685, "rg": 42, "rows": 1, "fr": 1, "tipo": "inf" }, "pesado": { "cw": 217, "ch": 207, "ax": 86.5, "ay": 136.4, "ppw": 35.333, "rg": 85, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -10.9] }, "railgun": { "cw": 146, "ch": 152, "ax": 67.8, "ay": 98.7, "ppw": 27.919, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "recluta": { "cw": 79, "ch": 95, "ax": 25.8, "ay": 75.7, "ppw": 43.478, "rg": 50, "rows": 3, "fr": 3, "tipo": "inf" }, "tanque": { "cw": 198, "ch": 193, "ax": 76.7, "ay": 131.1, "ppw": 37.133, "rg": 75, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -10.6] }, "tempestad": { "cw": 186, "ch": 171, "ax": 92.6, "ay": 110.4, "ppw": 34.424, "rg": 90, "rows": 1, "fr": 1, "tipo": "veh" }, "tesla": { "cw": 156, "ch": 189, "ax": 77.7, "ay": 130.4, "ppw": 43.191, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "titan": { "cw": 224, "ch": 212, "ax": 91.4, "ay": 139, "ppw": 35.834, "rg": 90, "rows": 2, "fr": 1, "tipo": "veh", "tur": [0, -11.3] }, "torreta": { "cw": 155, "ch": 157, "ax": 77.4, "ay": 98.9, "ppw": 50.812, "rg": 75, "rows": 1, "fr": 1, "tipo": "est" }, "transporte": { "cw": 206, "ch": 164, "ax": 103, "ay": 113.1, "ppw": 21.277, "rg": 100, "rows": 1, "fr": 1, "tipo": "air" }, "valquiria": { "cw": 125, "ch": 116, "ax": 62.2, "ay": 88, "ppw": 31.55, "rg": 60, "rows": 1, "fr": 1, "tipo": "air" }, "zeppelin": { "cw": 214, "ch": 221, "ax": 110.5, "ay": 147.6, "ppw": 29.886, "rg": 107.5, "rows": 1, "fr": 1, "tipo": "air" } };
+  const C3 = {}, C3SE = Math.sin(50 * Math.PI / 180), C3CE = Math.cos(50 * Math.PI / 180), C3DT = { inf: 3, veh: 3.3, air: 3.7, est: 2.8 }, C3D = {}, C3FIX = { hospital: 7, cuartel: 7, cuartelg: 7, barricada: 8, minas: 8, tesla: 7 };
   let SK3 = null;
   const c3Sk = () => {
     const sk = SKINS[TI.skin];
@@ -19756,12 +20120,12 @@ var _a, _b, _c, _d, _e;
     const e = C3[k + "_" + t];
     return !!(e && e.src);
   };
-  const C3K = { furtivob: 0.85, perro: 1.2, bombardero: 0.88, fortaleza: 0.85, nodriza: 0.85, leviatan: 0.85, transporte: 0.9, drones: 0.82, dronmedico: 0.82 };
+  const C3K = { zeppelin: 0.86, valquiria: 1.05, furtivob: 0.85, perro: 1.2, bombardero: 0.88, fortaleza: 0.85, nodriza: 0.85, leviatan: 0.85, transporte: 0.9, drones: 0.82, dronmedico: 0.82 };
   const c3Top = (k, s, t) => {
     const m = C3M[k];
     return m && c3On(k, t) ? s * c3Sz2(k) / (2 * m.rg) * m.ay * 0.9 : 0;
   };
-  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro fusileros motoristas granadas", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker antitanque dronmedico barricada", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre artpesada misilmovil", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan furtivob goliat mecha railgun orbital nodriza fortin cuartelg tormentaemp infierno halcon tempestad" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
+  const RAR = { c: "recluta peloton cazas franco emp kamikaze minas medico perro fusileros motoristas granadas escudero", r: "drones mortero paraca jeep bazuca ingeniero lanzallamas torreta antiaereo misil furia escudo turbo granadero bunker antitanque dronmedico barricada aerodeslizador criogenico", e: "tanque comando helicoptero artilleria napalm cuartel recarga bombardero cohetes furtivo hospital bombardeo elite especiales incendiario asalto enjambre artpesada misilmovil tesla zeppelin", l: "blindado clon pesado transporte heroe titan fantasma tormenta fortaleza nuclear leviatan furtivob goliat mecha railgun orbital nodriza fortin cuartelg tormentaemp infierno halcon tempestad valquiria" }, RARN = { c: "COM\xDAN", r: "RARA", e: "\xC9PICA", l: "LEGENDARIA" };
   const RK = {};
   for (const r in RAR) for (const k of RAR[r].split(" ")) RK[k] = r;
   const rar = (k) => RK[k] || "c";
@@ -19820,7 +20184,7 @@ var _a, _b, _c, _d, _e;
   } catch (e) {
   }
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-  const THR = { fortshot: 0.12, hqdrum: 0.5, empstorm: 0.5, inferno: 0.5, jetpass: 0.8, salvo: 0.25, cardspin: 0.08, cardslam: 0.2, cardswipe: 0.08, copyin: 0.03, chland: 0.3, chbeat: 0.25, chnote: 0.05, chswell: 0.3, chboom: 0.3, chshatter: 0.3, coinrain: 0.35, chchoir: 0.6, fwlaunch: 0.1, fwpop: 0.07, cardc: 0.05, sparkle: 0.09, barfill: 0.25, cntdone: 0.1, sumtick: 0.03, btnpop: 0.2, chclose: 0.2, bolt: 0.07, chtap: 0.05, cntup: 0.03, vpop: 0.05, cardflip: 0.05, cardout: 0.05, cardaway: 0.05, zap: 0.06, mechstep1: 0.12, rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
+  const THR = { shieldclang: 0.1, hoverloop: 0.5, teslazap: 0.07, freeze: 0.3, iceshatter: 0.3, cryo: 0.3, fortshot: 0.12, hqdrum: 0.5, empstorm: 0.5, inferno: 0.5, jetpass: 0.8, salvo: 0.25, cardspin: 0.08, cardslam: 0.2, cardswipe: 0.08, copyin: 0.03, chland: 0.3, chbeat: 0.25, chnote: 0.05, chswell: 0.3, chboom: 0.3, chshatter: 0.3, coinrain: 0.35, chchoir: 0.6, fwlaunch: 0.1, fwpop: 0.07, cardc: 0.05, sparkle: 0.09, barfill: 0.25, cntdone: 0.1, sumtick: 0.03, btnpop: 0.2, chclose: 0.2, bolt: 0.07, chtap: 0.05, cntup: 0.03, vpop: 0.05, cardflip: 0.05, cardout: 0.05, cardaway: 0.05, zap: 0.06, mechstep1: 0.12, rtscroll: 0.06, rtcrackle: 0.04, rtland: 0.04, rtrattle: 0.25, bark: 0.8, bite: 0.15, growl: 0.6, pin: 0.2, whoosh: 0.08, tracks: 0.28, jet: 0.6, rotor: 0.2, heal: 0.45, heavy: 0.3, weld: 0.22, burn: 0.3, shieldhit: 0.12, flak: 0.1, aa: 0.08, beep: 0.1, ecotick: 0.3, hit: 0.07, tshot: 0.07, rifle: 0.06, mg: 0.05, casing: 0.09, crack: 0.12 };
   const MEL = [
     [76, -1, 74, -1, 72, -1, 69, -1, 72, -1, 74, 76, -1, -1, -1, -1],
     [77, -1, 76, -1, 74, -1, 72, -1, 74, -1, 72, 69, -1, -1, -1, -1],
@@ -20243,6 +20607,7 @@ var _a, _b, _c, _d, _e;
   const CPW = { c: 1, r: 0.45, e: 0.12, l: 0.05 };
   const PITY = { e: 12, l: 45 };
   const CHL = { n: [chP2("n", "e"), chP2("n", "l")], p: [chP2("p", "e"), chP2("p", "l")], o: [chP2("o", "e"), chP2("o", "l")], e: [1, chP2("e", "l")], l: [chP2("l", "e"), 1] };
+  const NCK = { escudero: 1, aerodeslizador: 1, tesla: 1, zeppelin: 1, valquiria: 1 };
   const DK0 = ["recluta", "drones", "peloton", "mortero", "misil", "paraca", "cazas", "jeep"];
   const ST0 = [...DK0, "franco", "medico"];
   let BOSSK = null, BOSSON = 0;
