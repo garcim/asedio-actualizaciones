@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='10.8';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='10.9';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -4206,7 +4206,27 @@ footer {
 }
 body.home #app > header,
 body.home #app > footer {
+  visibility: hidden;
+}
+body.home #start {
+  position: fixed;
+  padding-top: calc(8px + env(safe-area-inset-top));
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+#verl {
   display: none;
+}
+body.home #verl {
+  display: block;
+  position: fixed;
+  right: 6px;
+  bottom: calc(3px + env(safe-area-inset-bottom));
+  z-index: 6;
+  font-size: 10px;
+  line-height: 1;
+  color: #c9c59a;
+  opacity: .55;
+  pointer-events: none;
 }
 body.chon #app > header,
 body.chon #app > footer,
@@ -7784,7 +7804,8 @@ body.chon #end {
 </style>
 
 </head>
-<body>
+<body class="home">
+<div id="verl"></div>
 <div id="app">
 <header>
   <div class="tag e"><small>RIVAL</small><div class="cr" id="crE" aria-label="Estrellas rivales"></div></div>
@@ -12604,11 +12625,11 @@ var _a, _b, _c, _d, _e;
       saveTI2();
       G.fx.push({ x: 9, y: 20, t: 0, dur: 2.6, k: "pts", n: "Ventajas: " + on.length, c: "#5cff8a" });
     }
-  }, newGame2 = function() {
+  }, newGame2 = function(np) {
     id = 0;
     BGL = null;
     const dk = [shuffle2([...myDeck2()]), shuffle2(rivalDeck2())];
-    c3Pre2(dk);
+    if (!np) c3Pre2(dk);
     G = {
       ents: [tower2(0, 3.5, 25), tower2(0, 14.5, 25), tower2(0, 9, 28.6, 1), tower2(1, 3.5, 7.5), tower2(1, 14.5, 7.5), tower2(1, 9, 4.2, 1)],
       pj: [],
@@ -18815,11 +18836,14 @@ var _a, _b, _c, _d, _e;
     const f = fixPos2(k, p.x, p.y - off);
     f.in = true;
     return f;
-  }, fit2 = function() {
+  }, fit2 = function(_, ro) {
     var _a2;
     const a = $("arena"), w = a.clientWidth - 12, h = a.clientHeight - 12;
-    S = Math.max(4, Math.min(w / W, h / H));
-    DPR = Math.min(window.devicePixelRatio || 1, (_a2 = [1.25, 1.75, 3][GQS.lv]) != null ? _a2 : 3);
+    if (ro && (w <= 0 || h <= 0)) return;
+    const S1 = Math.max(4, Math.min(w / W, h / H)), D1 = Math.min(window.devicePixelRatio || 1, (_a2 = [1.25, 1.75, 3][GQS.lv]) != null ? _a2 : 3);
+    if (ro && Math.abs(S1 - S) < 0.01 && D1 === DPR && cv.width === Math.round(W * S1 * D1)) return;
+    S = S1;
+    DPR = D1;
     cv.style.width = W * S + "px";
     cv.style.height = H * S + "px";
     cv.width = Math.round(W * S * DPR);
@@ -18839,8 +18863,11 @@ var _a, _b, _c, _d, _e;
         perf2(raw);
       }
       if (G.run || !document.body.classList.contains("chon")) {
-        draw2();
-        hud2();
+        if (G.run || !HOME || !BG || ts - HDT > 400) {
+          HDT = ts;
+          draw2();
+          hud2();
+        }
       }
     } catch (e) {
       if (++DERR < 4) console.error("Fallo al dibujar: " + e.message);
@@ -19002,6 +19029,19 @@ var _a, _b, _c, _d, _e;
           e.stopPropagation();
           gqCycle2();
           renderShop2();
+        };
+        L.appendChild(d);
+      }
+      if (window.Nativo && Nativo.informe) {
+        const d = document.createElement("div");
+        d.className = "it rnd";
+        d.innerHTML = `<div class="cmp" style="background:radial-gradient(circle at 50% 40%,#e0f0ff,#4a7aa8 45%,#102030)">\u{1F6E0}\uFE0F</div><div class="tx"><div class="t1">Informe t\xE9cnico</div><div class="t2">Si el juego te falla, \xE1brelo y manda una captura a quien te pas\xF3 el juego.</div><button data-inf="1">Ver informe</button></div>`;
+        d.querySelector("[data-inf]").onclick = (e) => {
+          e.stopPropagation();
+          try {
+            Nativo.informe();
+          } catch (x) {
+          }
         };
         L.appendChild(d);
       }
@@ -19541,10 +19581,14 @@ var _a, _b, _c, _d, _e;
   const MCC = { c: "#dfe6f2", r: "#ffb866", e: "#c77dff", l: "#ffd84a", u: "#5cff8a" };
   const CQC = { c: ["#ffffff", "#dfe8ff"], r: ["#ffb866", "#fff0d0"], e: PFRC.e, l: PFRC.l, u: PFRC.u };
   const chBusy = (d) => (d._tm || []).some((o) => !o.done);
+  let HOME = 1, HDT = 0;
   (function() {
     const st3 = document.getElementById("start");
     if (!st3 || !window.MutationObserver) return;
-    const u = () => document.body.classList.toggle("home", !st3.hidden);
+    const u = () => {
+      HOME = !st3.hidden;
+      document.body.classList.toggle("home", HOME);
+    };
     new MutationObserver(u).observe(st3, { attributes: true, attributeFilter: ["hidden"] });
     u();
   })();
@@ -20109,7 +20153,7 @@ var _a, _b, _c, _d, _e;
       setTimeout(() => G.ghost = null, 400);
     } else G.ghost = null;
   });
-  if (window.ResizeObserver) new ResizeObserver(fit2).observe($("arena"));
+  if (window.ResizeObserver) new ResizeObserver(() => fit2(0, 1)).observe($("arena"));
   else addEventListener("resize", () => setTimeout(fit2, 50));
   cv.addEventListener("contextlost", () => {
     if (GQS.lv > 0) {
@@ -20578,10 +20622,115 @@ var _a, _b, _c, _d, _e;
     renderDifs2();
     $("start").hidden = false;
   };
-  newGame2();
+  newGame2(1);
   fit2();
   requestAnimationFrame(loop2);
   window.__G = () => G;
+  const VER = (() => {
+    try {
+      return window.Nativo && Nativo.version ? Nativo.version() || "" : "";
+    } catch (e) {
+      return "";
+    }
+  })();
+  if (VER) $("verl").textContent = "v" + VER;
+  (function() {
+    const N = window.Nativo;
+    if (!N || !N.diag) return;
+    const T = { ro: 0, rs: 0, bc: 0, ls: 0, ctx: 0, err: 0, vis: 0 }, Wn = { ro: 0, rs: 0, bc: 0, ls: 0, ctx: 0, lf: 0, fr: 0 };
+    let e1 = "", lsSrc = "", avisado = 0, lento = 0, lt = 0;
+    const add = (k) => {
+      if (k in T) T[k]++;
+      Wn[k]++;
+    };
+    let boots = [];
+    try {
+      boots = JSON.parse(localStorage.getItem("asedio-dboot") || "[]");
+    } catch (e) {
+    }
+    const t0 = Date.now();
+    boots = boots.filter((t) => t0 - t < 6e4);
+    boots.push(t0);
+    try {
+      localStorage.setItem("asedio-dboot", JSON.stringify(boots.slice(-10)));
+    } catch (e) {
+    }
+    try {
+      new ResizeObserver(() => add("ro")).observe($("arena"));
+    } catch (e) {
+    }
+    addEventListener("resize", () => add("rs"));
+    try {
+      new MutationObserver(() => add("bc")).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    } catch (e) {
+    }
+    try {
+      new PerformanceObserver((l) => {
+        for (const e of l.getEntries()) {
+          if (e.hadRecentInput) continue;
+          add("ls");
+          const s = (e.sources || [])[0];
+          if (s && s.node) lsSrc = String(s.node.id || s.node.className || s.node.nodeName || "").slice(0, 30);
+        }
+      }).observe({ type: "layout-shift" });
+    } catch (e) {
+    }
+    cv.addEventListener("contextlost", () => add("ctx"));
+    addEventListener("error", (e) => {
+      T.err++;
+      e1 = ((e.message || "") + " @" + (e.lineno || "")).slice(0, 140);
+    });
+    document.addEventListener("visibilitychange", () => T.vis++);
+    const fr = (ts) => {
+      if (lt && ts - lt > 70) Wn.lf++;
+      lt = ts;
+      Wn.fr++;
+      requestAnimationFrame(fr);
+    };
+    requestAnimationFrame(fr);
+    let tz = 0;
+    try {
+      const s = document.createElement("span");
+      s.style.cssText = "position:absolute;left:-999px;top:0;font:100px/1 sans-serif;visibility:hidden";
+      s.textContent = "X";
+      document.body.appendChild(s);
+      tz = s.offsetHeight / 100;
+      s.remove();
+    } catch (e) {
+    }
+    let tp = performance.now();
+    function env() {
+      const now = performance.now(), sec = Math.max(0.5, (now - tp) / 1e3);
+      tp = now;
+      const fps = Math.round(Wn.fr / sec);
+      const o = { v: VER, vw: innerWidth, vh: innerHeight, dpr: +(devicePixelRatio || 1).toFixed(2), tz: +tz.toFixed(2), gq: GQS.lv, cv: cv.width + "x" + cv.height, home: HOME ? 1 : 0, run: G && G.run ? 1 : 0, fps, lf: Wn.lf, ro: T.ro, rs: T.rs, bc: T.bc, ls: T.ls, lsSrc, ctx: T.ctx, vis: T.vis, err: T.err, e1, rec: boots.length, mem: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : -1 };
+      try {
+        N.diag(JSON.stringify(o));
+      } catch (e) {
+      }
+      if (!avisado && !document.hidden) {
+        let m = "";
+        if (boots.length >= 4) m = "el juego se ha recargado " + boots.length + " veces en un minuto";
+        else if (Wn.ro >= 12 || Wn.rs >= 12) m = "la pantalla cambia de tama\xF1o sin parar (" + (Wn.ro + Wn.rs) + " veces en " + Math.round(sec) + " s)";
+        else if (Wn.bc >= 12) m = "la portada cambia de estado sin parar (" + Wn.bc + " veces en " + Math.round(sec) + " s)";
+        else if (Wn.ls >= 15 && !(G && G.run)) m = "la portada se mueve sin parar (" + Wn.ls + " saltos en " + Math.round(sec) + " s, " + lsSrc + ")";
+        else if (Wn.ctx >= 2) m = "el lienzo gr\xE1fico se pierde";
+        else if (fps < 6) {
+          if (++lento >= 3) m = "el juego va muy lento (" + fps + " fps)";
+        } else lento = 0;
+        if (m) {
+          avisado = 1;
+          try {
+            N.problema(m);
+          } catch (e) {
+          }
+        }
+      }
+      for (const k in Wn) Wn[k] = 0;
+    }
+    setTimeout(env, 1500);
+    setInterval(env, 3e3);
+  })();
   (_e = (_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.snapshot) == null ? void 0 : _e.call(_d, () => ({ dif }));
 }
 window.__arranque = 1;

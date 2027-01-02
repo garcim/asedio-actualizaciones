@@ -1,6 +1,6 @@
 {
- "versionCode": 103,
- "versionName": "10.8",
- "notas": "Vuelta a la versión que funcionaba",
+ "versionCode": 104,
+ "versionName": "10.9",
+ "notas": "Arreglado el botón de actualizar con letra grande, portada más ligera y un informe técnico por si algo falla",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
