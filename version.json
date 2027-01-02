@@ -1,6 +1,6 @@
 {
- "versionCode": 97,
- "versionName": "10.2",
- "notas": "Jefes especiales con unidad de élite; la portada ya no muestra el marcador ni la mano de cartas",
+ "versionCode": 98,
+ "versionName": "10.3",
+ "notas": "Rango con bajadas: al ganar subes, al empatar te quedas igual y al perder bajas, con rangos protegidos",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }

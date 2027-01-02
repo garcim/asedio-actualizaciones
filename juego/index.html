@@ -4,7 +4,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1F3D2B"><link rel="icon" href="../icono-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bastión">
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'})});</script>
-<script>(function(){var V='10.2';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+<script>(function(){var V='10.3';try{fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.versionName;if(!n||n===V)return;var k='asedio-upd-'+n;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var d=document.createElement('div');d.textContent='⬇️ Actualizando a la versión '+n+'…';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#1F3D2B;color:#ffd84a;border:2px solid #ffd84a;border-radius:14px;padding:10px 16px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 18px #000a';(document.body||document.documentElement).appendChild(d);
 var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.update().catch(function(){})}))}));
 Promise.all(p).then(function(){},function(){}).then(function(){var u=location.pathname+'?v='+encodeURIComponent(n)+'&t='+Date.now()+location.hash;location.replace(u)})}).catch(function(){})}catch(e){}})();</script>
@@ -2470,6 +2470,40 @@ footer {
     opacity: 0;
     transform: translate(-50%, -50%) scale(.9);
   }
+}
+#ptsb .rkm {
+  display: block;
+  font-weight: 800;
+  font-size: 13px;
+  color: #ffe27a;
+  margin-top: 6px;
+  text-align: center;
+  line-height: 1.3;
+}
+#ptsb .rkm.dn {
+  color: #ff8a6a;
+}
+.rk .rksf {
+  font-style: normal;
+  font-size: .8em;
+}
+.rk .rkb {
+  display: block;
+  height: 4px;
+  margin: 2px 0 1px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .4);
+  overflow: hidden;
+  max-width: 120px;
+}
+.rk .rkb u {
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      #c9a23a,
+      #ffe27a);
 }
 .campgo.des {
   border-color: #ff9a3c;
@@ -7862,7 +7896,7 @@ var __spreadValues = (a, b) => {
     }
   return a;
 };
-var _a, _b, _c, _d;
+var _a, _b, _c, _d, _e;
 {
   let skImg2 = function(id2, cb) {
     if (id2 === "clasico") return cb && cb(null);
@@ -8063,7 +8097,7 @@ var _a, _b, _c, _d;
       c.restore();
     }
   }, spr02 = function(c, k, x, y, s, t, team, o) {
-    var _a2, _b2, _c2, _d2, _e, _f, _g, _h, _i, _j, _k, _l, _m;
+    var _a2, _b2, _c2, _d2, _e2, _f, _g, _h, _i, _j, _k, _l, _m;
     o = o || {};
     team = team || 0;
     if (SK3 && !o.ic && !o.chute && c3Draw2(c, SK3, x, y, s, t, team, o)) return;
@@ -8566,7 +8600,7 @@ var _a, _b, _c, _d;
     } else if (k === "artpesada") {
       c.save();
       c.translate(x, y);
-      c.rotate((_e = o.aim) != null ? _e : a);
+      c.rotate((_e2 = o.aim) != null ? _e2 : a);
       const kk = (o.rk || 0) * 2;
       el2(c, s * 0.1, s * 0.12, s * 1.3, s * 0.95, "#00000030");
       c.strokeStyle = "#3d423a";
@@ -11391,13 +11425,14 @@ var _a, _b, _c, _d;
     if (rk) {
       rk.classList.toggle("gift", n > 0 || lvPend() > 0);
     }
-  }, rankHTML2 = function(x, anim) {
-    const i = rkI(x), nx = RANGOS[i + 1], f = nx ? (x - RANGOS[i][1]) / (nx[1] - RANGOS[i][1]) : 1, xs = xp;
+  }, rankHTML2 = function(x, anim, rv) {
+    rv = rv != null ? rv : rkp;
+    const i = rkI(rv), nx = RANGOS[i + 1], f = nx ? (rv - RANGOS[i][1]) / (nx[1] - RANGOS[i][1]) : 1, xs = xp;
     xp = x;
     const L = plv(), M = rwM();
     xp = xs;
     const lf = L >= LVM ? 1 : (x - lvNeed(L)) / (lvNeed(L + 1) - lvNeed(L));
-    return `<div class="lvb"><small>NV</small>${L}${TI.don ? '<i class="donh">\u{1F49B}</i>' : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}</div><div class="rs"><span class="rm">premios \xD7${M.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
+    return `<div class="lvb"><small>NV</small>${L}${TI.don ? '<i class="donh">\u{1F49B}</i>' : ""}</div>${insig2(i)}<div class="rk"><div class="rn">${RANGOS[i][0]}${RKSAFE.includes(i) && i ? ' <i class="rksf" title="Rango protegido">\u{1F6E1}\uFE0F</i>' : ""}<span class="rkb"><u style="width:${Math.round(f * 100)}%"></u></span></div><div class="rs"><span class="rm">premios \xD7${M.toFixed(2)}</span> \xB7 ${L >= LVM ? "Nivel m\xE1ximo" : `Nv ${L + 1} en ${lvNeed(L + 1) - x} exp`}</div><div class="bar"><i style="width:${anim ? 0 : lf * 100}%" data-w="${lf * 100}"></i></div></div>`;
   }, cat2 = function(k) {
     const d = C[k];
     return d.cap ? "cap" : d.spell ? "spell" : d.static || d.mine ? "def" : d.air ? "air" : /^(tanque|jeep|artilleria|antiaereo|blindado|cohetes|pesado)$/.test(k) ? "veh" : "inf";
@@ -17055,14 +17090,36 @@ var _a, _b, _c, _d;
       localStorage.setItem("asedio-pts", pts);
     } catch (x) {
     }
-    const x0 = xp, r0 = rkI(xp);
+    const x0 = xp, rk0 = rkp, r0 = rkI(rkp);
     lvPend();
     if (dp > 0) xp += dp;
     try {
       localStorage.setItem("asedio-xp", xp);
     } catch (x) {
     }
-    const up = rkI(xp) > r0;
+    let rkMsg = "", rkDown = 0;
+    if (!G.bon && !G.tut) {
+      if (r === "w") rkp += Math.max(40, dp);
+      else if (r === "l") {
+        const fl = RANGOS[r0][1], L = 50 + 20 * r0;
+        if (rkp > fl) {
+          rkp = Math.max(fl, rkp - L);
+          rkMsg = rkp === fl && !RKSAFE.includes(r0) ? "\u26A0\uFE0F Sin progreso de rango: si vuelves a perder, bajas a " + RANGOS[r0 - 1][0] : "";
+        } else if (!RKSAFE.includes(r0)) {
+          rkp = Math.max(RANGOS[r0 - 1][1], fl - L);
+          rkDown = 1;
+          rkMsg = "\u2B07\uFE0F Has bajado a " + RANGOS[rkI(rkp)][0] + ". \xA1Gana para recuperar tu rango!";
+        } else rkMsg = "\u{1F6E1}\uFE0F Rango protegido: no puedes bajar de " + RANGOS[r0][0];
+      }
+      lines.push(["\u{1F396}\uFE0F Rango", rkp === rk0 ? "=" : (rkp > rk0 ? "+" : "\u2212") + Math.abs(rkp - rk0)]);
+      try {
+        localStorage.setItem("asedio-rp", rkp);
+      } catch (x) {
+      }
+    }
+    const up = rkI(rkp) > r0 && rkI(rkp) > (TI.rkmax || 0);
+    if (rkI(rkp) > r0 && !up) rkMsg = "\u2B06\uFE0F \xA1Has recuperado el rango de " + RANGOS[rkI(rkp)][0] + "!";
+    TI.rkmax = Math.max(TI.rkmax || 0, rkI(rkp));
     setTimeout(() => {
       if (lvPend()) {
         const d = document.createElement("button");
@@ -17119,7 +17176,7 @@ var _a, _b, _c, _d;
       $("chwin").innerHTML = r !== "w" ? "" : ct ? `<div class="chg ${ct}">${chestSVG2(ct, 0)}<span>\xA1Has ganado: <b>${CHT[ct].n}</b>!<br><small>\xC1brela desde la portada</small></span></div>` : '<div class="chg full"><span>Tus 4 huecos de cofres est\xE1n llenos.<br><small>Abre alguno para conseguir m\xE1s.</small></span></div>';
     }
     $("estars").innerHTML = [0, 1, 2].map((i) => `<b class="${i < p ? "on" : ""}"></b>`).join("");
-    $("rank2").innerHTML = rankHTML2(x0) + "";
+    $("rank2").innerHTML = rankHTML2(x0, 0, rk0) + "";
     setTimeout(() => {
       [...$("estars").children].forEach((b, i) => setTimeout(() => {
         b.classList.add("sh");
@@ -17134,7 +17191,7 @@ var _a, _b, _c, _d;
         if (up) {
           const d = document.createElement("div");
           d.id = "ascenso";
-          d.textContent = "\xA1Ascenso! Ahora eres " + RANGOS[rkI(xp)][0];
+          d.textContent = "\xA1Ascenso! Ahora eres " + RANGOS[rkI(rkp)][0];
           $("rank2").after(d);
           const g = document.createElement("button");
           g.id = "rwget";
@@ -17149,8 +17206,8 @@ var _a, _b, _c, _d;
       }, 1300);
       if (r === "w") confetti3();
     }, 750);
-    $("resd").textContent = G.bon ? `\u2B50 Misi\xF3n bonus \xB7 tras el nivel ${G.bon} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : G.camp ? `Campa\xF1a \xB7 Nivel ${G.camp} \xB7 ${campBN(G.camp)} \xB7 ${campBand(G.camp)} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : `Nivel ${NIV[dif].n} \xB7 Estrellas: t\xFA ${p}, rival ${e}`;
-    $("ptsb").innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("") + `<div class="tot"><span>Puntos de esta partida</span><b class="${dp >= 0 ? "up" : "dn"}">${dp >= 0 ? "+" : "\u2212"}${Math.abs(dp)}</b></div><div class="tot"><span>Tus puntos</span><b id="ptsn">${p0}</b></div>`;
+    $("resd").textContent = G.bon ? `\u2B50 Misi\xF3n bonus \xB7 tras el nivel ${G.bon} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : G.camp ? `Campa\xF1a \xB7 Nivel ${G.camp} \xB7 ${campBN(G.camp)} \xB7 ${campBand(G.camp)} \xB7 Estrellas: t\xFA ${p}, rival ${e}` : `${dif === "libre" ? "Batalla libre \xB7 " + NIV.libre.n : "Nivel " + NIV[dif].n} \xB7 Estrellas: t\xFA ${p}, rival ${e}`;
+    $("ptsb").innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("") + `<div class="tot"><span>Puntos de esta partida</span><b class="${dp >= 0 ? "up" : "dn"}">${dp >= 0 ? "+" : "\u2212"}${Math.abs(dp)}</b></div><div class="tot"><span>Tus puntos</span><b id="ptsn">${p0}</b></div>` + (rkMsg ? `<div class="rkm${rkDown ? " dn" : ""}">${rkMsg}</div>` : "");
     setTimeout(() => {
       const t0 = performance.now();
       const st3 = () => {
@@ -17196,6 +17253,10 @@ var _a, _b, _c, _d;
     const as = $("ascenso");
     if (as) as.remove();
     {
+      const o = $("rkmsg");
+      if (o) o.remove();
+    }
+    {
       const lg = $("lvget");
       if (lg) lg.remove();
     }
@@ -17210,7 +17271,7 @@ var _a, _b, _c, _d;
     rwBadge2();
     renderCamp2();
   }, draw2 = function() {
-    var _a2, _b2, _c2, _d2, _e, _f, _g;
+    var _a2, _b2, _c2, _d2, _e2, _f, _g;
     const s = S, c = cx, t = G.t;
     FDT = Math.max(0, Math.min(0.1, t - ((_a2 = draw2.pt) != null ? _a2 : t)));
     draw2.pt = t;
@@ -17652,7 +17713,7 @@ var _a, _b, _c, _d;
         }
       }
       c.globalAlpha = 1;
-      e.hpd = Math.max(e.hp, ((_e = e.hpd) != null ? _e : e.max) - e.max * 0.6 * FDT);
+      e.hpd = Math.max(e.hp, ((_e2 = e.hpd) != null ? _e2 : e.max) - e.max * 0.6 * FDT);
       if (e.clone) GL2(x, y - lift, r * 1.3, "#4ff0ff", 0.3);
       if (e.bA > 0) GL2(x, y - lift, r * 1.2, "#ff4d3a", 0.25);
       if ((e.bk || e.k) === "hospital") GL2(x, y, r * 1.9, "#5cff8a", 0.22 + 0.08 * Math.sin(t * 3));
@@ -18908,7 +18969,7 @@ var _a, _b, _c, _d;
         });
       }
     } else if (shTab === "rangos") {
-      const ri = rkI(xp), pe = rwPend(), LV = plv();
+      const ri = rkI(rkp), pe = rwPend(), LV = plv();
       {
         const d = document.createElement("div");
         d.className = "lvinfo";
@@ -19368,6 +19429,15 @@ var _a, _b, _c, _d;
     } catch (e) {
     }
   }
+  let rkp = +((_b = localStorage.getItem("asedio-rp")) != null ? _b : -1);
+  if (!(rkp >= 0)) {
+    rkp = xp;
+    try {
+      localStorage.setItem("asedio-rp", rkp);
+    } catch (e) {
+    }
+  }
+  const RKSAFE = [0, 1, 3, 5, 7];
   const rkI = (x) => {
     let i = 0;
     while (i + 1 < RANGOS.length && x >= RANGOS[i + 1][1]) i++;
@@ -19377,7 +19447,7 @@ var _a, _b, _c, _d;
   const RWD = [null, { p: 100, v: { sum: 1 } }, { p: 150, v: { tor: 1 } }, { p: 200, s: "artico" }, { p: 300, c: "otono" }, { p: 400, t: "acero" }, { p: 500, v: { sum: 1, tor: 1, rec: 1 } }, { p: 700, t: "honor" }, { p: 1e3, s: "imperial" }];
   const rwPend = () => {
     const o = [];
-    for (let i = 1; i <= rkI(xp); i++) if (!(TI.rr || []).includes(i)) o.push(i);
+    for (let i = 1; i <= rkI(rkp); i++) if (!(TI.rr || []).includes(i)) o.push(i);
     return o;
   };
   IMG.onload = () => {
@@ -19590,7 +19660,7 @@ var _a, _b, _c, _d;
     { id: "cup", n: "Campe\xF3n", ic: "\u{1F3C6}", d: "Gana {n} torneos", t: [1, 5, 15] },
     { id: "chest", n: "Cazatesoros", ic: "\u{1F4E6}", d: "Abre {n} cofres", t: [5, 25, 100] },
     { id: "mis", n: "Disciplinado", ic: "\u{1F4CB}", d: "Completa {n} misiones diarias", t: [5, 30, 100] },
-    { id: "rank", n: "Carrera militar", ic: "\u{1F396}\uFE0F", d: "Llega al rango {r}", t: [3, 5, 8], f: () => rkI(xp) },
+    { id: "rank", n: "Carrera militar", ic: "\u{1F396}\uFE0F", d: "Llega al rango {r}", t: [3, 5, 8], f: () => Math.max(rkI(rkp), TI.rkmax || 0) },
     { id: "lvl", n: "Arsenal", ic: "\u2B06\uFE0F", d: "Ten {n} cartas en nivel 3 o m\xE1s", t: [3, 10, 25], f: () => DECK.filter((k) => (TI.lv[k] || 1) >= 3).length },
     { id: "coll", n: "Coleccionista", ic: "\u{1F3A8}", d: "Consigue {n} aspectos (tropas, torres o campos)", t: [2, 6, 12], f: () => TI.skins.length + TI.tskins.length + TI.campos.length - 3 },
     { id: "bp", n: "Campa\xF1a", ic: "\u{1F396}\uFE0F", d: "Llega al nivel {n} del pase", t: [5, 10, 20], f: () => bpLv() }
@@ -20512,7 +20582,7 @@ var _a, _b, _c, _d;
   fit2();
   requestAnimationFrame(loop2);
   window.__G = () => G;
-  (_d = (_c = (_b = window.claude) == null ? void 0 : _b.hot) == null ? void 0 : _c.snapshot) == null ? void 0 : _d.call(_c, () => ({ dif }));
+  (_e = (_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.snapshot) == null ? void 0 : _e.call(_d, () => ({ dif }));
 }
 window.__arranque = 1;
 </script>
