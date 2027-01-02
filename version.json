@@ -1,6 +1,6 @@
 {
- "versionCode": 96,
- "versionName": "10.1",
- "notas": "El rival ataca antes: ya no tarda tanto en sacar unidades",
+ "versionCode": 97,
+ "versionName": "10.2",
+ "notas": "Jefes especiales con unidad de élite; la portada ya no muestra el marcador ni la mano de cartas",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
