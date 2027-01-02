@@ -1,6 +1,6 @@
 {
- "versionCode": 98,
- "versionName": "10.3",
- "notas": "Rango con bajadas: al ganar subes, al empatar te quedas igual y al perder bajas, con rangos protegidos",
+ "versionCode": 99,
+ "versionName": "10.4",
+ "notas": "Arreglado el parpadeo de la portada al abrir el juego",
  "apk": "https://raw.githubusercontent.com/garcim/asedio-actualizaciones/main/AsedioDelBosque.apk"
 }
